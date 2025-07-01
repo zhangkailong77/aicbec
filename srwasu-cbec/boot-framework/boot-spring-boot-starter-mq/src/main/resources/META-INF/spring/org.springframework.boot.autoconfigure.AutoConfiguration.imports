@@ -1,0 +1,3 @@
+com.srwasu.framework.mq.redis.config.BootRedisMQProducerAutoConfiguration
+com.srwasu.framework.mq.redis.config.BootRedisMQConsumerAutoConfiguration
+com.srwasu.framework.mq.rabbitmq.config.BootRabbitMQAutoConfiguration

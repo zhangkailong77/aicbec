@@ -1,0 +1,410 @@
+<!--
+ * @Author: maxing m1785110838@163.com
+ * @Date: 2024-04-23 16:19:49
+ * @LastEditors: liangkai 971484265@qq.com
+ * @LastEditTime: 2024-04-29 09:45:16
+ * @FilePath: marketingTools.vue
+ * @Descripttion: 
+-->
+<!--
+ * @Author: maxing m1785110838@163.com
+ * @Date: 2024-04-23 16:19:49
+ * @LastEditors: maxing m1785110838@163.com
+ * @LastEditTime: 2024-04-25 14:33:58
+ * @FilePath: marketingTools.vue
+ * @Descripttion: 
+-->
+<template>
+  <div class="marketing-tools">
+    <header class="breadcrumb">
+      <el-breadcrumb :separator-icon="ArrowRight">
+        <el-breadcrumb-item :to="{ path: '/lazada/lazadaorder/index' }">首页</el-breadcrumb-item>
+        <el-breadcrumb-item :to="{ path: '/lazada/marketing/marketingTools' }"> 营销工具</el-breadcrumb-item>
+        <el-breadcrumb-item>加购优惠</el-breadcrumb-item>
+      </el-breadcrumb>
+    </header>
+    <h3 class="title">加购优惠</h3>
+    <section class="card-item tip">
+      <img :src="toolsSvg" />
+      <span class="text">
+        感谢您使用营销工具，请留下您的宝贵
+        <span class="link">建议</span>
+      </span>
+    </section>
+    
+    
+    <div class="main">
+    <lazflash-table />
+  </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+
+import toolsSvg from '@/assets/svgs/tiktok/tools.svg'
+import tuijianSvg from '@/assets/svgs/tiktok/tuijian.svg'
+import upSvg from '@/assets/svgs/tiktok/up.svg'
+import lazflashTable from './components/list.vue'
+import {
+  ArrowRight,
+  RefreshRight,
+  EditPen,
+} from '@element-plus/icons-vue'
+
+
+</script>
+
+<style lang="scss" scoped>
+$ct1: rgb(0, 0, 0, 0.65); 
+$ct2: #1a71ff;
+$ct3: #4f5669;
+
+* {
+  box-sizing: border-box;
+}
+
+p {
+  padding: 0;
+  margin: 0;
+}
+
+.marketing-tools {
+  width: 100%;
+  height: 100%;
+  padding: 12px 24px;
+  margin: 0 auto;
+
+  .breadcrumb {
+    margin-bottom: 16px;
+  }
+
+  > .title {
+    position: relative;
+    display: flex;
+    margin-right: 4px;
+    font-size: 24px;
+    font-weight: 600;
+    color: $ct1;
+    align-items: center;
+  }
+
+  .card-item {
+    min-width: 100px;
+    padding: 12px 20px 16px;
+    margin-bottom: 16px;
+    background: #fff;
+    border: 0 solid transparent;
+    border-radius: 18px;
+    box-shadow: 0 1px 12px 1px rgb(132 152 208 / 7%);
+
+    > .title {
+      margin-bottom: 20px;
+
+      .text {
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 23px;
+        color: #2e3346;
+      }
+
+      .sub-title {
+        margin-top: 8px;
+        margin-bottom: 16px;
+        font-family: Roboto;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 16px;
+        color: #595f6d;
+      }
+    }
+  }
+
+  .tip {
+    color: $ct1;
+
+    img {
+      vertical-align: middle;
+    }
+
+    .text {
+      margin: 0 8px 0 12px;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+
+    .link {
+      color: $ct2;
+    }
+  }
+
+  .conversion-rate {
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .recommendation {
+      height: 206px;
+      padding: 0 0 18px;
+      margin: 18px 0;
+      background: rgb(232 241 255 / 20%);
+      border: 1px solid #d1e3ff;
+      border-radius: 16px;
+      flex-flow: column;
+
+      .badge {
+        position: relative;
+        top: -1px;
+        left: -1px;
+        display: flex;
+        width: 93px;
+        padding: 4px 12px;
+        color: #fff;
+        background: linear-gradient(90deg, #1a71ff 0%, #e168ff 100%);
+        border-radius: 16px 0;
+        flex-flow: row;
+        align-items: center;
+
+        img {
+          margin: 0 3px 0 0;
+        }
+
+        .text-o {
+          font-size: 12px;
+          color: #fff;
+        }
+      }
+
+      .recommendation-box {
+        display: flex;
+        height: 160px;
+        margin-top: 6px;
+        justify-content: space-between;
+
+        .left {
+          display: flex;
+
+          .goods {
+            margin: 0 30px;
+
+            .image-card {
+              position: relative;
+              z-index: 0;
+              display: flex;
+              width: 120px;
+              height: 120px;
+              overflow: hidden;
+              border-radius: 12px;
+              justify-content: center;
+              align-items: center;
+
+              img {
+                width: 100%;
+                height: 100%;
+              }
+            }
+
+            .desc {
+              font-size: 14px;
+              line-height: 16px;
+
+              .desc-text {
+                width: 120px;
+                margin: 4px 0;
+                overflow: hidden;
+                color: $ct1;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+              }
+
+              .price {
+                font-size: 1em;
+                white-space: nowrap;
+
+                .currency-text {
+                  margin-right: 0.2em;
+                  font-size: 0.8em;
+                  font-weight: 300;
+                  color: #999;
+                }
+
+                .number-text-scope {
+                  font-size: 1em;
+                  color: $ct1;
+                }
+              }
+            }
+          }
+
+          .line-box {
+            display: flex;
+            flex-flow: row;
+            align-items: center;
+            margin: 0 22px 0 0;
+
+            .space-line {
+              height: 168px;
+              border-right: 1px solid #e3e7f1;
+            }
+
+            .triangle {
+              position: relative;
+              right: 1px;
+              width: 0;
+              height: 0;
+              border-top: 8px solid rgb(0 0 0 / 0%);
+              border-bottom: 9px solid rgb(0 0 0 / 0%);
+              border-left: 8px solid #e3e7f1;
+            }
+          }
+
+          .coupon {
+            display: flex;
+            flex-flow: column;
+            justify-content: space-around;
+            align-items: center;
+
+            .voucher-card {
+              position: relative;
+              display: flex;
+              height: 102px;
+              margin-bottom: 16px;
+              font-size: 14px;
+              line-height: 12.17px;
+              color: #fe4f65;
+              background: #fff6f7;
+              border: 2px solid #fecfd5;
+              border-radius: 16px;
+
+              .voucher-left {
+                position: relative;
+                display: flex;
+                width: 180px;
+                padding: 10px;
+                border-radius: 16px;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+
+                .half-circle {
+                  position: absolute;
+                  left: 172px;
+                  z-index: 1;
+                  width: 16px;
+                  height: 8px;
+                  background: #fff;
+                  border: 2px solid #fecfd5;
+                  border-top: none;
+                  border-bottom-right-radius: 10px;
+                  border-bottom-left-radius: 10px;
+                }
+
+                .half-circle-top {
+                  top: -2px;
+                }
+
+                .half-circle-bottom {
+                  bottom: -2px;
+                  transform: rotate(180deg);
+                }
+
+                &::before {
+                  position: absolute;
+                  top: 20%;
+                  right: 0;
+                  height: 60%;
+                  border-right: 1px dashed #fe4960;
+                  content: '';
+                }
+
+                .content {
+                  display: flex;
+                  margin: 0 0 4px;
+
+                  .currency-text {
+                    margin-right: 0.2em;
+                    font-size: 0.8em;
+                    font-weight: 300;
+                  }
+
+                  .number-text-scope {
+                    font-size: 1em;
+                  }
+
+                  .currency-icon {
+                    position: relative;
+                    top: -2px;
+                    margin: 0 0 0 2.5px;
+                    cursor: pointer;
+                  }
+                }
+
+                .desc {
+                  margin: 4px 0 0;
+
+                  .currency-text {
+                    margin-right: 0.2em;
+                    font-size: 0.8em;
+                    font-weight: 300;
+                  }
+
+                  .number-text-scope {
+                    font-size: 1em;
+                  }
+                }
+              }
+
+              .voucher-right {
+                display: flex;
+                min-width: 297px;
+                padding: 20px 24px;
+                border-radius: 16px;
+                flex-direction: column;
+                justify-content: space-between;
+
+                .title {
+                  display: inline-block;
+                  margin: 0 0 2.5px;
+                  margin-bottom: 5px;
+                  font-size: 20px;
+                  font-weight: 700;
+                }
+
+                .desc {
+                  margin: 2.5px 0;
+                  font-size: 14px;
+                }
+
+                .time {
+                  margin: 2.5px 0 0;
+                  font-size: 14px;
+                }
+              }
+            }
+
+            :deep(.el-button) {
+              height: 40px;
+              padding: 0 88px;
+              font-size: 18px;
+              border-radius: 8px;
+            }
+          }
+        }
+
+        .right {
+          position: relative;
+          right: 18px;
+          bottom: -16px;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+        }
+      }
+    }
+  }
+
+}
+</style>

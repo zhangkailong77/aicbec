@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ######################################################################
 # Build Tools
 
@@ -56,3 +57,6 @@ application-my.yaml
 .idea/
 
 
+=======
+srwasu-cbec-web/public/pdfjs-4.0.379-dist/
+>>>>>>> 0aac843 (初始化代码)
