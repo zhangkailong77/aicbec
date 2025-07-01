@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.srwasu.module.ozon.dal.mysql.login.OzonLoginMapper">
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.srwasu.module.ozon.dal.dataobject.login.OzonLoginDO">
+        <id column="id" property="id"/>
+        <result column="nick_name" property="nickName"/>
+        <result column="phone" property="phone"/>
+        <result column="email" property="email"/>
+        <result column="registere_country" property="registereCountry"/>
+        <result column="country" property="country"/>
+        <result column="credit_id" property="creditId"/>
+        <result column="store_name" property="storeName"/>
+        <result column="match_id" property="matchId"/>
+        <result column="store_id" property="storeId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="pay_taxes_code" property="payTaxesCode"/>
+        <result column="address" property="address"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="status" property="status"/>
+        <result column="ozon_id" property="ozonId"/>
+        <result column="sell_id" property="sellId"/>
+        <result column="is_add" property="isAdd"/>
+        <result column="social_phone" property="socialPhone"/>
+        <result column="certificate_url" property="certificateUrl"/>
+        <result column="e_wallet" property="eWallet"/>
+        <result column="user_id" property="userId"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, nick_name, phone, email, registere_country, country, credit_id, store_name, match_id, store_id, create_time, pay_taxes_code, address, update_time, `status`, ozon_id, sell_id, is_add, social_phone, certificate_url, e_wallet, user_id
+    </sql>
+
+    <select id="getUserNameById" resultType="string">
+        select username from system_users where id = #{id}
+    </select>
+    <select id="selectSellInfo" resultType="java.lang.Integer">
+
+        SELECT
+            id
+        FROM
+            race_schedules
+        WHERE
+            1 = 1
+          AND NOW() BETWEEN start_time
+            AND end_time
+          AND FIND_IN_SET(( SELECT tid FROM race_team_menbers WHERE uid = #{id} AND deleted = 0 ), team_ids )
+          AND deleted = 0
+
+
+    </select>
+    <select id="selectTeamId">
+        select tid from race_team_menbers where uid = #{id} and deleted = 0
+    </select>
+</mapper>

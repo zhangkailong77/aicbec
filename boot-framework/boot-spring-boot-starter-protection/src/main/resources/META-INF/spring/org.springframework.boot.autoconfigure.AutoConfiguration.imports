@@ -1,0 +1,2 @@
+com.srwasu.framework.idempotent.config.BootIdempotentConfiguration
+com.srwasu.framework.lock4j.config.BootLock4jConfiguration

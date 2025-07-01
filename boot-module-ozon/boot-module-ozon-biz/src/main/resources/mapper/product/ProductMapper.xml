@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.srwasu.module.ozon.dal.mysql.product.OzonProductMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.srwasu.module.ozon.dal.dataobject.product.ProductDO">
+        <id column="id" property="id" />
+        <result column="store_id" property="storeId" />
+        <result column="category_id" property="categoryId" />
+        <result column="name" property="name" />
+        <result column="eval" property="eval" />
+        <result column="rating" property="rating" />
+        <result column="content_rating" property="contentRating" />
+        <result column="visibility" property="visibility" />
+        <result column="match_id" property="matchId" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="brand_id" property="brandId" />
+        <result column="info" property="info" />
+        <result column="origin" property="origin" />
+        <result column="property" property="property" />
+        <result column="description" property="description" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, store_id, category_id, name, eval, rating, content_rating, visibility, match_id, create_time, update_time, brand_id, info, origin, property, `description`
+    </sql>
+
+    <select id="getList" resultType="com.srwasu.module.ozon.controller.admin.product.vo.ProductVO">
+        SELECT p.id,
+        p.category_id categoryId,
+        p.name,
+        p.eval,
+        p.rating,
+        p.content_rating contentRating,
+        p.brand_id brandId,
+        pd.certificate_id certificateId,
+        p.description,
+        p.info,
+        p.origin,
+        p.property,
+        pd.id detailId,
+        pd.original_price originalPrice,
+        pd.price,
+        pd.num,
+        pd.volume,
+        pd.front_volume frontVolume,
+        pd.weight,
+        pd.front_weight frontWeight,
+        pd.feature,
+        pd.img_url imgUrl,
+        pd.video_url videoUrl,
+        pd.video_img_url videoImgUrl,
+        pd.imgx_url imgxUrl,
+        pd.sku,
+        pd.code,
+        pd.bar_code barCode,
+        pd.color_sample colorSample,
+        pd.status,
+        pd.create_time createTime,
+        pd.update_time updateTime
+        FROM ozon_product_detail pd
+        LEFT JOIN ozon_product p ON p.id = pd.product_id
+        where
+        p.store_id = #{storeId} and p.match_id = #{matchId}
+        <if test="status!=null">
+            and pd.status = #{status}
+        </if>
+        <if test="query!=null and query!=''">
+            and (pd.sku like concat('%',#{query},'%') or p.`name` like concat('%',#{query},'%')
+            or pd.bar_code like concat('%',#{query},'%') or pd.code like concat('%',#{query},'%'))
+        </if>
+    </select>
+
+    <select id="getProductListByQuery" resultType="com.srwasu.module.ozon.controller.admin.product.vo.ProductListVO">
+        SELECT pd.id,
+               pd.img_url img,
+               pd.sku,
+               pd.`code`,
+               p.NAME,
+               p.category_id     category,
+               pd.original_price originalPrice,
+               pd.price,
+               pd.num
+        FROM ozon_product_detail pd
+                 LEFT JOIN ozon_product p ON p.id = pd.product_id
+       where
+            p.store_id = #{storeId} and p.match_id = #{matchId} and pd.status = 0
+            <if test="query!=null and query!=''">
+                and (pd.id = #{query} or pd.sku like concat('%',#{query},'%') or p.`name` like concat('%',#{query},'%'))
+            </if>
+    </select>
+
+    <select id="getCertificateList" resultType="com.srwasu.module.ozon.controller.admin.product.vo.CertificateProductVO">
+        SELECT pd.id,
+               pd.img_url imgUrl,
+               pd.sku,
+               pd.code,
+               p.NAME,
+               pd.status
+        FROM ozon_product_detail pd
+                 LEFT JOIN ozon_product p ON p.id = pd.product_id
+        where pd.certificate_id = #{certificateId}
+    </select>
+
+    <select id="getAdvertList" resultType="com.srwasu.module.ozon.controller.admin.product.vo.CertificateProductVO">
+        SELECT pd.id,
+        pd.img_url imgUrl,
+        pd.sku,
+        pd.code,
+        p.NAME,
+        pd.status
+        FROM ozon_product_detail pd
+        LEFT JOIN ozon_product p ON p.id = pd.product_id
+        <where>
+            <if test="ids!=null and ids.size>0">
+                pd.id in
+                <foreach collection="ids" item="id" open="(" close=")" separator=",">
+                    #{id}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+</mapper>

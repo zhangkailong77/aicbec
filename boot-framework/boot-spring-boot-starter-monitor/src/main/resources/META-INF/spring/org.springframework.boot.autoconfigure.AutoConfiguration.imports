@@ -1,0 +1,2 @@
+com.srwasu.framework.tracer.config.BootTracerAutoConfiguration
+com.srwasu.framework.tracer.config.BootMetricsAutoConfiguration

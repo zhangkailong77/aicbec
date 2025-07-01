@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.srwasu.module.ozon.dal.mysql.discount.DiscountProductMapper">
+
+    <!-- 删除促销活动中的商品 -->
+    <delete id="deleteProductsFromPromotion">
+        UPDATE ozon_promotion
+        SET product_ids = NULL
+        WHERE id = #{promotionId}
+    </delete>
+
+    <!-- 添加商品到促销活动 -->
+    <update id="addProductIdsToPromotion">
+        UPDATE ozon_promotion
+        SET product_ids = CONCAT(IFNULL(product_ids, ''), #{productIds})
+        WHERE id = #{promotionId}
+    </update>
+
+</mapper>
