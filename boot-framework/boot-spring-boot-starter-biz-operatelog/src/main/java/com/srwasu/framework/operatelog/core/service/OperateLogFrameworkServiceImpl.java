@@ -24,5 +24,4 @@ public class OperateLogFrameworkServiceImpl implements OperateLogFrameworkServic
         OperateLogCreateReqDTO reqDTO = BeanUtil.toBean(operateLog, OperateLogCreateReqDTO.class);
         operateLogApi.createOperateLog(reqDTO);
     }
-
 }

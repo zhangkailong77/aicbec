@@ -133,6 +133,7 @@ public class BootWebSecurityConfigurerAdapter {
                 .antMatchers("/captcha/get", "/captcha/check").permitAll()
                 .antMatchers("/admin-api/amazon/**").permitAll()
                 .antMatchers("/admin-api/infra/file/upload").permitAll()
+                .antMatchers("/admin-api/tracks/**").permitAll()
                 // ②：每个项目的自定义规则
                 .and().authorizeRequests(registry -> // 下面，循环设置自定义规则
                         authorizeRequestsCustomizers.forEach(customizer -> customizer.customize(registry)))

@@ -9,6 +9,7 @@ import com.srwasu.framework.common.pojo.CommonResult;
 import com.srwasu.framework.common.util.json.JsonUtils;
 import com.srwasu.framework.common.util.monitor.TracerUtils;
 import com.srwasu.framework.common.util.servlet.ServletUtils;
+import com.srwasu.framework.operatelog.core.annotations.NoOperateLog;
 import com.srwasu.framework.operatelog.core.enums.OperateTypeEnum;
 import com.srwasu.framework.operatelog.core.service.OperateLog;
 import com.srwasu.framework.operatelog.core.service.OperateLogFrameworkService;
@@ -32,6 +33,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Array;
+import java.lang.reflect.Method;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.function.Predicate;
@@ -159,6 +161,13 @@ public class OperateLogAspect {
         fillRequestFields(operateLogObj);
         // 补全方法信息
         fillMethodFields(operateLogObj, joinPoint, operateLog, startTime, result, exception);
+
+        // 判断方法是否被 @NoOperateLog 注解标记
+        MethodSignature signature = (MethodSignature) joinPoint.getSignature();
+        Method method = signature.getMethod();
+        if (method.isAnnotationPresent(NoOperateLog.class)) {
+            return; // 跳过日志记录
+        }
 
         // 异步记录日志
         operateLogFrameworkService.createOperateLog(operateLogObj);

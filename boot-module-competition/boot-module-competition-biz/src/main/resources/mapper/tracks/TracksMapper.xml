@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.srwasu.module.race.dal.mysql.tracks.TracksMapper">
+    <!-- 社会通道 -->
+    <insert id="insertSocialTrack">
+        INSERT INTO track_social_registration_info (company_name, project_name, service_scope, project_leader, phone, registration_form_url, certificate_url, update_time, status)
+        VALUES (#{companyName}, #{projectName}, #{serviceScope}, #{projectLeader}, #{phone}, #{registrationFormUrl}, #{certificateUrl}, #{updateTime}, #{status})
+    </insert>
+
+    <delete id="deleteSocialTrackById">
+        DELETE FROM track_social_registration_info
+        WHERE id = #{id}
+    </delete>
+
+    <select id="selectSocialTrackById" resultType="com.srwasu.module.race.dal.dataobject.tracks.SocialTracksDO">
+        SELECT *
+        FROM track_social_registration_info
+        WHERE id = #{id}
+    </select>
+
+    <update id="updateSocialTrack">
+        UPDATE track_social_registration_info
+        SET company_name       = #{companyName},
+            project_name     = #{projectName},
+            service_scope    = #{serviceScope},
+            project_leader   = #{projectLeader},
+            phone            = #{phone},
+            registration_form_url = #{registrationFormUrl},
+            certificate_url  = #{certificateUrl},
+            update_time      = #{updateTime},
+            status           = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <select id="countSocialTracks" resultType="int">
+        SELECT COUNT(*) FROM track_social_registration_info
+        <where>
+            <if test="companyName != null and companyName != ''">
+                AND company_name LIKE CONCAT('%', #{companyName}, '%')
+            </if>
+            <if test="projectName != null and projectName != ''">
+                AND project_name LIKE CONCAT('%', #{projectName}, '%')
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectSocialTracks" resultType="com.srwasu.module.race.dal.dataobject.tracks.SocialTracksDO">
+        <bind name="offset" value="(pageNo - 1) * pageSize"/>
+        <bind name="limit" value="pageSize"/>
+
+        SELECT *
+        FROM track_social_registration_info
+        <where>
+            <if test="companyName != null and companyName != ''">
+                AND company_name LIKE CONCAT('%', #{companyName}, '%')
+            </if>
+            <if test="projectName != null and projectName != ''">
+                AND project_name LIKE CONCAT('%', #{projectName}, '%')
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="selectAllSocialTracks" resultType="com.srwasu.module.race.dal.dataobject.tracks.SocialTracksDO">
+        SELECT *
+        FROM track_social_registration_info
+    </select>
+
+    <select id="selectSocialByPhone" resultType="com.srwasu.module.race.dal.dataobject.tracks.SocialTracksDO">
+        SELECT *
+        FROM track_social_registration_info
+        WHERE phone = #{phone}
+        LIMIT 1
+    </select>
+
+    <!--院校通道-->
+    <insert id="insertSchoolTrack">
+        INSERT INTO track_school_registration_info (school_name, school_leader_name, school_leader_office, phone, registration_form_url, certificate_url, update_time, status)
+        VALUES (#{schoolName}, #{schoolLeaderName}, #{schoolLeaderOffice}, #{phone}, #{registrationFormUrl}, #{certificateUrl}, #{updateTime}, #{status})
+    </insert>
+
+    <delete id="deleteSchoolTrackById">
+        DELETE FROM track_school_registration_info
+        WHERE id = #{id}
+    </delete>
+
+    <select id="selectSchoolTrackById" resultType="com.srwasu.module.race.dal.dataobject.tracks.SchoolTracksDO">
+        SELECT *
+        FROM track_school_registration_info
+        WHERE id = #{id}
+    </select>
+
+    <update id="updateSchoolTrack">
+        UPDATE track_school_registration_info
+        SET school_name          = #{schoolName},
+            school_leader_name   = #{schoolLeaderName},
+            school_leader_office = #{schoolLeaderOffice},
+            phone                = #{phone},
+            registration_form_url = #{registrationFormUrl},
+            certificate_url      = #{certificateUrl},
+            update_time          = #{updateTime},
+            status               = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <select id="countSchoolTracks" resultType="int">
+        SELECT COUNT(*) FROM track_school_registration_info
+        <where>
+            <if test="schoolName != null and schoolName != ''">
+                AND school_name LIKE CONCAT('%', #{schoolName}, '%')
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectSchoolByPhone" resultType="com.srwasu.module.race.dal.dataobject.tracks.SchoolTracksDO">
+        SELECT *
+        FROM track_school_registration_info
+        WHERE phone = #{phone}
+            LIMIT 1
+    </select>
+
+    <select id="selectSchoolTracks" resultType="com.srwasu.module.race.dal.dataobject.tracks.SchoolTracksDO">
+        <bind name="offset" value="(pageNo - 1) * pageSize"/>
+        <bind name="limit" value="pageSize"/>
+
+        SELECT *
+        FROM track_school_registration_info
+        <where>
+            <if test="schoolName != null">
+                AND school_name LIKE CONCAT('%', #{schoolName}, '%')
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="selectAllSchoolTracks" resultType="com.srwasu.module.race.dal.dataobject.tracks.SchoolTracksDO">
+        SELECT *
+        FROM track_school_registration_info
+    </select>
+
+</mapper>
