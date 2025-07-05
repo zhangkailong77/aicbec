@@ -1,0 +1,2 @@
+com.srwasu.framework.security.config.BootSecurityAutoConfiguration
+com.srwasu.framework.security.config.BootWebSecurityConfigurerAdapter

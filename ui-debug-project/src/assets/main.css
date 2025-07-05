@@ -1,0 +1,19 @@
+/* main.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  在这里定义我们的自定义动画。
+  @layer utilities 确保它可以被 Tailwind 正确处理。
+*/
+/* @layer utilities {
+  @keyframes aurora {
+    from {
+      background-position: 0% 50%;
+    }
+    to {
+      background-position: 100% 50%;
+    }
+  }
+} */

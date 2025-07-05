@@ -1,0 +1,67 @@
+/*
+ * @Author: lijiangdong
+ * @Date: 2024-01-29 17:22:57
+ * @LastEditTime: 2024-01-29 18:38:08
+ * @LastEditors: lijiangdong
+ * @FilePath: \srwasu-cbec-web\src\views\B2B\productPublish\json\color.ts
+ * @Description: 颜色数组写死
+ */
+
+export const colorList = [
+  { label: 'Red', value: 'Red' },
+  { label: 'Purple', value: 'Purple' },
+  { label: 'GRAY', value: 'GRAY' },
+  { label: 'Blue', value: 'Blue' },
+  { label: 'Black', value: 'Black' },
+  { label: 'Green', value: 'Green' },
+  { label: 'Brown', value: 'Brown' },
+  { label: 'White', value: 'White' },
+  { label: 'Gold', value: 'Gold' },
+  { label: 'Yellow', value: 'Yellow' },
+  { label: 'Other', value: 'Other' },
+  { label: 'Ivory', value: 'Ivory' },
+  { label: 'Silver', value: 'Silver' },
+  { label: 'Orange', value: 'Orange' },
+  { label: 'Beige', value: 'Beige' },
+  { label: 'Pink', value: 'Pink' },
+  { label: 'Army Green', value: 'Army Green' },
+  { label: 'Buff', value: 'Buff' },
+  { label: 'Chocolate', value: 'Chocolate' },
+  { label: 'Color', value: 'Color' },
+  { label: 'Dark Gray', value: 'Dark Gray' },
+  { label: 'Dark Khaki', value: 'Dark Khaki' },
+  { label: 'Deep Purple', value: 'Deep Purple' },
+  { label: 'LIGHT GRAY', value: 'LIGHT GRAY' },
+  { label: 'Light Green', value: 'Light Green' },
+  { label: 'Navy Blue', value: 'Navy Blue' },
+  { label: 'Red wine', value: 'Red wine' },
+  { label: 'RICE WHITE', value: 'RICE WHITE' },
+  { label: 'Sky Blue', value: 'Sky Blue' },
+  { label: 'Transparent', value: 'Transparent' },
+  { label: 'VIOLET', value: 'VIOLET' },
+  { label: 'CORAL RED', value: 'CORAL RED' },
+  { label: 'Turquoise', value: 'Turquoise' },
+  { label: 'Light Blue', value: 'Light Blue' },
+  { label: 'Burgundy', value: 'Burgundy' },
+  { label: 'Fuchsia', value: 'Fuchsia' },
+  { label: 'MINT', value: 'MINT' },
+  { label: 'NAVY', value: 'NAVY' },
+  { label: 'Khaki', value: 'Khaki' },
+  { label: 'Lavender', value: 'Lavender' },
+  { label: 'Dark blue', value: 'Dark blue' },
+  { label: 'Champagne', value: 'Champagne' },
+  { label: 'Golden', value: 'Golden' },
+  { label: 'Rose Madder', value: 'Rose Madder' },
+  { label: 'Stripe', value: 'Stripe' },
+  { label: 'Check', value: 'Check' },
+  { label: 'Plum', value: 'Plum' },
+  { label: 'Coffee', value: 'Coffee' },
+  { label: 'Grey', value: 'Grey' },
+  { label: 'Camel', value: 'Camel' },
+  { label: 'Dark Grey', value: 'Dark Grey' },
+  { label: 'Dark Green', value: 'Dark Green' },
+  { label: 'Multi', value: 'Multi' },
+  { label: 'Clear', value: 'Clear' },
+  { label: 'Light Yellow', value: 'Light Yellow' },
+  { label: 'Light Grey', value: 'Light Grey' }
+]

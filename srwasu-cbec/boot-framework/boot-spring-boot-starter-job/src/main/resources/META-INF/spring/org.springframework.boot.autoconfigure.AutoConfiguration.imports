@@ -1,0 +1,2 @@
+com.srwasu.framework.quartz.config.BootQuartzAutoConfiguration
+com.srwasu.framework.quartz.config.BootAsyncAutoConfiguration
