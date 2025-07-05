@@ -12,5 +12,6 @@ import com.srwasu.framework.common.pojo.PageParam;
 public class SchoolTrackPageReqVO extends PageParam {
     private String schoolName;
     private String schoolLeaderName;
+    private String schoolLeaderOffice;
     private Integer status;
 }

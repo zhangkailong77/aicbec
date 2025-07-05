@@ -18,6 +18,5 @@ public class SocialTrackSaveReqVO {
     private String phone;
     private String registrationFormUrl;
     private String certificateUrl;
-    private LocalDateTime updateTime;
     private Integer status;
 }

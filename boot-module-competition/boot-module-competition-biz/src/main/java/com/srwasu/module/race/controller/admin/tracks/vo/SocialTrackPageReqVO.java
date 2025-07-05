@@ -13,14 +13,9 @@ import java.time.LocalDateTime;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public class SocialTrackPageReqVO extends PageParam {
-    private Long id;
     private String companyName;
     private String projectName;
     private String serviceScope;
     private String projectLeader;
-    private String phone;
-    private String registrationFormUrl;
-    private String certificateUrl;
-    private LocalDateTime updateTime;
     private Integer status;
 }

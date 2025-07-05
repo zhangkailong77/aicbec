@@ -251,5 +251,5 @@ justauth:
     timeout: 24h # 超时时长，目前只对 Redis 缓存生效，默认 3 分钟
 file:
   storage:
-    type: sftp  # 部署时改成 local，开发时写 sftp
+    type: local  # 部署时改成 local，开发时写 sftp
 

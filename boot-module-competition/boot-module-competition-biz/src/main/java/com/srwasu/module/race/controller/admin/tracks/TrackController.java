@@ -36,6 +36,7 @@ public class TrackController {
     @PostMapping("/social/create")
     // @Operation(summary = "创建社会赛道队伍")
     @PermitAll
+    @Parameter(name = "createReqVO", description = "创建队伍信息")
     public CommonResult<Integer> createSocialTrack(@RequestBody @Valid SocialTrackSaveReqVO createReqVO) {
         return success(trackService.createSocialTrack(createReqVO));
     }
@@ -78,6 +79,7 @@ public class TrackController {
     @PostMapping("/social/review")
     // @Operation(summary = "审核团队")
     @PermitAll
+    @Parameter()
     public CommonResult<Boolean> reviewSocialTrack(@Valid @RequestBody SocialTrackRespVO socialTrackRespVO) {
         trackService.reviewSocialTrack(socialTrackRespVO);
         return CommonResult.success(true);

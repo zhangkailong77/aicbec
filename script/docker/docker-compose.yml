@@ -60,31 +60,6 @@ services:
       - mysql
       - redis
 
-  admin:
-    container_name: boot-admin
-    build:
-      context: ./boot-ui-admin
-      args:
-        NODE_ENV:
-          ENV=${NODE_ENV:-production}
-          PUBLIC_PATH=${PUBLIC_PATH:-/}
-          VUE_APP_TITLE=${VUE_APP_TITLE:-跨境电商教学系统}
-          VUE_APP_BASE_API=${VUE_APP_BASE_API:-/admin-api}
-          VUE_APP_APP_NAME=${VUE_APP_APP_NAME:-/}
-          VUE_APP_TENANT_ENABLE=${VUE_APP_TENANT_ENABLE:-true}
-          VUE_APP_CAPTCHA_ENABLE=${VUE_APP_CAPTCHA_ENABLE:-true}
-          VUE_APP_DOC_ENABLE=${VUE_APP_DOC_ENABLE:-true}
-          VUE_APP_BAIDU_CODE=${VUE_APP_BAIDU_CODE:-fadc1bd5db1a1d6f581df60a1807f8ab}
-    image: boot-admin
-    restart: unless-stopped
-    ports:
-      - "2025:80"
-    volumes:
-      - ./boot-ui-admin:/app
-      - /home/yzcube/cube/nginx/html:/usr/share/nginx/html
-    depends_on:
-      - server
-
 volumes:
   mysql:
     driver: local
