@@ -13,13 +13,22 @@ import java.time.LocalDateTime;
 @Data
 @Schema(description = " 竞赛管理后台 - 院校赛道队伍 Response VO")
 public class SchoolTrackRespVO {
+    @Schema(description = "id", requiredMode = Schema.RequiredMode.REQUIRED, example = "1024")
     private Long id;
+    @Schema(description = "学校名称")
     private String schoolName;
+    @Schema(description = "学校负责人")
     private String schoolLeaderName;
+    @Schema(description = "学校负责人职务")
     private String schoolLeaderOffice;
+    @Schema(description = "学校负责人手机号")
     private String phone;
+    @Schema(description = "报名表链接")
     private String registrationFormUrl;
+    @Schema(description = "证书链接")
     private String certificateUrl;
+    @Schema(description = "更新时间")
     private LocalDateTime updateTime;
+    @Schema(description = "审核状态", requiredMode = Schema.RequiredMode.REQUIRED, example = "0, 1, 2")
     private Integer status;
 }

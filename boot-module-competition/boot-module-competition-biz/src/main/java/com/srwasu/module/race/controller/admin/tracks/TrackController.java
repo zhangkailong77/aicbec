@@ -34,15 +34,15 @@ public class TrackController {
 
     // 社会通道接口
     @PostMapping("/social/create")
-    // @Operation(summary = "创建社会赛道队伍")
+    @Operation(summary = "创建社会赛道队伍")
+    // @NoOperateLog
     @PermitAll
-    @Parameter(name = "createReqVO", description = "创建队伍信息")
     public CommonResult<Integer> createSocialTrack(@RequestBody @Valid SocialTrackSaveReqVO createReqVO) {
         return success(trackService.createSocialTrack(createReqVO));
     }
 
     @PutMapping("/social/update")
-    // @Operation(summary = "更新社会赛道队伍")
+    @Operation(summary = "更新社会赛道队伍")
     @PermitAll
     public CommonResult<Boolean> updateSocialTrack(@RequestBody @Valid SocialTrackSaveReqVO updateReqVO) {
         trackService.updateSocialTrack(updateReqVO);
@@ -50,7 +50,7 @@ public class TrackController {
     }
 
     @DeleteMapping("/social/delete")
-    // @Operation(summary = "删除社会赛道队伍")
+    @Operation(summary = "删除社会赛道队伍")
     @Parameter(name = "id", description = "编号", required = true)
     @PermitAll
     public CommonResult<Boolean> removeSocialTrack(@RequestParam("id") Long id) {
@@ -59,7 +59,7 @@ public class TrackController {
     }
 
     @GetMapping("/social/get")
-    // @Operation(summary = "获得社会赛道队伍")
+    @Operation(summary = "获得社会赛道队伍")
     @Parameter(name = "id", description = "编号", required = true, example = "1024")
     @PermitAll
     public CommonResult<SocialTrackRespVO> getSocialTrack(@RequestParam("id") Long id) {
@@ -67,9 +67,7 @@ public class TrackController {
     }
 
     @GetMapping("/social/page")
-    // @Operation(summary = "获得社会赛道队伍分页")
-    @Parameter(name = "pageNo", description = "页码，从 1 始", required = true, example = "1")
-    @Parameter(name = "pageSize", description = "每页条数，最大值为 100", required = true, example = "10")
+    @Operation(summary = "获得社会赛道队伍分页")
     @PermitAll
     public CommonResult<PageResult<SocialTrackRespVO>> getSocialTrackPage(@Valid SocialTrackPageReqVO pageReqVO) {
         return success(trackService.getSocialTrackPage(pageReqVO));
@@ -77,7 +75,7 @@ public class TrackController {
 
 
     @PostMapping("/social/review")
-    // @Operation(summary = "审核团队")
+    @Operation(summary = "审核社会赛道队伍")
     @PermitAll
     @Parameter()
     public CommonResult<Boolean> reviewSocialTrack(@Valid @RequestBody SocialTrackRespVO socialTrackRespVO) {
@@ -87,14 +85,14 @@ public class TrackController {
 
     // 院校赛道
     @PostMapping("/school/create")
-    // @Operation(summary = "创建院校赛道")
+    @Operation(summary = "创建院校赛道队伍")
     @PermitAll
     public CommonResult<Integer> createSchoolTrack(@Valid @RequestBody SchoolTrackSaveReqVO createReqVO) {
         return CommonResult.success(trackService.createSchoolTrack(createReqVO));
     }
 
     @PutMapping("/school/update")
-    // @Operation(summary = "更新院校赛道")
+    @Operation(summary = "更新院校赛道队伍")
     @PermitAll
     public CommonResult<Boolean> updateSchoolTrack(@Valid @RequestBody SchoolTrackSaveReqVO updateReqVO) {
         trackService.updateSchoolTrack(updateReqVO);
@@ -102,7 +100,7 @@ public class TrackController {
     }
 
     @DeleteMapping("/school/delete")
-    // @Operation(summary = "删除院校赛道")
+    @Operation(summary = "删除院校赛道队伍")
     @Parameter(name = "id", description = "编号", required = true)
     @PermitAll
     public CommonResult<Boolean> deleteSchoolTrack(@RequestParam("id") Long id) {
@@ -111,16 +109,14 @@ public class TrackController {
     }
 
     @GetMapping("/school/get")
-    // @Operation(summary = "获得院校赛道")
+    @Operation(summary = "获得院校赛道队伍")
     @Parameter(name = "id", description = "编号", required = true, example = "1024")
     @PermitAll
     public CommonResult<SchoolTrackRespVO> getSchoolTrack(@RequestParam("id") Long id) {
         return CommonResult.success(trackService.getSchoolTrackById(id));
     }
     @GetMapping("/school/page")
-    // @Operation(summary = "获得院校赛道分页")
-    @Parameter(name = "pageNo", description = "页码，从 1 始", required = true, example = "1")
-    @Parameter(name = "pageSize", description = "每页条数，最大值为 100", required = true, example = "10")
+    @Operation(summary = "获得院校赛道队伍分页")
     @PermitAll
     public CommonResult<PageResult<SchoolTrackRespVO>> getSchoolTrackPage(@Valid SchoolTrackPageReqVO pageReqVO) {
         return CommonResult.success(trackService.getSchoolTrackPage(pageReqVO));
@@ -135,7 +131,7 @@ public class TrackController {
     // }
 
     @PostMapping("/school/review")
-    // @Operation(summary = "审核团队")
+    @Operation(summary = "审核院校赛道队伍")
     @PermitAll
     public CommonResult<Boolean> reviewSchoolTrack(@Valid @RequestBody SchoolTrackRespVO schoolTrackRespVO) {
         trackService.reviewSchoolTrack(schoolTrackRespVO);

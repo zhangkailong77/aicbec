@@ -9,16 +9,23 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 
-@Schema(description = " 竞赛管理后台 - 竞赛单元团队新增/修改 Request VO")
+@Schema(description = " 竞赛管理后台 - 院校赛道队伍新增/修改 Request VO")
 @Data
 public class SchoolTrackSaveReqVO {
-
+    @Schema(description = "id")
     private Long id;
+    @Schema(description = "学校名称")
     private String schoolName;
+    @Schema(description = "学校负责人")
     private String schoolLeaderName;
+    @Schema(description = "学校负责人职务")
     private String schoolLeaderOffice;
+    @Schema(description = "学校负责人手机号")
     private String phone;
+    @Schema(description = "报名表链接")
     private String registrationFormUrl;
+    @Schema(description = "证书链接")
     private String certificateUrl;
+    @Schema(description = "审核状态", example = "0, 1, 2")
     private Integer status;
 }
