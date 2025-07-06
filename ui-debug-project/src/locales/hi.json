@@ -1,0 +1,27 @@
+{
+  "home": {
+    "title_1": "2025 आरसीईपी के लिए \"एआई+सीमा पार ई-कॉमर्स\"",
+    "title_2": "नवाचार और अनुप्रयोग प्रतियोगिता",
+    "btn_register": "पंजीकरण",
+    "btn_practice": "अभ्यास",
+    "btn_start": "प्रतियोगिता शुरू करें",
+    "btn_judge": "न्यायाधीश पोर्टल"
+  },
+  "common": {
+    "lang_zh": "中文",
+    "lang_en": "English",
+    "lang_ja": "日本語",
+    "lang_es": "Español",
+    "lang_ko": "한국어",
+    "lang_fr": "Français",
+    "lang_de": "Deutsch",
+    "lang_ru": "Русский",
+    "lang_pt": "Português",
+    "lang_ar": "العربية",
+    "lang_hi": "हिन्दी",
+    "lang_th": "ภาษาไทย",
+    "lang_vi": "Tiếng Việt",
+    "lang_ms": "Bahasa Melayu",
+    "lang_id": "Bahasa Indonesia"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "home": {
+    "title_1": "Concurso de Innovación y Aplicación 2025",
+    "title_2": "\"IA+Comercio Electrónico Transfronterizo\" para RCEP",
+    "btn_register": "Inscripción",
+    "btn_practice": "Práctica",
+    "btn_start": "Iniciar Concurso",
+    "btn_judge": "Portal del Jurado"
+  },
+  "common": {
+    "lang_zh": "中文",
+    "lang_en": "English",
+    "lang_ja": "日本語",
+    "lang_es": "Español",
+    "lang_ko": "한국어",
+    "lang_fr": "Français",
+    "lang_de": "Deutsch",
+    "lang_ru": "Русский",
+    "lang_pt": "Português",
+    "lang_ar": "العربية",
+    "lang_hi": "हिन्दी",
+    "lang_th": "ภาษาไทย",
+    "lang_vi": "Tiếng Việt",
+    "lang_ms": "Bahasa Melayu",
+    "lang_id": "Bahasa Indonesia"
+  }
+}

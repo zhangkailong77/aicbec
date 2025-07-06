@@ -1,0 +1,83 @@
+{
+  "home": {
+    "title_1": "2025面向东盟“AI+跨境电商”",
+    "title_2": "创新应用大赛",
+    "btn_register": "การลงทะเบียนเข้าร่วมการแข่งขัน",
+    "btn_practice": "การฝึกซ้อมสำหรับการแข่งขัน",
+    "btn_start": "เริ่มการแข่งขัน",
+    "btn_judge": "ทางเข้าของกรรมการผู้ตัดสิน",
+    "practice_tooltip": "สำหรับใช้เฉพาะทีมในสายการแข่งขันระดับสถาบันการศึกษาเท่านั้น",
+    "not_in_race_period": "当前未在赛程时间内",
+    "start_tooltip": "赛程未开始\n开放时间：{start} - {end}",
+    "admin_tooltip": "ทางเข้าของผู้ดูแลระบบ"
+  },
+  "info": {
+    "host_title": "หน่วยงานผู้จัดงานหลัก",
+    "organizer_title": "หน่วยงานผู้รับผิดชอบการดำเนินงาน",
+    "co_organizer_title": "协办单位",
+    "support_unit_title": "หน่วยงานผู้สนับสนุน",
+    "support_media_title": "สื่อมวลชน"
+  },
+  "register": {
+    "back_to_home": "กลับ",
+    "select_track_title": "เลือกสายการแข่งขันสำหรับลงทะเบียน",
+    "social_track_title": "สายการแข่งขันสำหรับองค์กรหรือมืออาชีพ",
+    "institution_track_title": "สายการแข่งขันสำหรับสถาบันการศึกษา",
+    "back_to_select": "กลับ",
+    "social_form_title": "แบบฟอร์มลงทะเบียนสำหรับสายการแข่งขันภาคองค์กร",
+    "institution_form_title": "แบบฟอร์มลงทะเบียนสำหรับสายการแข่งขันระดับสถาบันการศึกษา",
+    "submit_confirm_title": "ยืนยันการส่ง",
+    "submit_confirm_content": "คุณแน่ใจหรือไม่ว่าต้องการส่งข้อมูลการลงทะเบียน? หลังจากส่งแล้วจะไม่สามารถแก้ไขได้",
+    "submit_confirm_ok": "ยืนยัน",
+    "submit_confirm_cancel": "ยกเลิก",
+    "duplicate_phone": "该手机号已报名，请勿重复提交！",
+    "submit_success": "报名成功！",
+    "submit_cancel": "已取消提交"
+  },
+  "formSocial": {
+    "country": "ประเทศ/ภูมิภาค",
+    "company_name": "ชื่อบริษัท",
+    "project_name": "ชื่อโครงการ",
+    "project_manager": "หัวหน้าโครงการ",
+    "contact": "ข้อมูลการติดต่อ (หมายเลขโทรศัพท์มือถือ)",
+    "registration_file": "แบบฟอร์มลงทะเบียน（Excel）",
+    "registration_pdf": "报名表扫描版（PDF）",
+    "upload_btn": "คลิกเพื่ออัปโหลด",
+    "submit_btn": "ส่งแบบฟอร์มลงทะเบียน",
+    "download_template": "下载报名表模板",
+    "registration_file_tip": "请先 <a href=\"/社会赛道参赛报名表.xlsx\" download>下载报名表模板</a>，填写后上传 Excel 文件。",
+    "registration_pdf_tip": "请将已填写的报名表打印并签字盖章后，扫描成 PDF 文件上传。",
+    "required_company_name": "กรุณากรอกชื่อบริษัทของคุณ",
+    "required_project_name": "กรุณากรอกชื่อโครงการ",
+    "required_project_manager": "กรุณากรอกชื่อหัวหน้าโครงการ",
+    "required_contact": "กรุณากรอกข้อมูลการติดต่อ",
+    "required_registration_file": "กรุณาอัปโหลดแบบฟอร์มลงทะเบียน (ไฟล์ Excel)",
+    "required_registration_pdf": "กรุณาอัปโหลดแบบฟอร์มลงทะเบียนฉบับสแกน (PDF)"
+  },
+  "formInstitution": {
+    "country": "ประเทศ/ภูมิภาค",
+    "school_name": "ชื่อสถาบัน",
+    "manager_name": "ชื่อผู้รับผิดชอบของสถาบัน",
+    "manager_title": "ตำแหน่งของผู้รับผิดชอบสถาบัน",
+    "contact": "ข้อมูลการติดต่อ (หมายเลขโทรศัพท์มือถือ)",
+    "registration_file": "แบบฟอร์มลงทะเบียน（Excel）",
+    "registration_pdf": "报名表扫描版（PDF）",
+    "upload_btn": "คลิกเพื่ออัปโหลด",
+    "submit_btn": "ส่งแบบฟอร์มลงทะเบียน",
+    "required_school_name": "กรุณากรอกชื่อสถาบัน",
+    "required_manager_name": "กรุณากรอกชื่อผู้รับผิดชอบของสถาบัน",
+    "required_manager_title": "กรุณากรอกตำแหน่งของผู้รับผิดชอบสถาบัน",
+    "required_contact": "กรุณากรอกข้อมูลการติดต่อ",
+    "required_registration_file": "กรุณาอัปโหลดแบบฟอร์มลงทะเบียน (ไฟล์ Excel)",
+    "required_registration_pdf": "กรุณาอัปโหลดแบบฟอร์มลงทะเบียนฉบับสแกน (PDF)",
+    "registration_file_tip_school": "请先 <a href=\"/院校赛道参赛报名表.xlsx\" download>下载报名表模板</a>，填写后上传 Excel 文件。",
+    "registration_pdf_tip": "请将已填写的报名表打印并签字盖章后，扫描成 PDF 文件上传。"
+  },
+  "common": {
+    "lang_zh": "中文",
+    "lang_en": "English",
+    "lang_th": "ภาษาไทย",
+    "lang_vi": "Tiếng Việt",
+    "lang_ms": "Bahasa Melayu"
+  }
+}

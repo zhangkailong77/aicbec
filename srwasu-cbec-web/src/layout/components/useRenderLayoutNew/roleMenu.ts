@@ -51,12 +51,12 @@ export const judgesMenuList = markRaw([
     icon: Grid
   },
   {
-    title: '方案作品列表',
+    title: '作品列表',
     url: '/judges/competition',
     icon: FolderOpened
   },
   {
-    title: '直播作品列表',
+    title: '视频列表',
     url: '/judges/practice',
     icon: VideoCamera
   },

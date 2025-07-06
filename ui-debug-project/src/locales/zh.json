@@ -1,0 +1,92 @@
+{
+  "home": {
+    "title_1": "2025面向东盟“AI+跨境电商”",
+    "title_2": "创新应用大赛",
+    "btn_register": "竞赛报名",
+    "btn_practice": "竞赛练习",
+    "btn_start": "开始竞赛",
+    "btn_judge": "评委入口",
+    "practice_tooltip": "仅限院校赛道团队使用",
+    "not_in_race_period": "当前未在赛程时间内",
+    "start_tooltip": "赛程未开始\n开放时间：{start} - {end}",
+    "admin_tooltip": "管理员入口"
+  },
+  "login": {
+    "title": "用户登录",
+    "phonePlaceholder": "请输入手机号",
+    "passwordPlaceholder": "请输入密码",
+    "loginButton": "登 录",
+    "back": "返回"
+  },
+  "info": {
+    "host_title": "主办单位:",
+    "organizer_title": "承办单位:",
+    "co_organizer_title": "协办单位:",
+    "support_unit_title": "支持单位:",
+    "support_media_title": "支持媒体:"
+  },
+  "register": {
+    "back_to_home": "返回",
+    "select_track_title": "选择报名赛道",
+    "social_track_title": "社会赛道",
+    "institution_track_title": "院校赛道",
+    "back_to_select": "返回",
+    "social_form_title": "社会赛道报名表",
+    "institution_form_title": "院校赛道报名表",
+    "submit_confirm_title": "确认提交",
+    "submit_confirm_content": "您确定要提交报名信息吗？提交后不可修改。",
+    "submit_confirm_ok": "确定",
+    "submit_confirm_cancel": "取消",
+    "duplicate_phone": "该手机号已报名，请勿重复提交！",
+    "submit_success": "报名成功！",
+    "submit_cancel": "已取消提交"
+  },
+  "formSocial": {
+    "country": "国家/地区",
+    "company_name": "企业名称",
+    "project_name": "项目名称",
+    "project_manager": "项目负责人",
+    "contact": "联系方式(手机号)",
+    "registration_file": "报名表（Excel）",
+    "registration_pdf": "报名表扫描版（PDF）",
+    "upload_btn": "点击上传",
+    "submit_btn": "提交报名",
+    "download_template": "下载报名表模板",
+    "registration_file_tip": "请先 <a href=\"/社会赛道参赛报名表.xlsx\" download>下载报名表模板</a>，填写后上传 Excel 文件。",
+    "registration_pdf_tip": "请将已填写的报名表打印并签字盖章后，扫描成 PDF 文件上传。",
+    "required_country": "请选择您的国家或地区",
+    "required_company_name": "请输入企业名称",
+    "required_project_name": "请输入项目名称",
+    "required_project_manager": "请输入项目负责人姓名",
+    "required_contact": "请输入联系方式",
+    "required_registration_file": "请上传报名表（Excel）",
+    "required_registration_pdf": "请上传报名表扫描版（PDF）"
+  },
+  "formInstitution": {
+    "country": "国家/地区",
+    "school_name": "院校名称",
+    "manager_name": "院校负责人姓名",
+    "manager_title": "院校负责人职务",
+    "contact": "联系方式(手机号)",
+    "registration_file": "报名表（Excel）",
+    "registration_pdf": "报名表扫描版（PDF）",
+    "upload_btn": "点击上传",
+    "submit_btn": "提交报名",
+    "required_country": "请选择您的国家或地区",
+    "required_school_name": "请输入院校名称",
+    "required_manager_name": "请输入院校负责人姓名",
+    "required_manager_title": "请输入院校负责人职务",
+    "required_contact": "请输入联系方式",
+    "required_registration_file": "请上传报名表（Excel）",
+    "required_registration_pdf": "请上传报名表扫描版（PDF）",
+    "registration_file_tip_school": "请先 <a href=\"/院校赛道参赛报名表.xlsx\" download>下载报名表模板</a>，填写后上传 Excel 文件。",
+    "registration_pdf_tip": "请将已填写的报名表打印并签字盖章后，扫描成 PDF 文件上传。"
+  },
+  "common": {
+    "lang_zh": "中文",
+    "lang_en": "English",
+    "lang_th": "ภาษาไทย",
+    "lang_vi": "Tiếng Việt",
+    "lang_ms": "Bahasa Melayu"
+  }
+}

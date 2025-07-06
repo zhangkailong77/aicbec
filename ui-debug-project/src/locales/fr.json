@@ -1,0 +1,27 @@
+{
+    "home": {
+        "title_1": "Concours d'Innovation et d'Application 2025",
+        "title_2": "\"IA+E-commerce Transfrontalier\" pour le RCEP",
+        "btn_register": "Inscription",
+        "btn_practice": "Pratique",
+        "btn_start": "Démarrer",
+        "btn_judge": "Portail des Juges"
+    },
+    "common": {
+        "lang_zh": "中文",
+        "lang_en": "English",
+        "lang_ja": "日本語",
+        "lang_es": "Español",
+        "lang_ko": "한국어",
+        "lang_fr": "Français",
+        "lang_de": "Deutsch",
+        "lang_ru": "Русский",
+        "lang_pt": "Português",
+        "lang_ar": "العربية",
+        "lang_hi": "हिन्दी",
+        "lang_th": "ภาษาไทย",
+        "lang_vi": "Tiếng Việt",
+        "lang_ms": "Bahasa Melayu",
+        "lang_id": "Bahasa Indonesia"
+    }
+}

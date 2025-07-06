@@ -2,34 +2,17 @@
   <div class="wrap">
     <div class="header">
       <el-breadcrumb :separator-icon="ArrowRight">
-        <el-breadcrumb-item replace :to="{ path: '/manage/index' }"
-          >首页</el-breadcrumb-item
-        >
+        <el-breadcrumb-item replace :to="{ path: '/manage/index' }">首页</el-breadcrumb-item>
         <el-breadcrumb-item>赛程管理</el-breadcrumb-item>
       </el-breadcrumb>
     </div>
     <div class="box" :style="'height:' + viewportHeight + 'px'">
       <div>
-        <el-input
-          v-model="courseVal"
-          class="input"
-          size="large"
-          placeholder="请输入赛程名称"
-        />
+        <el-input v-model="courseVal" class="input" size="large" placeholder="请输入赛程名称" />
         <el-select
-          v-model="courseTypes"
-          @change="courseTypeChange"
-          class="m-2 input"
-          placeholder="请选择赛程类型"
-          size="large"
-          style="width: 240px"
-        >
-          <el-option
-            v-for="item in options"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          />
+v-model="courseTypes" @change="courseTypeChange" class="m-2 input" placeholder="请选择赛程类型" size="large"
+          style="width: 240px">
+          <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
         <el-button size="large" @click="seek">查询</el-button>
         <el-button size="large" :icon="Plus" @click="addCourse">添加赛程</el-button>
@@ -54,28 +37,25 @@
               <el-tag type="primary">未开始</el-tag>
             </div>
             <div
-              v-else-if="
-                currentTimestamp > getTimestamp(scope.row.startTime) &&
-                currentTimestamp < getTimestamp(scope.row.endTime)
-              "
-            >
+v-else-if="
+              currentTimestamp > getTimestamp(scope.row.startTime) &&
+              currentTimestamp < getTimestamp(scope.row.endTime)
+            ">
               <el-tag type="success">竞赛进行</el-tag>
             </div>
 
             <div
-              v-else-if="
-                currentTimestamp > getTimestamp(scope.row.endTime) &&
-                currentTimestamp < getTimestamp(scope.row.pstartTime)
-              "
-            >
+v-else-if="
+              currentTimestamp > getTimestamp(scope.row.endTime) &&
+              currentTimestamp < getTimestamp(scope.row.pstartTime)
+            ">
               <el-tag type="primary">等待评审</el-tag>
             </div>
             <div
-              v-else-if="
-                currentTimestamp > getTimestamp(scope.row.pstartTime) &&
-                currentTimestamp < getTimestamp(scope.row.pendTime)
-              "
-            >
+v-else-if="
+              currentTimestamp > getTimestamp(scope.row.pstartTime) &&
+              currentTimestamp < getTimestamp(scope.row.pendTime)
+            ">
               <el-tag type="warning">评审中</el-tag>
             </div>
             <div v-else>
@@ -96,54 +76,27 @@
       </el-table>
       <div class="elPagination">
         <el-pagination
-          v-model:current-page="currentPage"
-          v-model:page-size="pageSize"
-          :small="small"
-          :disabled="disabled"
-          :background="background"
-          layout="prev, pager, next, jumper"
-          :total="currentPageTotal"
-          @current-change="handleCurrentChange"
-        />
+v-model:current-page="currentPage" v-model:page-size="pageSize" :small="small"
+          :disabled="disabled" :background="background" layout="prev, pager, next, jumper" :total="currentPageTotal"
+          @current-change="handleCurrentChange" />
       </div>
     </div>
 
     <el-dialog
-      v-model="visible"
-      :title="`${formType == 'add' ? '添加' : '编辑'}赛程`"
-      class="el-dialogs"
-      style="border-radius: 20px"
-      top="5%"
-    >
+v-model="visible" :title="`${formType == 'add' ? '添加' : '编辑'}赛程`" class="el-dialogs"
+      style="border-radius: 20px" top="5%">
       <div class="el-dialog-box">
         <div class="el-dialog-box-line">
           <div class="el-dialog-box-line-div">
             <span class="span">赛程名称：</span>
-            <el-input
-              v-model="addCourseVal"
-              class="input"
-              size="large"
-              placeholder="请输入赛程名称"
-              style="width: 300px"
-            />
+            <el-input v-model="addCourseVal" class="input" size="large" placeholder="请输入赛程名称" style="width: 300px" />
           </div>
           <div class="el-dialog-box-line-div">
             <span class="span">赛程类型：</span>
             <el-select
-              :disabled="formType == 'update'"
-              v-model="addCourseTypes"
-              class="m-2 input"
-              placeholder="请选择赛程类型"
-              @change="courseOptions"
-              size="large"
-              style="width: 300px"
-            >
-              <el-option
-                v-for="item in addCourseOptions"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value"
-              />
+:disabled="formType == 'update'" v-model="addCourseTypes" class="m-2 input" placeholder="请选择赛程类型"
+              @change="courseOptions" size="large" style="width: 300px">
+              <el-option v-for="item in addCourseOptions" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
           </div>
         </div>
@@ -151,19 +104,9 @@
           <div class="el-dialog-box-line-div">
             <span class="span">赛程省份：</span>
             <el-select
-              v-model="courseProvince"
-              placeholder="请选择赛程省份"
-              @change="provinceChange"
-              class="input"
-              size="large"
-              style="width: 300px"
-            >
-              <el-option
-                v-for="item in provinces"
-                :key="item.name"
-                :label="item.label"
-                :value="item.label"
-              />
+v-model="courseProvince" placeholder="请选择赛程省份" @change="provinceChange" class="input"
+              size="large" style="width: 300px">
+              <el-option v-for="item in provinces" :key="item.name" :label="item.label" :value="item.label" />
             </el-select>
           </div>
         </div>
@@ -171,29 +114,16 @@
           <div class="el-dialog-box-line-div">
             <span class="span">竞赛起始时间：</span>
             <el-date-picker
-              v-model="competitionStartTime"
-              type="datetime"
-              class="input"
-              size="large"
-              placeholder="请选择起始时间"
-              :default-time="defaultTime"
-              @change="handlerTime('start', $event)"
-              style="width: 300px"
-            />
+v-model="competitionStartTime" type="datetime" class="input" size="large"
+              placeholder="请选择起始时间" :default-time="defaultTime" @change="handlerTime('start', $event)"
+              style="width: 300px" />
           </div>
           <div class="el-dialog-box-line-div">
             <span class="span">竞赛结束时间：</span>
             <el-date-picker
-              v-model="competitionEndTime"
-              type="datetime"
-              class="input"
-              size="large"
-              placeholder="请选择结束时间"
-              :disabled-date="disabledDate"
-              :default-time="defaultTime"
-              @change="handlerTime('end', $event)"
-              style="width: 300px"
-            />
+v-model="competitionEndTime" type="datetime" class="input" size="large"
+              placeholder="请选择结束时间" :disabled-date="disabledDate" :default-time="defaultTime"
+              @change="handlerTime('end', $event)" style="width: 300px" />
           </div>
         </div>
         <!-- <div class="el-dialog-box-line">
@@ -268,44 +198,22 @@
             
           </div>
         </div> -->
-        <div
-          class="el-dialog-box-line"
-          style="align-items: flex-start; justify-content: flex-start"
-        >
+        <div class="el-dialog-box-line" style="align-items: flex-start; justify-content: flex-start">
           <span class="span">选择参赛队伍：</span>
           <el-table
-            ref="tableRef"
-            row-key="date"
-            :data="tableData1"
-            @select="selectManual"
-            @select-all="selectAll"
-            border="1"
-            style="width: 100%"
-            @filter-change="filterChange"
-          >
+ref="tableRef" row-key="date" :data="tableData1" @select="selectManual" @select-all="selectAll"
+            border="1" style="width: 100%" @filter-change="filterChange">
             <el-table-column type="selection" width="55" />
-            <el-table-column
-              prop="province"
-              label="省份"
-              width="180"
-              column-key="date"
-              :filters="provinceList"
-            />
+            <el-table-column prop="province" label="省份" width="180" column-key="date" :filters="provinceList" />
             <el-table-column prop="school" label="学校名称" style="flex: 1" />
             <el-table-column prop="name" label="团队名称" style="flex: 1" />
           </el-table>
         </div>
         <div class="elPagination">
           <el-pagination
-            v-model:current-page="currentPage2"
-            v-model:page-size="pageSize2"
-            :small="small"
-            :disabled="disabled"
-            :background="background"
-            layout="prev, pager, next, jumper"
-            :total="currentPageTotal2"
-            @current-change="handleCurrentChange2"
-          />
+v-model:current-page="currentPage2" v-model:page-size="pageSize2" :small="small"
+            :disabled="disabled" :background="background" layout="prev, pager, next, jumper" :total="currentPageTotal2"
+            @current-change="handleCurrentChange2" />
         </div>
         <div class="el-dialog-foter">
           <div @click="cancel">取消</div>
@@ -358,6 +266,14 @@ const addCourseOptions = [
     value: "1",
     label: "总决赛",
   },
+  {
+    value: "2",
+    label: "社会赛道",
+  },
+  {
+    value: "3",
+    label: "院校赛道",
+  },
 ];
 
 const competitionStartTime = ref(""); //竞赛起始时间
@@ -381,6 +297,14 @@ const options = [
   {
     value: "1",
     label: "总决赛",
+  },
+  {
+    value: "2",
+    label: "社会赛道",
+  },
+  {
+    value: "3",
+    label: "院校赛道",
   },
 ];
 
@@ -547,7 +471,7 @@ const changeJudges = async (e) => {
 
 //获取评委
 async function pingwei() {
-  const result = await BannerApi.juryPage({ pageNo: 1 ,pageSize:1});
+  const result = await BannerApi.juryPage({ pageNo: 1, pageSize: 1 });
   judgesOptions.value = result.list;
 }
 
@@ -749,10 +673,10 @@ const confirm = async () => {
   } else if (!addCourseTypes.value) {
     ElMessage.error("请选择赛程类型");
     return;
-  // } else if (!groupCount.value) {
-  //   ElMessage.error("请选择参赛分组数量");
-  //   return;
-     } else if (provinceFlag.value) {
+    // } else if (!groupCount.value) {
+    //   ElMessage.error("请选择参赛分组数量");
+    //   return;
+  } else if (provinceFlag.value) {
     if (!courseProvince.value) {
       ElMessage.error("请选择赛程省份");
       return;
@@ -765,7 +689,7 @@ const confirm = async () => {
     } else if (competitionEndTime.value < competitionStartTime.value) {
       ElMessage.error("竞赛结束时间不能小于竞赛开始时间");
       return;
-    } 
+    }
     // else if (!reviewStartTime.value) {
     //   ElMessage.error("请选择评审起始时间");
     //   return;
@@ -798,7 +722,7 @@ const confirm = async () => {
     } else if (competitionEndTime.value < competitionStartTime.value) {
       ElMessage.error("竞赛结束时间不能小于竞赛开始时间");
       return;
-    } 
+    }
     // else if (!reviewStartTime.value) {
     //   ElMessage.error("请选择评审起始时间");
     //   return;
@@ -1062,11 +986,11 @@ const totalPages = ref(1); // 总页数
 // 获取当前页评委数据的函数
 const fetchJudges = async () => {
   try {
-    const result = await BannerApi.juryPage({ pageNo: pageNo.value ,pageSize: 10});
+    const result = await BannerApi.juryPage({ pageNo: pageNo.value, pageSize: 10 });
     console.log(result)
-    
+
     if (result.list) {
-      const pageSize=10
+      const pageSize = 10
       judgesOptions.value = result.list; // 设置当前页的数据
       totalPages.value = Math.ceil(result.total / pageSize); // 计算总页数
       console.log(totalPages.value)
@@ -1104,6 +1028,7 @@ const prevPage = () => {
 .el-button {
   padding: 4px 10px;
 }
+
 .wrap {
   padding: 10px 20px;
 }
@@ -1218,7 +1143,7 @@ const prevPage = () => {
   margin-top: 40px;
 }
 
-.el-dialog-foter > div {
+.el-dialog-foter>div {
   width: 94px;
   height: 36px;
   line-height: 36px;
@@ -1226,7 +1151,7 @@ const prevPage = () => {
   cursor: pointer;
 }
 
-.el-dialog-foter > div:first-child {
+.el-dialog-foter>div:first-child {
   margin-right: 20px;
   background: #fff;
   border: 1px solid #ddd;
@@ -1237,7 +1162,7 @@ const prevPage = () => {
     3px 12px 5px 0 rgb(159 178 233 / 1%), 4px 19px 5px 0 rgb(159 178 233 / 0%);
 }
 
-.el-dialog-foter > div:last-child {
+.el-dialog-foter>div:last-child {
   color: #fff;
   background: #2742ac;
   border-radius: 10px;
