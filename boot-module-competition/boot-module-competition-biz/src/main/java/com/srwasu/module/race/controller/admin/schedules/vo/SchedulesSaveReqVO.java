@@ -15,7 +15,7 @@ public class SchedulesSaveReqVO {
     @Schema(description = "赛事名称", example = "芋艿")
     private String name;
 
-    @Schema(description = "赛事类型，0是全国预选赛，1是总决赛", example = "2")
+    @Schema(description = "赛事类型，0是全国预选赛，1是总决赛，2是社会赛道，3是院校赛道", example = "4")
     private Integer type;
 
     @Schema(description = "开始时间")
