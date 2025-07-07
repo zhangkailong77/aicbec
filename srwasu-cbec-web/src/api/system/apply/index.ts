@@ -3,8 +3,8 @@ import request from '@/config/axios'
 export interface getSocialContestVO {
   id: number
   companyName: string //公司名称
+  country: string //国家
   projectName: string //项目名称
-  serviceScope: string //服务领域
   projectLeader: string //项目负责人
   phone: string //联系方式
   registrationFormUrl: string //报名表，是一个文件路径，表格中提供下载按钮，点击下载
@@ -18,6 +18,7 @@ export interface getSocialContestVO {
 export interface getSchoolContestVO {
   id: number
   schoolName: string //学校名称
+  country: string //国家
   schoolLeaderName: string //学校负责人姓名
   schoolLeaderOffice: string //学校负责人职务
   phone: string //联系方式
@@ -27,6 +28,10 @@ export interface getSchoolContestVO {
   status: number //0未审核，1审核通过，2拒绝
 }
 
+// 获取国家列表
+export const getCountryList = async () => {
+  return await request.get({ url: '/race/country/list' })
+}
 
 // 查询社会赛道队伍分页列表
 export const getSocialContestPage = async (params: PageParam) => {

@@ -20,11 +20,9 @@
           <div class="action-buttons">
             <button class="solid-btn" @click="handleRegister">{{ $t('home.btn_register') }}</button>
             <div class="tooltip-wrapper">
-              <button
-                class="solid-btn"
-                @click="handlePractice"
-                :data-tooltip="practiceTooltip"
-              >{{ $t('home.btn_practice') }}</button>
+              <button class="solid-btn" @click="handlePractice" :data-tooltip="practiceTooltip">
+                {{ $t('home.btn_practice') }}
+              </button>
             </div>
             <div class="tooltip-wrapper">
               <button
@@ -33,11 +31,13 @@
                 :class="{ 'btn-disabled': !isInRacePeriod }"
                 @click="handleStart"
                 :data-tooltip="tooltipText"
-              >{{ $t('home.btn_start') }}</button>
+              >
+                {{ $t('home.btn_start') }}
+              </button>
             </div>
             <button class="solid-btn" @click="handleJudgeLogin">{{ $t('home.btn_judge') }}</button>
           </div>
-          
+
           <!-- 新闻轮播 -->
           <div class="marquee-container">
             <div class="marquee-wrapper">
@@ -46,35 +46,45 @@
                   <div class="news-badge">公告</div>
                   <div class="news-text">
                     <p class="news-title">大赛报名开始通知</p>
-                    <p class="news-message">2025面向RCEP"AI+跨境电商"创新应用大赛报名已正式开始，欢迎各高校师生踊跃参与！</p>
+                    <p class="news-message">
+                      2025面向RCEP"AI+跨境电商"创新应用大赛报名已正式开始，欢迎各高校师生踊跃参与！
+                    </p>
                   </div>
                 </div>
                 <div class="news-item">
                   <div class="news-badge">新闻</div>
                   <div class="news-text">
                     <p class="news-title">大赛启动仪式成功举办</p>
-                    <p class="news-message">2025面向RCEP"AI+跨境电商"创新应用大赛启动仪式于广西南宁成功举办，多家媒体报道。</p>
+                    <p class="news-message">
+                      2025面向RCEP"AI+跨境电商"创新应用大赛启动仪式于广西南宁成功举办，多家媒体报道。
+                    </p>
                   </div>
                 </div>
                 <div class="news-item">
                   <div class="news-badge">通知</div>
                   <div class="news-text">
                     <p class="news-title">参赛指南发布</p>
-                    <p class="news-message">大赛组委会已发布详细参赛指南，请各参赛队伍认真阅读，按要求准备参赛材料。</p>
+                    <p class="news-message">
+                      大赛组委会已发布详细参赛指南，请各参赛队伍认真阅读，按要求准备参赛材料。
+                    </p>
                   </div>
                 </div>
                 <div class="news-item">
                   <div class="news-badge">活动</div>
                   <div class="news-text">
                     <p class="news-title">赛前培训安排</p>
-                    <p class="news-message">大赛将于下周举办线上赛前培训，内容包括AI技术在跨境电商中的应用，请参赛选手关注通知。</p>
+                    <p class="news-message">
+                      大赛将于下周举办线上赛前培训，内容包括AI技术在跨境电商中的应用，请参赛选手关注通知。
+                    </p>
                   </div>
                 </div>
                 <div class="news-item">
                   <div class="news-badge">公告</div>
                   <div class="news-text">
                     <p class="news-title">评审专家名单公布</p>
-                    <p class="news-message">大赛评审专家名单已公布，包括多位跨境电商和AI领域的知名专家学者。</p>
+                    <p class="news-message">
+                      大赛评审专家名单已公布，包括多位跨境电商和AI领域的知名专家学者。
+                    </p>
                   </div>
                 </div>
               </div>
@@ -84,35 +94,45 @@
                   <div class="news-badge">公告</div>
                   <div class="news-text">
                     <p class="news-title">大赛报名开始通知</p>
-                    <p class="news-message">2025面向RCEP"AI+跨境电商"创新应用大赛报名已正式开始，欢迎各高校师生踊跃参与！</p>
+                    <p class="news-message">
+                      2025面向RCEP"AI+跨境电商"创新应用大赛报名已正式开始，欢迎各高校师生踊跃参与！
+                    </p>
                   </div>
                 </div>
                 <div class="news-item">
                   <div class="news-badge">新闻</div>
                   <div class="news-text">
                     <p class="news-title">大赛启动仪式成功举办</p>
-                    <p class="news-message">2025面向RCEP"AI+跨境电商"创新应用大赛启动仪式于广西南宁成功举办，多家媒体报道。</p>
+                    <p class="news-message">
+                      2025面向RCEP"AI+跨境电商"创新应用大赛启动仪式于广西南宁成功举办，多家媒体报道。
+                    </p>
                   </div>
                 </div>
                 <div class="news-item">
                   <div class="news-badge">通知</div>
                   <div class="news-text">
                     <p class="news-title">参赛指南发布</p>
-                    <p class="news-message">大赛组委会已发布详细参赛指南，请各参赛队伍认真阅读，按要求准备参赛材料。</p>
+                    <p class="news-message">
+                      大赛组委会已发布详细参赛指南，请各参赛队伍认真阅读，按要求准备参赛材料。
+                    </p>
                   </div>
                 </div>
                 <div class="news-item">
                   <div class="news-badge">活动</div>
                   <div class="news-text">
                     <p class="news-title">赛前培训安排</p>
-                    <p class="news-message">大赛将于下周举办线上赛前培训，内容包括AI技术在跨境电商中的应用，请参赛选手关注通知。</p>
+                    <p class="news-message">
+                      大赛将于下周举办线上赛前培训，内容包括AI技术在跨境电商中的应用，请参赛选手关注通知。
+                    </p>
                   </div>
                 </div>
                 <div class="news-item">
                   <div class="news-badge">公告</div>
                   <div class="news-text">
                     <p class="news-title">评审专家名单公布</p>
-                    <p class="news-message">大赛评审专家名单已公布，包括多位跨境电商和AI领域的知名专家学者。</p>
+                    <p class="news-message">
+                      大赛评审专家名单已公布，包括多位跨境电商和AI领域的知名专家学者。
+                    </p>
                   </div>
                 </div>
               </div>
@@ -128,19 +148,27 @@
                 <div class="info-item-list">
                   <div class="info-item">
                     <p class="zh-text">广西壮族自治区商务厅</p>
-                    <p class="en-text">Department of Commerce of Guangxi Zhuang Autonomous Region</p>
+                    <p class="en-text">
+                      Department of Commerce of Guangxi Zhuang Autonomous Region
+                    </p>
                   </div>
                   <div class="info-item">
                     <p class="zh-text">广西壮族自治区教育厅</p>
-                    <p class="en-text">Department of Education of Guangxi Zhuang Autonomous Region</p>
+                    <p class="en-text">
+                      Department of Education of Guangxi Zhuang Autonomous Region
+                    </p>
                   </div>
                   <div class="info-item">
                     <p class="zh-text">广西壮族自治区科技厅</p>
-                    <p class="en-text">Department of Science and Technology of Guangxi Zhuang Autonomous Region</p>
+                    <p class="en-text">
+                      Department of Science and Technology of Guangxi Zhuang Autonomous Region
+                    </p>
                   </div>
                   <div class="info-item">
                     <p class="zh-text">广西壮族自治区大数据发展局</p>
-                    <p class="en-text">Guangxi Zhuang Autonomous Region Big Data Development Bureau</p>
+                    <p class="en-text">
+                      Guangxi Zhuang Autonomous Region Big Data Development Bureau
+                    </p>
                   </div>
                   <div class="info-item">
                     <p class="zh-text">中国国际电子商务中心</p>
@@ -148,7 +176,9 @@
                   </div>
                   <div class="info-item">
                     <p class="zh-text">全国电子商务职业教育教学指导委员会</p>
-                    <p class="en-text">National E-commerce Vocational Education Teaching Guidance Committee</p>
+                    <p class="en-text">
+                      National E-commerce Vocational Education Teaching Guidance Committee
+                    </p>
                   </div>
                 </div>
               </div>
@@ -161,7 +191,9 @@
                 <div class="info-item-list">
                   <div class="info-item">
                     <p class="zh-text">广西国际商务职业技术学院等</p>
-                    <p class="en-text">Guangxi International Business Vocational Technical College, etc.</p>
+                    <p class="en-text">
+                      Guangxi International Business Vocational Technical College, etc.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -170,7 +202,9 @@
                 <div class="info-item-list">
                   <div class="info-item">
                     <p class="zh-text">国际仓储与物流联盟 (IFWL)</p>
-                    <p class="en-text">International Federation of Warehousing and Logistics (IFWL)</p>
+                    <p class="en-text">
+                      International Federation of Warehousing and Logistics (IFWL)
+                    </p>
                   </div>
                   <div class="info-item">
                     <p class="zh-text">中国—东盟跨境主播孵化基地</p>
@@ -178,20 +212,26 @@
                   </div>
                   <div class="info-item">
                     <p class="zh-text">全国电子商务数字教育发展联盟</p>
-                    <p class="en-text">National E-commerce Digital Education Development Alliance</p>
+                    <p class="en-text">
+                      National E-commerce Digital Education Development Alliance
+                    </p>
                   </div>
                   <div class="info-item">
                     <p class="zh-text">全国跨境电商行业产教融合共同体</p>
-                    <p class="en-text">National Cross-border E-commerce Industry-Education Integration Community</p>
+                    <p class="en-text">
+                      National Cross-border E-commerce Industry-Education Integration Community
+                    </p>
                   </div>
                   <div class="info-item">
                     <p class="zh-text">广西启迪创新跨境电子商务有限公司等</p>
-                    <p class="en-text">Guangxi Tus-Innovation Cross-border E-commerce Co., Ltd., etc.</p>
+                    <p class="en-text">
+                      Guangxi Tus-Innovation Cross-border E-commerce Co., Ltd., etc.
+                    </p>
                   </div>
                 </div>
               </div>
             </div>
-            
+
             <!-- 第三列 -->
             <div class="info-column">
               <div class="info-group">
@@ -208,7 +248,9 @@
                 <div class="info-item-list">
                   <div class="info-item">
                     <p class="zh-text">中央及广西壮族自治区主流媒体</p>
-                    <p class="en-text">Central and Guangxi Zhuang Autonomous Region mainstream media</p>
+                    <p class="en-text">
+                      Central and Guangxi Zhuang Autonomous Region mainstream media
+                    </p>
                   </div>
                   <div class="info-item">
                     <p class="zh-text">网络媒体及商业媒体等。</p>
@@ -227,11 +269,7 @@
           <el-card class="login-card">
             <template #header>
               <div class="login-card-header">
-                <el-button 
-                  :icon="ArrowLeft" 
-                  @click="goBack" 
-                  class="back-button" 
-                  text>
+                <el-button :icon="ArrowLeft" @click="goBack" class="back-button" text>
                   {{ $t('login.back') }}
                 </el-button>
                 <span class="login-title-text">{{ $t('login.title') }}</span>
@@ -240,29 +278,36 @@
             </template>
             <el-form :model="loginForm" @submit.prevent="submitLogin" class="login-form-body">
               <el-form-item>
-                <el-input 
-                  v-model="loginForm.phone" 
-                  :placeholder="$t('login.phonePlaceholder')" 
-                  size="large" 
+                <el-input
+                  v-model="loginForm.phone"
+                  :placeholder="$t('login.phonePlaceholder')"
+                  size="large"
                   :prefix-icon="Iphone"
                   @focus="handleInputFocus"
-                  @blur="handleInputBlur">
+                  @blur="handleInputBlur"
+                >
                 </el-input>
               </el-form-item>
               <el-form-item>
-                <el-input 
-                  v-model="loginForm.password" 
-                  type="password" 
-                  show-password 
-                  :placeholder="$t('login.passwordPlaceholder')" 
-                  size="large" 
+                <el-input
+                  v-model="loginForm.password"
+                  type="password"
+                  show-password
+                  :placeholder="$t('login.passwordPlaceholder')"
+                  size="large"
                   :prefix-icon="Lock"
                   @focus="handleInputFocus"
-                  @blur="handleInputBlur">
+                  @blur="handleInputBlur"
+                >
                 </el-input>
               </el-form-item>
               <el-form-item>
-                <el-button type="primary" @click="submitLogin" class="submit-btn" :loading="isLoading">
+                <el-button
+                  type="primary"
+                  @click="submitLogin"
+                  class="submit-btn"
+                  :loading="isLoading"
+                >
                   {{ isLoading ? $t('login.loggingIn') : $t('login.loginButton') }}
                 </el-button>
               </el-form-item>
@@ -275,144 +320,156 @@
 </template>
 
 <script lang="ts" setup>
-import { useRoute, useRouter } from 'vue-router';
-import { Motion } from "motion-v";
-import { ref, computed, onUnmounted, watch, onMounted } from 'vue';
-import { useI18n } from 'vue-i18n';
-import { ElForm, ElFormItem, ElInput, ElButton, ElCard } from 'element-plus';
-import { ArrowLeft, Lock, Iphone } from '@element-plus/icons-vue';
+import { useRoute, useRouter } from 'vue-router'
+import { Motion } from 'motion-v'
+import { ref, computed, onUnmounted, watch, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { ElForm, ElFormItem, ElInput, ElButton, ElCard } from 'element-plus'
+import { ArrowLeft, Lock, Iphone } from '@element-plus/icons-vue'
 
-const { t } = useI18n();
-const router = useRouter();
-const route = useRoute();
+const { t } = useI18n()
+const router = useRouter()
+const route = useRoute()
 
-const showLoginForm = ref(false);
-const loginType = ref('');
+const showLoginForm = ref(false)
+const loginType = ref('')
 
 // 将 username 改为 phone 以匹配新UI
 const loginForm = ref({
   phone: '',
-  password: ''
-});
+  password: '',
+})
 
 // 监听路由查询参数
 watch(
   () => route.query.login,
   (newValue) => {
     if (newValue === 'admin') {
-      loginType.value = 'admin';
-      showLoginForm.value = true;
+      loginType.value = 'admin'
+      showLoginForm.value = true
     }
   },
   { immediate: true }
-);
+)
 
 // --- 赛程和按钮处理函数 ---
-const startTime = new Date('2025-07-15T08:00:00');
-const endTime = new Date('2025-07-31T18:00:00');
-const now = ref(new Date());
+const startTime = new Date('2025-07-15T08:00:00')
+const endTime = new Date('2025-07-31T18:00:00')
+const now = ref(new Date())
 
-const isInRacePeriod = computed(() => now.value >= startTime && now.value <= endTime);
+const isInRacePeriod = computed(() => now.value >= startTime && now.value <= endTime)
 
 const tooltipText = computed(() => {
-  const startStr = startTime.toLocaleString('zh-CN', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-  const endStr = endTime.toLocaleString('zh-CN', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-  return t('home.start_tooltip', { start: startStr, end: endStr });
-});
+  const startStr = startTime.toLocaleString('zh-CN', {
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+  const endStr = endTime.toLocaleString('zh-CN', {
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+  return t('home.start_tooltip', { start: startStr, end: endStr })
+})
 
-const practiceTooltip = computed(() => t('home.practice_tooltip'));
+const practiceTooltip = computed(() => t('home.practice_tooltip'))
 
-const handleRegister = () => { router.push('/register'); };
+const handleRegister = () => {
+  router.push('/register')
+}
 
 const handlePractice = () => {
-  loginType.value = 'practice';
-  showLoginForm.value = true;
-};
+  loginType.value = 'practice'
+  showLoginForm.value = true
+}
 
 const handleStart = () => {
   if (!isInRacePeriod.value) {
-    window.alert(t('home.not_in_race_period'));
-    return;
+    window.alert(t('home.not_in_race_period'))
+    return
   }
-  loginType.value = 'start';
-  showLoginForm.value = true;
-};
+  loginType.value = 'start'
+  showLoginForm.value = true
+}
 
 const handleJudgeLogin = () => {
-  loginType.value = 'judge';
-  showLoginForm.value = true;
-};
+  loginType.value = 'judge'
+  showLoginForm.value = true
+}
 
 const goBack = () => {
-  showLoginForm.value = false;
+  showLoginForm.value = false
   if (route.query.login) {
-    router.replace({ query: {} });
+    router.replace({ query: {} })
   }
-};
+}
 
-const isLoading = ref(false);
-const activeInput = ref('');
+const isLoading = ref(false)
+const activeInput = ref('')
 
 const handleInputFocus = (e) => {
-  activeInput.value = e.target.name;
-};
+  activeInput.value = e.target.name
+}
 
 const handleInputBlur = () => {
-  activeInput.value = '';
-};
+  activeInput.value = ''
+}
 
 const submitLogin = () => {
   if (!loginForm.value.phone || !loginForm.value.password) {
     // 可以添加表单验证
-    return;
+    return
   }
-  
-  isLoading.value = true;
-  console.log(`Login attempt for ${loginType.value}`, loginForm.value);
-  
+
+  isLoading.value = true
+  console.log(`Login attempt for ${loginType.value}`, loginForm.value)
+
   // 模拟登录请求
   setTimeout(() => {
-    isLoading.value = false;
+    isLoading.value = false
     // 这里添加实际登录逻辑
-    alert(`Simulating login for ${loginType.value} with phone: ${loginForm.value.phone}`);
-  }, 1500);
-};
+    alert(`Simulating login for ${loginType.value} with phone: ${loginForm.value.phone}`)
+  }, 1500)
+}
 
 const timer = setInterval(() => {
-  now.value = new Date();
-}, 60 * 1000);
+  now.value = new Date()
+}, 60 * 1000)
 
 // 添加轮播暂停/恢复功能
 onMounted(() => {
-  const marqueeContainer = document.querySelector('.marquee-container');
+  const marqueeContainer = document.querySelector('.marquee-container')
   if (marqueeContainer) {
-    marqueeContainer.addEventListener('mouseenter', pauseMarquee);
-    marqueeContainer.addEventListener('mouseleave', resumeMarquee);
+    marqueeContainer.addEventListener('mouseenter', pauseMarquee)
+    marqueeContainer.addEventListener('mouseleave', resumeMarquee)
   }
-});
+})
 
 onUnmounted(() => {
-  clearInterval(timer);
-  const marqueeContainer = document.querySelector('.marquee-container');
+  clearInterval(timer)
+  const marqueeContainer = document.querySelector('.marquee-container')
   if (marqueeContainer) {
-    marqueeContainer.removeEventListener('mouseenter', pauseMarquee);
-    marqueeContainer.removeEventListener('mouseleave', resumeMarquee);
+    marqueeContainer.removeEventListener('mouseenter', pauseMarquee)
+    marqueeContainer.removeEventListener('mouseleave', resumeMarquee)
   }
-});
+})
 
 const pauseMarquee = () => {
-  const marqueeContent = document.querySelectorAll('.marquee-content');
-  marqueeContent.forEach(el => {
-    el.style.animationPlayState = 'paused';
-  });
-};
+  const marqueeContent = document.querySelectorAll('.marquee-content')
+  marqueeContent.forEach((el) => {
+    el.style.animationPlayState = 'paused'
+  })
+}
 
 const resumeMarquee = () => {
-  const marqueeContent = document.querySelectorAll('.marquee-content');
-  marqueeContent.forEach(el => {
-    el.style.animationPlayState = 'running';
-  });
-};
+  const marqueeContent = document.querySelectorAll('.marquee-content')
+  marqueeContent.forEach((el) => {
+    el.style.animationPlayState = 'running'
+  })
+}
 </script>
 
 <style lang="scss" scoped>
@@ -448,12 +505,13 @@ const resumeMarquee = () => {
 .dynamic-content {
   position: relative;
   width: 100%;
-  min-height: 550px; 
+  min-height: 550px;
   /* 确保不会创建新的滚动上下文 */
   overflow: visible;
 }
 
-.initial-view, .login-form-wrapper {
+.initial-view,
+.login-form-wrapper {
   position: absolute;
   top: 0;
   left: 0;
@@ -493,8 +551,12 @@ const resumeMarquee = () => {
 }
 
 @keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-100%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
 
 /* 确保第二个轮播内容与第一个完全相同，实现无缝循环 */
@@ -584,7 +646,7 @@ const resumeMarquee = () => {
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
   --el-card-padding: 2rem;
   transition: transform 0.3s, box-shadow 0.3s;
-  
+
   &:hover {
     transform: translateY(-5px);
     box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
@@ -618,16 +680,16 @@ const resumeMarquee = () => {
   margin-left: -1rem;
   border-radius: 8px;
   transition: all 0.2s ease;
-  
+
   &:hover {
     background-color: rgba(0, 0, 0, 0.08); /* 更改悬停背景色 */
     color: #333333; /* 悬停时稍微变浅 */
   }
-  
+
   &:active {
     background-color: rgba(0, 0, 0, 0.15); /* 点击时背景色 */
   }
-  
+
   .el-icon {
     margin-right: 4px;
     font-size: 1.1rem;
@@ -652,20 +714,19 @@ const resumeMarquee = () => {
   border-color: #000;
   border-radius: 12px;
   transition: all 0.3s ease;
-  
+
   &:hover {
     background-color: #333;
     border-color: #333;
     transform: translateY(-3px);
     box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
   }
-  
+
   &:active {
     transform: translateY(-1px);
   }
 }
 /* --- END: 登录框美化样式 --- */
-
 
 /* --- START: 其他和动画样式 --- */
 .action-buttons {
@@ -684,7 +745,7 @@ const resumeMarquee = () => {
   cursor: pointer;
   transition: all 0.3s ease;
   white-space: nowrap;
-  
+
   &:hover {
     background-color: #333;
     transform: scale(1.05);
@@ -723,9 +784,9 @@ const resumeMarquee = () => {
 
   backdrop-filter: blur(8px) saturate(180%);
   -webkit-backdrop-filter: blur(8px) saturate(180%);
-  border: 1px solid rgba(255,255,255,0.18);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 
-  box-shadow: 0 4px 32px 0 rgba(0,0,0,0.15);
+  box-shadow: 0 4px 32px 0 rgba(0, 0, 0, 0.15);
 
   opacity: 1;
   transition: opacity 0.3s ease;
@@ -735,7 +796,7 @@ const resumeMarquee = () => {
 .solid-btn::after {
   content: '';
   opacity: 0;
-  position: absolute; 
+  position: absolute;
 }
 
 .info-container {
@@ -772,11 +833,11 @@ const resumeMarquee = () => {
 
 .info-item .zh-text {
   font-size: 15px;
-  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  font-family: 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
 }
 .info-item .en-text {
   font-size: 12px;
-  font-family: "Arial", "Helvetica Neue", Helvetica, sans-serif;
+  font-family: 'Arial', 'Helvetica Neue', Helvetica, sans-serif;
 }
 
 @media (max-height: 850px) {

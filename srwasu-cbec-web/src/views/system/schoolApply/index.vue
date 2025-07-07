@@ -27,14 +27,8 @@ v-model="queryParams.phone" class="!w-240px" clearable placeholder="请输入联
       </el-form-item>
       <el-form-item label="时间范围" prop="dateRange">
         <el-date-picker
-          v-model="dateRange"
-          type="datetimerange"
-          range-separator="至"
-          start-placeholder="开始时间"
-          end-placeholder="结束时间"
-          value-format="YYYY-MM-DD HH:mm:ss"
-          class="!w-400px"
-        />
+v-model="dateRange" type="datetimerange" range-separator="至" start-placeholder="开始时间"
+          end-placeholder="结束时间" value-format="YYYY-MM-DD HH:mm:ss" class="!w-400px" />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
@@ -98,6 +92,21 @@ v-model:limit="queryParams.pageSize" v-model:page="queryParams.pageNo" :total="t
     <el-form :model="detailForm" :rules="detailRules" ref="detailFormRef" label-width="150px" label-position="left">
       <el-form-item label="ID" prop="id">
         <el-input v-model="detailForm.id" disabled />
+      </el-form-item>
+      <el-form-item label="国家" prop="country" required>
+        <template v-if="editMode">
+          <el-select v-model="detailForm.country" placeholder="请选择国家" style="width: 100%">
+            <el-option
+              v-for="item in countryList"
+              :key="item.countryCode"
+              :label="item.countryNameZh"
+              :value="item.countryCode"
+            />
+          </el-select>
+        </template>
+        <template v-else>
+          <span>{{ countryCodeToNameZh(detailForm.country) }}</span>
+        </template>
       </el-form-item>
       <el-form-item label="学校名称" prop="schoolName" required>
         <el-input v-model="detailForm.schoolName" :disabled="!editMode" />
@@ -166,7 +175,7 @@ v-if="detailForm.certificateUrl" :src="detailForm.certificateUrl" style="width: 
 <script lang="ts" setup>
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { getSchoolContestPage, updateSchoolContest, deleteSchoolContest, reviewSchoolContest, getSchoolContestVO } from '@/api/system/apply'
+import { getSchoolContestPage, updateSchoolContest, deleteSchoolContest, reviewSchoolContest, getSchoolContestVO, getCountryList } from '@/api/system/apply'
 // 添加上传URL常量
 const uploadUrl = import.meta.env.VITE_UPLOAD_URL
 console.log(uploadUrl)
@@ -209,6 +218,7 @@ const detailVisible = ref(false)
 const editMode = ref(false)
 const detailForm = reactive<getSchoolContestVO>({
   id: 0,
+  country: '',
   schoolName: '',
   schoolLeaderName: '',
   schoolLeaderOffice: '',
@@ -228,13 +238,22 @@ const detailRules = {
   ],
   registrationFormUrl: [{ required: true, message: '请上传报名表', trigger: 'change' }],
   certificateUrl: [{ required: true, message: '请上传企业授权证明书', trigger: 'change' }],
-  status: [{ required: true, message: '请选择状态', trigger: 'change' }]
+  status: [{ required: true, message: '请选择状态', trigger: 'change' }],
+  country: [{ required: true, message: '请选择国家', trigger: 'change' }],
 }
 
 // 上传进度相关状态
 const uploadProgress = ref(0)
 const uploadStatus = ref<'idle' | 'uploading' | 'success' | 'error'>('idle')
 const uploadDialogVisible = ref(false)
+
+const countryList = ref<any[]>([])
+// 国家code转中文名
+const countryCodeToNameZh = (code: string) => {
+  if (!code) return ''
+  const found = countryList.value.find(item => item.countryCode === code)
+  return found ? found.countryNameZh : code
+}
 
 // 获取报名列表
 const getList = async () => {
@@ -387,7 +406,8 @@ const handleImgChange = async (file: any) => {
   } catch { }
 }
 
-onMounted(() => {
+onMounted(async () => {
+  countryList.value = await getCountryList()
   getList()
 })
 </script>

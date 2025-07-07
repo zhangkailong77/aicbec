@@ -19,18 +19,14 @@ v-model="queryParams.projectLeader" class="!w-240px" clearable placeholder="请�
           @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="联系方式" prop="phone">
-        <el-input v-model="queryParams.phone" class="!w-240px" clearable placeholder="请输入联系方式" @keyup.enter="handleQuery" />
+        <el-input
+v-model="queryParams.phone" class="!w-240px" clearable placeholder="请输入联系方式"
+          @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="时间范围" prop="dateRange">
         <el-date-picker
-          v-model="dateRange"
-          type="datetimerange"
-          range-separator="至"
-          start-placeholder="开始时间"
-          end-placeholder="结束时间"
-          value-format="YYYY-MM-DD HH:mm:ss"
-          class="!w-400px"
-        />
+v-model="dateRange" type="datetimerange" range-separator="至" start-placeholder="开始时间"
+          end-placeholder="结束时间" value-format="YYYY-MM-DD HH:mm:ss" class="!w-400px" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
         <el-select v-model="queryParams.status" class="!w-240px" clearable placeholder="全部">
@@ -58,9 +54,13 @@ v-model="queryParams.projectLeader" class="!w-240px" clearable placeholder="请�
     <el-table v-loading="loading" :data="list" stripe>
       <!-- ID列 -->
       <el-table-column align="center" label="ID" prop="id" width="80" />
+      <el-table-column align="center" label="国家" prop="country">
+        <template #default="{ row }">
+          {{ row.country ? countryCodeToNameZh(row.country) : '' }}
+        </template>
+      </el-table-column>
       <el-table-column align="center" label="公司名称" prop="companyName" />
       <el-table-column align="center" label="项目名称" prop="projectName" />
-      <el-table-column align="center" label="服务范围" prop="serviceScope" />
       <el-table-column align="center" label="项目负责人" prop="projectLeader" />
       <el-table-column align="center" label="联系方式" prop="phone" />
       <el-table-column align="center" label="报名表">
@@ -111,14 +111,26 @@ v-model:limit="queryParams.pageSize" v-model:page="queryParams.pageNo" :total="t
       <el-form-item label="ID" prop="id">
         <el-input v-model="detailForm.id" disabled />
       </el-form-item>
+      <el-form-item label="国家" prop="country" required>
+        <template v-if="editMode">
+          <el-select v-model="detailForm.country" placeholder="请选择国家" style="width: 100%">
+            <el-option
+              v-for="item in countryList"
+              :key="item.countryCode"
+              :label="item.countryNameZh"
+              :value="item.countryCode"
+            />
+          </el-select>
+        </template>
+        <template v-else>
+          <span>{{ countryCodeToNameZh(detailForm.country) }}</span>
+        </template>
+      </el-form-item>
       <el-form-item label="公司名称" prop="companyName" required>
         <el-input v-model="detailForm.companyName" :disabled="!editMode" />
       </el-form-item>
       <el-form-item label="项目名称" prop="projectName" required>
         <el-input v-model="detailForm.projectName" :disabled="!editMode" />
-      </el-form-item>
-      <el-form-item label="服务范围" prop="serviceScope" required>
-        <el-input v-model="detailForm.serviceScope" :disabled="!editMode" />
       </el-form-item>
       <el-form-item label="项目负责人" prop="projectLeader" required>
         <el-input v-model="detailForm.projectLeader" :disabled="!editMode" />
@@ -171,7 +183,9 @@ v-if="detailForm.certificateUrl" :src="detailForm.certificateUrl" style="width: 
   </el-dialog>
   <!-- 上传进度弹窗 -->
   <el-dialog v-model="uploadDialogVisible" title="文件上传" width="400px" :close-on-click-modal="false" :show-close="false">
-    <el-progress :percentage="uploadProgress" :status="uploadStatus === 'error' ? 'exception' : (uploadStatus === 'success' ? 'success' : '')" />
+    <el-progress
+:percentage="uploadProgress"
+      :status="uploadStatus === 'error' ? 'exception' : (uploadStatus === 'success' ? 'success' : '')" />
     <div v-if="uploadStatus === 'uploading'">正在上传...</div>
     <div v-else-if="uploadStatus === 'success'">上传成功</div>
     <div v-else-if="uploadStatus === 'error'">上传失败</div>
@@ -181,7 +195,7 @@ v-if="detailForm.certificateUrl" :src="detailForm.certificateUrl" style="width: 
 <script lang="ts" setup>
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { getSocialContestPage, deleteSocialContest, updateSocialContest, reviewSocialContest, getSocialContestVO } from '@/api/system/apply'
+import { getSocialContestPage, deleteSocialContest, updateSocialContest, reviewSocialContest, getSocialContestVO, getCountryList } from '@/api/system/apply'
 // 添加上传URL常量
 const uploadUrl = import.meta.env.VITE_UPLOAD_URL
 
@@ -230,9 +244,9 @@ const editMode = ref(false) // 是否编辑模式
 // 详情表单数据
 const detailForm = reactive<getSocialContestVO>({
   id: 0,
+  country: '',
   companyName: '',
   projectName: '',
-  serviceScope: '',
   projectLeader: '',
   phone: '',
   registrationFormUrl: '',
@@ -246,7 +260,6 @@ const detailFormRef = ref()
 const detailRules = {
   companyName: [{ required: true, message: '公司名称不能为空', trigger: 'blur' }],
   projectName: [{ required: true, message: '项目名称不能为空', trigger: 'blur' }],
-  serviceScope: [{ required: true, message: '服务范围不能为空', trigger: 'blur' }],
   projectLeader: [{ required: true, message: '项目负责人不能为空', trigger: 'blur' }],
   phone: [
     { required: true, message: '联系方式不能为空', trigger: 'blur' },
@@ -254,7 +267,8 @@ const detailRules = {
   ],
   registrationFormUrl: [{ required: true, message: '请上传报名表', trigger: 'change' }],
   certificateUrl: [{ required: true, message: '请上传参赛知情证明书', trigger: 'change' }],
-  status: [{ required: true, message: '请选择状态', trigger: 'change' }]
+  status: [{ required: true, message: '请选择状态', trigger: 'change' }],
+  country: [{ required: true, message: '请选择国家', trigger: 'change' }],
 }
 
 // 获取报名列表
@@ -327,7 +341,7 @@ const downloadFile = (url: string) => {
 
 // 上传进度相关状态
 const uploadProgress = ref(0)
-const uploadStatus = ref<'idle'|'uploading'|'success'|'error'>('idle')
+const uploadStatus = ref<'idle' | 'uploading' | 'success' | 'error'>('idle')
 const uploadDialogVisible = ref(false)
 
 // 文件上传/删除
@@ -369,7 +383,7 @@ const handleFileChange = async (file: any) => {
       }
       xhr.send(formData)
     })
-  } catch {}
+  } catch { }
 }
 
 // 图片上传/删除
@@ -411,11 +425,21 @@ const handleImgChange = async (file: any) => {
       }
       xhr.send(formData)
     })
-  } catch {}
+  } catch { }
 }
+// 初始化国家列表
+const countryList = ref<any[]>([])
 
 // 页面初始化加载
-onMounted(() => {
+onMounted(async () => {
+  countryList.value = await getCountryList()
   getList()
 })
+
+// 国家code转中文名
+const countryCodeToNameZh = (code: string) => {
+  if (!code) return ''
+  const found = countryList.value.find(item => item.countryCode === code)
+  return found ? found.countryNameZh : code
+}
 </script>
