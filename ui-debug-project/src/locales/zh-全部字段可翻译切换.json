@@ -1,0 +1,40 @@
+{
+  "home": {
+    "title_1": "2025 面向 RCEP“AI+跨境电商”",
+    "title_2": "创新应用大赛",
+    "btn_register": "竞赛报名",
+    "btn_practice": "竞赛练习",
+    "btn_start": "开始赛程",
+    "btn_judge": "评委入口"
+  },
+  "info": {
+    "host_title": "主办单位:",
+    "host_content": "广西壮族自治区商务厅<br>广西壮族自治区教育厅<br>广西壮族自治区科技厅<br>广西壮族自治区大数据发展局<br>中国国际电子商务中心<br>全国电子商务职业教育教学指导委员会",
+    "organizer_title": "承办单位:",
+    "organizer_content": "广西国际商务职业技术学院等。",
+    "co_organizer_title": "协办单位:",
+    "co_organizer_content": "国际仓储与物流联盟 (IFWL)<br>中国—东盟跨境主播孵化基地<br>全国电子商务数字教育发展联盟<br>全国跨境电商行业产教融合共同体<br>广西启迪创新跨境电子商务有限公司等。",
+    "support_unit_title": "支持单位:",
+    "support_unit_content": "阿里巴巴国际站<br>敦煌网<br>Shopee<br>TikTok等",
+    "support_media_title": "支持媒体:",
+    "support_media_content": "中央及广西壮族自治区主流媒体<br>网络媒体及商业媒体等。"
+  },
+  "register": {
+    "back_to_home": "返回首页",
+    "select_track_title": "选择报名赛道",
+    "social_track_title": "社会赛道",
+    "social_track_desc": "面向企业及社会团队",
+    "institution_track_title": "院校赛道",
+    "institution_track_desc": "面向全国高等院校学生",
+    "back_to_select": "返回",
+    "social_form_title": "社会赛道报名表",
+    "institution_form_title": "院校赛道报名表"
+  },
+  "common": {
+    "lang_zh": "中文",
+    "lang_en": "English",
+    "lang_th": "ภาษาไทย",
+    "lang_vi": "Tiếng Việt",
+    "lang_ms": "Bahasa Melayu"
+  }
+}

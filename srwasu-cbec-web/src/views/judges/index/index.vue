@@ -76,24 +76,22 @@
                 </div>
                 <!-- <div class="inlet-tips">备注：全国预选赛（省赛）只有方案作品评分，总决赛是方案作品、直播作品均有。</div> -->
               </div>
-              <div class="flex items-center justify-between works" @click="toVideo">
+              <div class="flex items-center justify-between works" @click="toWorks">
                 <div class="flex items-center">
                   <img width="32" height="32" src="@/assets/imgs/contestant/works_icon.png" />
-                  <span style="padding-left: 10px;" v-if="['215', '216', '217'].includes(juryId)" >直播作品评分</span>
-                  <span style="padding-left: 10px;" v-else >直播作品查看</span>
+                  <span style="padding-left: 10px;">AI跨境视觉设计作品评分</span>
                 </div>
                 <div class="flex items-center works-right">
-                  <span  v-if="['215', '216', '217'].includes(juryId)" >去评分</span>
-                  <span  v-else >去查看</span>
+                  <span>去评分</span>
                   <el-icon class="pl-10px">
                     <ArrowRight />
                   </el-icon>
                 </div>
               </div>
-              <!-- <div class="flex items-center justify-between video" @click="toVideo">
+              <div class="flex items-center justify-between video" @click="toVideo">
                 <div class="flex items-center">
                   <img width="32" height="32" src="@/assets/imgs/contestant/video_icon.png" />
-                  <span style="padding-left: 10px;">直播作品评分</span>
+                  <span style="padding-left: 10px;">AI跨境短视频评分</span>
                 </div>
                 <div class="flex items-center video-right">
                   <span>去评分</span>
@@ -101,7 +99,7 @@
                     <ArrowRight />
                   </el-icon>
                 </div>
-              </div> -->
+              </div>
             </div>
           </div>
         </el-col>
@@ -124,10 +122,11 @@ const nickname = ref<string>('')
 const job = ref<string>('')
 const percentage = ref<number>(0)
 const noScheules = ref<boolean>(true)
-  const juryId = ref("");
+const juryId = ref("");
 async function getTeamInfo() {
   const res = await getJuryInfoApi()
   juryId.value = String(res.id);
+  console.log(res.id)
   console.log(res)
   if (res.schedulesDO) {
     schedules.value = res.schedulesDO

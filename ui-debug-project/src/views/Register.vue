@@ -1,3 +1,4 @@
+<!-- src/views/Register.vue -->
 <template>
   <div class="register-container">
     <Motion
@@ -16,17 +17,17 @@
             <!-- 阶段一：选择赛道 -->
             <div v-if="!selectedTrack" class="track-selection">
               <div class="selection-header">
-                <button class="back-btn" @click="goBackToHome">‹ 返回首页</button>
-                <h1 class="title">选择报名赛道</h1>
+                <button class="back-btn" @click="goBackToHome">‹ {{ $t('register.back_to_home') }}</button>
+                <h1 class="title">{{ $t('register.select_track_title') }}</h1>
               </div>
               <div class="button-group">
                 <button class="track-card-btn" @click="selectTrack('social')">
-                  <span class="btn-title">社会赛道</span>
-                  <span class="btn-desc">面向企业及社会团队</span>
+                  <span class="btn-title">{{ $t('register.social_track_title') }}</span>
+                  <!-- <span class="btn-desc">{{ $t('register.social_track_desc') }}</span> -->
                 </button>
                 <button class="track-card-btn" @click="selectTrack('institution')">
-                  <span class="btn-title">院校赛道</span>
-                  <span class="btn-desc">面向全国高等院校学生</span>
+                  <span class="btn-title">{{ $t('register.institution_track_title') }}</span>
+                  <!-- <span class="btn-desc">{{ $t('register.institution_track_desc') }}</span> -->
                 </button>
               </div>
             </div>
@@ -34,9 +35,9 @@
             <!-- 阶段二：填写表单 -->
             <div v-else class="form-section">
               <div class="custom-page-header">
-                <button class="back-btn" @click="goBack">‹ 返回</button>
+                <button class="back-btn" @click="goBack">‹ {{ $t('register.back_to_select') }}</button>
                 <h2 class="header-title">
-                  {{ selectedTrack === 'social' ? '社会赛道报名表' : '院校赛道报名表' }}
+                  {{ selectedTrack === 'social' ? $t('register.social_form_title') : $t('register.institution_form_title') }}
                 </h2>
               </div>
               
@@ -59,19 +60,35 @@ import { ElMessageBox, ElMessage } from 'element-plus';
 import SocialForm from '../components/SocialForm.vue';
 import InstitutionForm from '../components/InstitutionForm.vue';
 import { Motion } from "motion-v";
+import { useI18n } from 'vue-i18n'; // 1. 引入 useI18n
 
+const { t } = useI18n(); // 2. 获取 t 函数
 const router = useRouter();
 const selectedTrack = ref(null);
 const selectTrack = (track) => { selectedTrack.value = track; };
 const goBack = () => { selectedTrack.value = null; };
 const goBackToHome = () => { router.push('/'); };
 const handleSubmit = (formData) => {
-  ElMessageBox.confirm('您确定要提交报名信息吗？提交后不可修改。','确认提交',{confirmButtonText: '确定',cancelButtonText: '取消',type: 'warning',})
-  .then(() => {
+  ElMessageBox.confirm(
+    t('register.submit_confirm_content'), // 内容
+    t('register.submit_confirm_title'),  // 标题
+    {
+      confirmButtonText: t('register.submit_confirm_ok'),
+      cancelButtonText: t('register.submit_confirm_cancel'),
+      type: 'warning',
+      appendTo: document.body,
+    }
+  ).then(() => {
     const isDuplicate = checkDuplicatePhone(formData.contact);
-    if (isDuplicate) { ElMessage.error('该手机号已报名，请勿重复提交！');} 
-    else { ElMessage.success('报名成功！'); goBack(); }
-  }).catch(() => { ElMessage.info('已取消提交'); });
+    if (isDuplicate) { 
+      ElMessage.error(t('register.duplicate_phone'));
+    } else { 
+      ElMessage.success(t('register.submit_success'));
+      goBack(); 
+    }
+  }).catch(() => { 
+    ElMessage.info(t('register.submit_cancel'));
+  });
 };
 const checkDuplicatePhone = (phone) => { return phone === '13800138000'; };
 </script>
@@ -90,7 +107,7 @@ const checkDuplicatePhone = (phone) => { return phone === '13800138000'; };
 
 .motion-wrapper {
   width: 100%;
-  max-width: 900px;
+  max-width: 1100px;
 }
 
 .register-container {
@@ -136,6 +153,7 @@ const checkDuplicatePhone = (phone) => { return phone === '13800138000'; };
   transform: translateX(-50%);
   margin: 0;
   text-shadow: none; /* 移除阴影 */
+  white-space: nowrap; /* <--- 新增此行，防止文本换行 */
 }
 
 .button-group {
@@ -178,6 +196,7 @@ const checkDuplicatePhone = (phone) => { return phone === '13800138000'; };
   font-size: 24px;
   font-weight: 600;
   color: #111827;
+  white-space: nowrap; /* <--- 新增此行，防止文本换行 */
 }
 
 .back-btn {

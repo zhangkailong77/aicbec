@@ -29,7 +29,7 @@
         <div class="pl-10px">{{ schedules.name }}</div>
       </div>
       <!-- <div>
-        请在完成平台任务后，上传选品pdf，点击“确认完赛”按钮，提交本次竞赛作品，等待系统提示完赛成功。
+        请在完成平台任务后，上传选品pdf，点击"确认完赛"按钮，提交本次竞赛作品，等待系统提示完赛成功。
         <div style="color: red">（若未点击确认完赛则没有分数）</div>
       </div> -->
       <div class="title-right" v-if="!scheduleOver">
@@ -43,11 +43,7 @@
     </div>
 
     <div class="page-item competition-list" v-if="!pageHide">
-      <div
-        class="competition-list-item"
-        v-for="(item, index) in competitionListShow"
-        :key="index"
-      >
+      <div class="competition-list-item" v-for="(item, index) in competitionListShow" :key="index">
         <div class="item-left">
           <div class="item-img">
             <div v-show="item.tag === 'not'" class="tag tag-not">未答题</div>
@@ -58,39 +54,27 @@
           <div class="m-l-10px">
             <div class="competition-name">{{ item.name }}</div>
             <div v-show="item.id === 5" style="color: red">
-              视频文件命名格式为“团队编号+团队名称“（例如TU009贸促英才队）
+              视频文件命名格式为"团队编号+团队名称"（例如TU009贸促英才队）
             </div>
             <div class="competition-time-body m-t-20px">
               <span class="competition-t">竞赛时间</span>
-              <span class="competition-time"
-                >{{ schedules.startTime }} — {{ schedules.endTime }}</span
-              >
+              <span class="competition-time">{{ schedules.startTime }} — {{ schedules.endTime }}</span>
             </div>
           </div>
         </div>
         <div class="item-right pr-55px" v-if="!scheduleOver">
           <div v-if="!submitted">
             <el-button
-              v-if="item.tag === 'not' && item.id < 5"
-              type="success"
-              :disabled="isButtonDisabled"
-              @click="handleClick(item)"
-            >
+v-if="item.tag === 'not' && item.id < 5" type="success" :disabled="isButtonDisabled"
+              @click="handleClick(item)">
               开始比赛
             </el-button>
             <el-upload
-              :show-file-list="false"
-              :on-change="
-                (file) => {
-                  handleChange(file, item);
-                }
-              "
-              :disabled="item.btnText === '修改操作' && item.disabled === '上传作品'"
-              :auto-upload="false"
-              multiple
-              :accept="item.fileType"
-              v-else-if="item.tag === 'not' && item.id >= 5"
-            >
+:show-file-list="false" :on-change="(file) => {
+              handleChange(file, item);
+            }
+              " :disabled="item.btnText === '修改操作' && item.disabled === '上传作品'" :auto-upload="false" multiple
+              :accept="item.fileType" v-else-if="item.tag === 'not' && item.id >= 5">
               <div class="por">
                 <el-button type="success">{{ item.btnText }}</el-button>
                 <div class="progess" v-if="nowLoading">
@@ -99,18 +83,11 @@
               </div>
             </el-upload>
             <el-upload
-              :show-file-list="false"
-              :on-change="
-                (file) => {
-                  handleChangeUpdate(file, item);
-                }
-              "
-              :disabled="item.btnText === '修改操作' && item.disabled === '上传作品'"
-              :auto-upload="false"
-              multiple
-              :accept="item.fileType"
-              v-else-if="item.tag !== 'not' && item.id >= 5"
-            >
+:show-file-list="false" :on-change="(file) => {
+              handleChangeUpdate(file, item);
+            }
+              " :disabled="item.btnText === '修改操作' && item.disabled === '上传作品'" :auto-upload="false" multiple
+              :accept="item.fileType" v-else-if="item.tag !== 'not' && item.id >= 5">
               <div class="por">
                 <el-button class="success-btn" color="#EEAD14" type="success">{{
                   item.btnText
@@ -122,13 +99,8 @@
               </div>
             </el-upload>
             <el-button
-              v-else
-              class="success-btn"
-              color="#EEAD14"
-              type="success"
-              @click="navToUpdate(item)"
-              >答案修改</el-button
-            >
+v-else class="success-btn" color="#EEAD14" type="success"
+              @click="navToUpdate(item)">答案修改</el-button>
           </div>
           <div class="por" v-else>
             <span class="em-btn">答案修改</span>
@@ -181,6 +153,8 @@ import b2bImg from "@/assets/imgs/contestant/competition_img4.png";
 import expressImg from "@/assets/imgs/contestant/competition_img3.png";
 import amazonImg from "@/assets/imgs/contestant/competition_img1.png";
 import tiktokImg from "@/assets/imgs/contestant/competition_img2.png";
+import pdfImg from "@/assets/imgs/contestant/competition_img5.png";
+import videokImg from "@/assets/imgs/contestant/competition_img6.png";
 import ozonImg from '@/assets/imgs/contestant/test_img8.png'
 import { ref } from "vue";
 import { ElMessage, UploadProps } from "element-plus";
@@ -241,6 +215,67 @@ const competitionList2 = ref([
     totalScore: 100,
   },
 ]);
+const competitionList_type2 = ref([
+  {
+    id: 5,
+    name: "AI跨境视觉设计",
+    img: pdfImg,
+    tag: "not",
+    type: 0,
+    fileType: ".pdf",
+    btnText: "",
+    color: "red",
+  },
+  {
+    id: 6,
+    name: "AI跨境短视频合成",
+    img: videokImg,
+    tag: "not",
+    type: 1,
+    fileType: ".mp4",
+    btnText: "",
+  },
+]);
+
+const competitionList_type3 = ref([
+  {
+    id: 0,
+    name: "Amazon亚马逊竞赛单元",
+    img: amazonImg,
+    tag: "not",
+    url: "/amazon",
+    totalScore: 24,
+  },
+  {
+    id: 2,
+    name: "Shopee竞赛单元",
+    img: b2bImg,
+    tag: "not",
+    url: "/shopeeLogin",
+    totalScore: 40,
+  },
+  {
+    id: 5,
+    name: "AI跨境视觉设计",
+    img: pdfImg,
+    tag: "not",
+    type: 0,
+    fileType: ".pdf",
+    btnText: "",
+    color: "red",
+  },
+  {
+    id: 6,
+    name: "AI跨境短视频合成",
+    img: videokImg,
+    tag: "not",
+    type: 1,
+    fileType: ".mp4",
+    btnText: "",
+  },
+]);
+
+
 
 const endData = ref("");
 const progess = ref(0);
@@ -346,10 +381,15 @@ async function getTeamInfo() {
   if (res.schedules) {
     pageHide.value = false;
     schedules.value = res.schedules;
+    // 总决赛
     if (schedules.value.type === 1) {
       competitionListShow.value = competitionList2.value;
-    } else {
+    } else if (schedules.value.type === 0) {
       competitionListShow.value = competitionList.value;
+    } else if (schedules.value.type === 2) {
+      competitionListShow.value = competitionList_type2.value;
+    } else if (schedules.value.type === 3) {
+      competitionListShow.value = competitionList_type3.value;
     }
     pageFace.teamId = res.teamsDO.id;
     pageFace.scheduleId = res.schedules.id;
@@ -513,8 +553,8 @@ async function getPlatformScore() {
     });
   });
   if (platformScoreList.value.length > 0 && platformScoreList.value.every(item => item.status === 1)) {
-  submitted.value = true;
-}
+    submitted.value = true;
+  }
 }
 
 async function getWorks() {
@@ -671,7 +711,7 @@ onMounted(() => {
     align-items: center;
     justify-content: space-between;
 
-    & + .competition-list-item {
+    &+.competition-list-item {
       margin-top: 20px;
     }
 
