@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  webdav:
+    container_name: mydav
+    image: bytemark/webdav
+    restart: always
+    ports:
+      - "18080:80"
+    environment:
+      AUTH_TYPE: Digest #HTTP使用digest,HTTPS使用Basic
+      USERNAME: test
+      PASSWORD: 123456
+    volumes:
+      - /home/yzcube/cube/webdav:/var/lib/dav/data
+
+  nginx:
+    container_name: nginx-webdav
+    image: nginx:latest
+    restart: always
+    ports:
+      - "2025:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - webdav

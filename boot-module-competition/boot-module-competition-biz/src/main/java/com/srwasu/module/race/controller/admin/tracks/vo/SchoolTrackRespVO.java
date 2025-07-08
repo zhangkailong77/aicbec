@@ -1,7 +1,9 @@
 package com.srwasu.module.race.controller.admin.tracks.vo;
 
+import com.alibaba.fastjson.annotation.JSONField;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDateTime;
 
@@ -21,6 +23,8 @@ public class SchoolTrackRespVO {
     private String schoolLeaderName;
     @Schema(description = "学校负责人职务")
     private String schoolLeaderOffice;
+    @Schema(description = "国家", example = "CN")
+    private String country;
     @Schema(description = "学校负责人手机号")
     private String phone;
     @Schema(description = "报名表链接")
@@ -28,7 +32,9 @@ public class SchoolTrackRespVO {
     @Schema(description = "证书链接")
     private String certificateUrl;
     @Schema(description = "更新时间")
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    @JSONField(format = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime updateTime;
-    @Schema(description = "审核状态", requiredMode = Schema.RequiredMode.REQUIRED, example = "0, 1, 2")
+    @Schema(description = "审核状态", requiredMode = Schema.RequiredMode.REQUIRED, example = "0未审核, 1通过, 2拒绝")
     private Integer status;
 }

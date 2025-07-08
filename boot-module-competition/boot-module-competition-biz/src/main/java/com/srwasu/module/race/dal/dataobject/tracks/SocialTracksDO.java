@@ -14,11 +14,12 @@ public class SocialTracksDO {
     private Long id;
     private String companyName;
     private String projectName;
-    private String serviceScope;
     private String projectLeader;
+    private String country;
     private String phone;
     private String registrationFormUrl;
     private String certificateUrl;
+    private LocalDateTime createTime;
     private LocalDateTime updateTime;
     private Integer status;
 }

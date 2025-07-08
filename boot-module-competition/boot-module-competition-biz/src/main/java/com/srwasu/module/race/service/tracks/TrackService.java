@@ -53,10 +53,10 @@ public interface TrackService {
 
     /**
      * * 审核社会赛道团队
-     * @param socialTrackRespVO
+     * @param socialTrackReviewRespVO
      * @return
      */
-    Boolean reviewSocialTrack(SocialTrackRespVO socialTrackRespVO);
+    Boolean reviewSocialTrack(SocialTrackReviewRespVO socialTrackReviewRespVO);
 
     /**
      * * 导出社会赛道团队
@@ -105,9 +105,9 @@ public interface TrackService {
     // void exportSchoolTrackExcel(HttpServletResponse response) throws IOException;
     /**
      * * 审核团队
-     * @param socialTrackRespVO
+     * @param reviewReqVO
      * @return
      */
-    Boolean reviewSchoolTrack(SchoolTrackRespVO socialTrackRespVO);
+    Boolean reviewSchoolTrack(SchoolTrackReviewReqVO reviewReqVO);
 
 }

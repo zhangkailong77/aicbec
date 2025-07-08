@@ -1,5 +1,7 @@
 package com.srwasu.module.race.dal.mysql.tracks;
 
+import com.srwasu.framework.mybatis.core.mapper.BaseMapperX;
+import com.srwasu.framework.mybatis.core.query.QueryWrapperX;
 import com.srwasu.module.race.dal.dataobject.tracks.SchoolTracksDO;
 import com.srwasu.module.race.dal.dataobject.tracks.SocialTracksDO;
 import com.srwasu.module.race.controller.admin.tracks.vo.SocialTrackPageReqVO;
@@ -13,14 +15,14 @@ import java.util.List;
  * @create 2025/7/4 10:32
  */
 @Mapper
-public interface TracksMapper {
+public interface TracksMapper extends BaseMapperX<SocialTracksDO> {
 
     // 社会通道
     int insertSocialTrack(SocialTracksDO socialTracksDO);
     void deleteSocialTrackById(Long id);
     SocialTracksDO selectSocialTrackById(Long id);
     void updateSocialTrack(SocialTracksDO socialTracksDO);
-    int countSocialTracks(SocialTrackPageReqVO pageReqVO);
+    Long countSocialTracks(SocialTrackPageReqVO pageReqVO);
     List<SocialTracksDO> selectSocialTracks(SocialTrackPageReqVO pageReqVO);
     List<SocialTracksDO> selectAllSocialTracks();
     SocialTracksDO selectSocialByPhone(String phone);

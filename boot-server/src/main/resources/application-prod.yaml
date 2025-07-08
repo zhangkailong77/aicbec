@@ -252,4 +252,3 @@ justauth:
 file:
   storage:
     type: local  # 部署时改成 local，开发时写 sftp
-

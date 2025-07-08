@@ -3,26 +3,26 @@
 <mapper namespace="com.srwasu.module.race.dal.mysql.tracks.TracksMapper">
     <!-- 社会通道 -->
     <insert id="insertSocialTrack">
-        INSERT INTO track_social_registration_info (company_name, project_name, service_scope, project_leader, phone, registration_form_url, certificate_url, update_time, status)
-        VALUES (#{companyName}, #{projectName}, #{serviceScope}, #{projectLeader}, #{phone}, #{registrationFormUrl}, #{certificateUrl}, #{updateTime}, #{status})
+        INSERT INTO race_tracks_social (company_name, project_name, country, project_leader, phone, registration_form_url, certificate_url, create_time, update_time, status)
+        VALUES (#{companyName}, #{projectName}, #{country}, #{projectLeader}, #{phone}, #{registrationFormUrl}, #{certificateUrl}, #{createTime}, #{updateTime}, #{status})
     </insert>
 
     <delete id="deleteSocialTrackById">
-        DELETE FROM track_social_registration_info
+        DELETE FROM race_tracks_social
         WHERE id = #{id}
     </delete>
 
     <select id="selectSocialTrackById" resultType="com.srwasu.module.race.dal.dataobject.tracks.SocialTracksDO">
         SELECT *
-        FROM track_social_registration_info
+        FROM race_tracks_social
         WHERE id = #{id}
     </select>
 
     <update id="updateSocialTrack">
-        UPDATE track_social_registration_info
+        UPDATE race_tracks_social
         SET company_name       = #{companyName},
             project_name     = #{projectName},
-            service_scope    = #{serviceScope},
+            country    = #{country},
             project_leader   = #{projectLeader},
             phone            = #{phone},
             registration_form_url = #{registrationFormUrl},
@@ -32,8 +32,8 @@
         WHERE id = #{id}
     </update>
 
-    <select id="countSocialTracks" resultType="int">
-        SELECT COUNT(*) FROM track_social_registration_info
+    <select id="countSocialTracks" resultType="long">
+        SELECT COUNT(*) FROM race_tracks_social
         <where>
             <if test="companyName != null and companyName != ''">
                 AND company_name LIKE CONCAT('%', #{companyName}, '%')
@@ -41,8 +41,20 @@
             <if test="projectName != null and projectName != ''">
                 AND project_name LIKE CONCAT('%', #{projectName}, '%')
             </if>
-            <if test="status != null">
+            <if test="projectLeader != null and projectLeader != ''">
+                AND project_name LIKE CONCAT('%', #{projectName}, '%')
+            </if>
+            <if test="country != null and country != ''">
+                AND country LIKE CONCAT('%', #{country}, '%')
+            </if>
+            <if test="status != null and status != ''">
                 AND status = #{status}
+            </if>
+            <if test="phone != null and phone != ''">
+                AND phone LIKE CONCAT('%', #{phone}, '%')
+            </if>
+            <if test="startTime != null and endTime != null">
+                AND create_time BETWEEN DATE_FORMAT(#{startTime}, '%Y-%m-%d %H:%i:%s') AND DATE_FORMAT(#{endTime}, '%Y-%m-%d %H:%i:%s')
             </if>
         </where>
     </select>
@@ -52,7 +64,7 @@
         <bind name="limit" value="pageSize"/>
 
         SELECT *
-        FROM track_social_registration_info
+        FROM race_tracks_social
         <where>
             <if test="companyName != null and companyName != ''">
                 AND company_name LIKE CONCAT('%', #{companyName}, '%')
@@ -60,8 +72,20 @@
             <if test="projectName != null and projectName != ''">
                 AND project_name LIKE CONCAT('%', #{projectName}, '%')
             </if>
-            <if test="status != null">
+            <if test="projectLeader != null and projectLeader != ''">
+                AND project_name LIKE CONCAT('%', #{projectName}, '%')
+            </if>
+            <if test="country != null and country != ''">
+                AND country LIKE CONCAT('%', #{country}, '%')
+            </if>
+            <if test="status != null and status != ''">
                 AND status = #{status}
+            </if>
+            <if test="phone != null and phone != ''">
+                AND phone LIKE CONCAT('%', #{phone}, '%')
+            </if>
+            <if test="startTime != null and endTime != null">
+                AND create_time BETWEEN DATE_FORMAT(#{startTime}, '%Y-%m-%d %H:%i:%s') AND DATE_FORMAT(#{endTime}, '%Y-%m-%d %H:%i:%s')
             </if>
         </where>
         LIMIT #{offset}, #{limit}
@@ -69,35 +93,35 @@
 
     <select id="selectAllSocialTracks" resultType="com.srwasu.module.race.dal.dataobject.tracks.SocialTracksDO">
         SELECT *
-        FROM track_social_registration_info
+        FROM race_tracks_social
     </select>
 
     <select id="selectSocialByPhone" resultType="com.srwasu.module.race.dal.dataobject.tracks.SocialTracksDO">
         SELECT *
-        FROM track_social_registration_info
+        FROM race_tracks_social
         WHERE phone = #{phone}
         LIMIT 1
     </select>
 
     <!--院校通道-->
     <insert id="insertSchoolTrack">
-        INSERT INTO track_school_registration_info (school_name, school_leader_name, school_leader_office, phone, registration_form_url, certificate_url, update_time, status)
-        VALUES (#{schoolName}, #{schoolLeaderName}, #{schoolLeaderOffice}, #{phone}, #{registrationFormUrl}, #{certificateUrl}, #{updateTime}, #{status})
+        INSERT INTO race_tracks_school (school_name, school_leader_name, school_leader_office, phone, registration_form_url, certificate_url, update_time, status, country, create_time)
+        VALUES (#{schoolName}, #{schoolLeaderName}, #{schoolLeaderOffice}, #{phone}, #{registrationFormUrl}, #{certificateUrl}, #{updateTime}, #{status}, #{country}, #{createTime})
     </insert>
 
     <delete id="deleteSchoolTrackById">
-        DELETE FROM track_school_registration_info
+        DELETE FROM race_tracks_school
         WHERE id = #{id}
     </delete>
 
     <select id="selectSchoolTrackById" resultType="com.srwasu.module.race.dal.dataobject.tracks.SchoolTracksDO">
         SELECT *
-        FROM track_school_registration_info
+        FROM race_tracks_school
         WHERE id = #{id}
     </select>
 
     <update id="updateSchoolTrack">
-        UPDATE track_school_registration_info
+        UPDATE race_tracks_school
         SET school_name          = #{schoolName},
             school_leader_name   = #{schoolLeaderName},
             school_leader_office = #{schoolLeaderOffice},
@@ -105,25 +129,41 @@
             registration_form_url = #{registrationFormUrl},
             certificate_url      = #{certificateUrl},
             update_time          = #{updateTime},
-            status               = #{status}
+            status               = #{status},
+            country              = #{country}
         WHERE id = #{id}
     </update>
 
     <select id="countSchoolTracks" resultType="int">
-        SELECT COUNT(*) FROM track_school_registration_info
+        SELECT COUNT(*) FROM race_tracks_school
         <where>
             <if test="schoolName != null and schoolName != ''">
                 AND school_name LIKE CONCAT('%', #{schoolName}, '%')
             </if>
+            <if test="schoolLeaderName != null and schoolLeaderName != ''">
+                AND school_leader_name LIKE CONCAT('%', #{schoolLeaderName}, '%')
+            </if>
+            <if test="schoolLeaderOffice != null and schoolLeaderOffice != ''">
+                AND schoolLeaderOffice LIKE CONCAT('%', #{schoolLeaderOffice}, '%')
+            </if>
+            <if test="country != null and country != ''">
+                AND country LIKE CONCAT('%', #{country}, '%')
+            </if>
             <if test="status != null">
                 AND status = #{status}
+            </if>
+            <if test="phone != null and phone != ''">
+                AND phone LIKE CONCAT('%', #{phone}, '%')
+            </if>
+            <if test="startTime != null and endTime != null">
+                AND create_time BETWEEN DATE_FORMAT(#{startTime}, '%Y-%m-%d %H:%i:%s') AND DATE_FORMAT(#{endTime}, '%Y-%m-%d %H:%i:%s')
             </if>
         </where>
     </select>
 
     <select id="selectSchoolByPhone" resultType="com.srwasu.module.race.dal.dataobject.tracks.SchoolTracksDO">
         SELECT *
-        FROM track_school_registration_info
+        FROM race_tracks_school
         WHERE phone = #{phone}
             LIMIT 1
     </select>
@@ -133,13 +173,28 @@
         <bind name="limit" value="pageSize"/>
 
         SELECT *
-        FROM track_school_registration_info
+        FROM race_tracks_school
         <where>
-            <if test="schoolName != null">
+            <if test="schoolName != null and schoolName != ''">
                 AND school_name LIKE CONCAT('%', #{schoolName}, '%')
+            </if>
+            <if test="schoolLeaderName != null and schoolLeaderName != ''">
+                AND school_leader_name LIKE CONCAT('%', #{schoolLeaderName}, '%')
+            </if>
+            <if test="schoolLeaderOffice != null and schoolLeaderOffice != ''">
+                AND schoolLeaderOffice LIKE CONCAT('%', #{schoolLeaderOffice}, '%')
+            </if>
+            <if test="country != null and country != ''">
+                AND country LIKE CONCAT('%', #{country}, '%')
             </if>
             <if test="status != null">
                 AND status = #{status}
+            </if>
+            <if test="phone != null and phone != ''">
+                AND phone LIKE CONCAT('%', #{phone}, '%')
+            </if>
+            <if test="startTime != null and endTime != null">
+                AND create_time BETWEEN DATE_FORMAT(#{startTime}, '%Y-%m-%d %H:%i:%s') AND DATE_FORMAT(#{endTime}, '%Y-%m-%d %H:%i:%s')
             </if>
         </where>
         LIMIT #{offset}, #{limit}
@@ -147,7 +202,7 @@
 
     <select id="selectAllSchoolTracks" resultType="com.srwasu.module.race.dal.dataobject.tracks.SchoolTracksDO">
         SELECT *
-        FROM track_school_registration_info
+        FROM race_tracks_school
     </select>
 
 </mapper>

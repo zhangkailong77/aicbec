@@ -15,16 +15,16 @@ public class SocialTrackSaveReqVO {
     private String companyName;
     @Schema(description = "项目名称")
     private String projectName;
-    @Schema(description = "项目服务范围")
-    private String serviceScope;
-    @Schema(description = "报名表链接")
-    private String projectLeader;
     @Schema(description = "项目负责人")
+    private String projectLeader;
+    @Schema(description = "项目负责人电话")
     private String phone;
+    @Schema(description = "国家", example = "CN")
+    private String country;
     @Schema(description = "报名表链接")
     private String registrationFormUrl;
     @Schema(description = "证书链接")
     private String certificateUrl;
-    @Schema(description = "审核状态", example = "0, 1, 2")
+    @Schema(description = "审核状态", example = "0未审核, 1通过, 2拒绝")
     private Integer status;
 }

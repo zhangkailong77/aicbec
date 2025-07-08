@@ -19,8 +19,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static com.srwasu.framework.common.exception.util.ServiceExceptionUtil.exception;
-import static com.srwasu.module.race.enums.ErrorCodeConstants.PHONE_CAN_NOT;
-import static com.srwasu.module.race.enums.ErrorCodeConstants.PHONE_IS_EXISTS;
+import static com.srwasu.module.race.enums.ErrorCodeConstants.*;
 
 /**
  * @author yxs
@@ -50,12 +49,13 @@ public class TrackServiceImpl implements TrackService {
         SocialTracksDO socialTracksDO = new SocialTracksDO();
         socialTracksDO.setCompanyName(createReqVO.getCompanyName());
         socialTracksDO.setProjectName(createReqVO.getProjectName());
-        socialTracksDO.setServiceScope(createReqVO.getServiceScope());
+        socialTracksDO.setCountry(createReqVO.getCountry());
         socialTracksDO.setProjectLeader(createReqVO.getProjectLeader());
         socialTracksDO.setPhone(createReqVO.getPhone());
         socialTracksDO.setRegistrationFormUrl(createReqVO.getRegistrationFormUrl());
         socialTracksDO.setCertificateUrl(createReqVO.getCertificateUrl());
-        socialTracksDO.setStatus(createReqVO.getStatus());
+        socialTracksDO.setStatus(0);
+        socialTracksDO.setCreateTime(LocalDateTime.now());
         socialTracksDO.setUpdateTime(LocalDateTime.now());
         return tracksMapper.insertSocialTrack(socialTracksDO);
     }
@@ -68,7 +68,7 @@ public class TrackServiceImpl implements TrackService {
         }
         socialTracksDO.setCompanyName(updateReqVO.getCompanyName());
         socialTracksDO.setProjectName(updateReqVO.getProjectName());
-        socialTracksDO.setServiceScope(updateReqVO.getServiceScope());
+        socialTracksDO.setCountry(updateReqVO.getCountry());
         socialTracksDO.setProjectLeader(updateReqVO.getProjectLeader());
         socialTracksDO.setPhone(updateReqVO.getPhone());
         socialTracksDO.setRegistrationFormUrl(updateReqVO.getRegistrationFormUrl());
@@ -94,41 +94,29 @@ public class TrackServiceImpl implements TrackService {
 
     @Override
     public PageResult<SocialTrackRespVO> getSocialTrackPage(SocialTrackPageReqVO pageReqVO) {
-        int total = tracksMapper.countSocialTracks(pageReqVO);
+        // System.out.println(pageReqVO.getStartTime());
+        // System.out.println(pageReqVO.getEndTime());
+        Long total = tracksMapper.countSocialTracks(pageReqVO);
+        // System.out.println(total);
         List<SocialTracksDO> dataList = tracksMapper.selectSocialTracks(pageReqVO);
         
         List<SocialTrackRespVO> voList = dataList.stream()
                 .map(this::convertToSocialTrackRespVO)
                 .collect(Collectors.toList());
         
-        return new PageResult<>(voList, (long) total);
+        return new PageResult<>(voList, total);
     }
 
     @Override
-    public Boolean reviewSocialTrack(SocialTrackRespVO socialTrackRespVO) {
-        SocialTracksDO socialTracksDO = tracksMapper.selectSocialTrackById(socialTrackRespVO.getId());
+    public Boolean reviewSocialTrack(SocialTrackReviewRespVO reviewRespVO) {
+        SocialTracksDO socialTracksDO = tracksMapper.selectSocialTrackById(reviewRespVO.getId());
         if (socialTracksDO == null) {
-            throw new RuntimeException("社会赛道队伍不存在");
+            throw exception(TEAMS_NOT_EXISTS);
         }
-        socialTracksDO.setStatus(socialTrackRespVO.getStatus());
+        socialTracksDO.setStatus(reviewRespVO.getStatus());
         tracksMapper.updateSocialTrack(socialTracksDO);
         return true;
     }
-
-    // @Override
-    // public void exportSocialTrackExcel(HttpServletResponse response) throws IOException {
-    //     // 导出Excel的实现需要依赖具体的库，如EasyExcel或Apache POI
-    //     // 这里提供一个基本框架
-    //     List<SocialTracksDO> dataList = tracksMapper.selectAllSocialTracks();
-    //
-    //     // 转换为响应式编程类型，假设使用Reactive Streams
-    //     Flux<SocialTrackRespVO> flux = Flux.fromIterable(dataList.stream()
-    //             .map(this::convertToSocialTrackRespVO)
-    //             .collect(Collectors.toList()));
-    //
-    //     // 使用假设存在的ExcelWriter类导出
-    //     ExcelWriter.write(response, "社会赛道数据", flux);
-    // }
 
     // 校园赛道实现
     @Override
@@ -145,10 +133,12 @@ public class TrackServiceImpl implements TrackService {
         schoolTracksDO.setSchoolName(createReqVO.getSchoolName());
         schoolTracksDO.setSchoolLeaderName(createReqVO.getSchoolLeaderName());
         schoolTracksDO.setSchoolLeaderOffice(createReqVO.getSchoolLeaderOffice());
+        schoolTracksDO.setCountry(createReqVO.getCountry());
         schoolTracksDO.setPhone(createReqVO.getPhone());
         schoolTracksDO.setRegistrationFormUrl(createReqVO.getRegistrationFormUrl());
         schoolTracksDO.setCertificateUrl(createReqVO.getCertificateUrl());
-        schoolTracksDO.setStatus(createReqVO.getStatus());
+        schoolTracksDO.setStatus(0);
+        schoolTracksDO.setCreateTime(LocalDateTime.now());
         schoolTracksDO.setUpdateTime(LocalDateTime.now());
         return tracksMapper.insertSchoolTrack(schoolTracksDO);
     }
@@ -157,11 +147,12 @@ public class TrackServiceImpl implements TrackService {
     public Boolean updateSchoolTrack(SchoolTrackSaveReqVO updateReqVO) {
         SchoolTracksDO schoolTracksDO = tracksMapper.selectSchoolTrackById(updateReqVO.getId());
         if (schoolTracksDO == null) {
-            throw new RuntimeException("校园赛道队伍不存在");
+            throw exception(TEAMS_NOT_EXISTS);
         }
         schoolTracksDO.setSchoolName(updateReqVO.getSchoolName());
         schoolTracksDO.setSchoolLeaderName(updateReqVO.getSchoolLeaderName());
         schoolTracksDO.setSchoolLeaderOffice(updateReqVO.getSchoolLeaderOffice());
+        schoolTracksDO.setCountry(updateReqVO.getCountry());
         schoolTracksDO.setPhone(updateReqVO.getPhone());
         schoolTracksDO.setRegistrationFormUrl(updateReqVO.getRegistrationFormUrl());
         schoolTracksDO.setCertificateUrl(updateReqVO.getCertificateUrl());
@@ -198,24 +189,13 @@ public class TrackServiceImpl implements TrackService {
         return new PageResult<>(voList, (long) total);
     }
 
-    // @Override
-    // public void exportSchoolTrackExcel(HttpServletResponse response) throws IOException {
-    //     List<SchoolTracksDO> dataList = tracksMapper.selectAllSchoolTracks();
-    //
-    //     Flux<SchoolTrackRespVO> flux = Flux.fromIterable(dataList.stream()
-    //             .map(this::convertToSchoolTrackRespVO)
-    //             .collect(Collectors.toList()));
-    //
-    //     ExcelWriter.write(response, "校园赛道数据", flux);
-    // }
-
     @Override
-    public Boolean reviewSchoolTrack(SchoolTrackRespVO schoolTrackRespVO) {
-        SchoolTracksDO schoolTracksDO = tracksMapper.selectSchoolTrackById(schoolTrackRespVO.getId());
+    public Boolean reviewSchoolTrack(SchoolTrackReviewReqVO reviewReqVO) {
+        SchoolTracksDO schoolTracksDO = tracksMapper.selectSchoolTrackById(reviewReqVO.getId());
         if (schoolTracksDO == null) {
-            throw new RuntimeException("校园赛道队伍不存在");
+            throw exception(TEAMS_NOT_EXISTS);
         }
-        schoolTracksDO.setStatus(schoolTrackRespVO.getStatus());
+        schoolTracksDO.setStatus(reviewReqVO.getStatus());
         tracksMapper.updateSchoolTrack(schoolTracksDO);
         return true;
     }
@@ -229,7 +209,7 @@ public class TrackServiceImpl implements TrackService {
         respVO.setId(socialTracksDO.getId());
         respVO.setCompanyName(socialTracksDO.getCompanyName());
         respVO.setProjectName(socialTracksDO.getProjectName());
-        respVO.setServiceScope(socialTracksDO.getServiceScope());
+        respVO.setCountry(socialTracksDO.getCountry());
         respVO.setProjectLeader(socialTracksDO.getProjectLeader());
         respVO.setPhone(socialTracksDO.getPhone());
         respVO.setRegistrationFormUrl(socialTracksDO.getRegistrationFormUrl());
@@ -248,6 +228,7 @@ public class TrackServiceImpl implements TrackService {
         respVO.setSchoolName(schoolTracksDO.getSchoolName());
         respVO.setSchoolLeaderName(schoolTracksDO.getSchoolLeaderName());
         respVO.setSchoolLeaderOffice(schoolTracksDO.getSchoolLeaderOffice());
+        respVO.setCountry(schoolTracksDO.getCountry());
         respVO.setPhone(schoolTracksDO.getPhone());
         respVO.setRegistrationFormUrl(schoolTracksDO.getRegistrationFormUrl());
         respVO.setCertificateUrl(schoolTracksDO.getCertificateUrl());

@@ -16,6 +16,9 @@ import javax.annotation.security.PermitAll;
 import javax.validation.Valid;
 
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 import static com.srwasu.framework.common.pojo.CommonResult.success;
 
 /**
@@ -73,13 +76,12 @@ public class TrackController {
         return success(trackService.getSocialTrackPage(pageReqVO));
     }
 
-
     @PostMapping("/social/review")
     @Operation(summary = "审核社会赛道队伍")
     @PermitAll
     @Parameter()
-    public CommonResult<Boolean> reviewSocialTrack(@Valid @RequestBody SocialTrackRespVO socialTrackRespVO) {
-        trackService.reviewSocialTrack(socialTrackRespVO);
+    public CommonResult<Boolean> reviewSocialTrack(@Valid @RequestBody SocialTrackReviewRespVO reviewRespVO) {
+        trackService.reviewSocialTrack(reviewRespVO);
         return CommonResult.success(true);
     }
 
@@ -115,6 +117,7 @@ public class TrackController {
     public CommonResult<SchoolTrackRespVO> getSchoolTrack(@RequestParam("id") Long id) {
         return CommonResult.success(trackService.getSchoolTrackById(id));
     }
+
     @GetMapping("/school/page")
     @Operation(summary = "获得院校赛道队伍分页")
     @PermitAll
@@ -133,8 +136,8 @@ public class TrackController {
     @PostMapping("/school/review")
     @Operation(summary = "审核院校赛道队伍")
     @PermitAll
-    public CommonResult<Boolean> reviewSchoolTrack(@Valid @RequestBody SchoolTrackRespVO schoolTrackRespVO) {
-        trackService.reviewSchoolTrack(schoolTrackRespVO);
+    public CommonResult<Boolean> reviewSchoolTrack(@Valid @RequestBody SchoolTrackReviewReqVO reviewReqVO) {
+        trackService.reviewSchoolTrack(reviewReqVO);
         return CommonResult.success(true);
     }
 }
