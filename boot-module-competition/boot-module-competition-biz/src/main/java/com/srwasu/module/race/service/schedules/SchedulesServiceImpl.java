@@ -654,8 +654,8 @@ public class SchedulesServiceImpl implements SchedulesService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Integer createSchedules(SchedulesSaveReqVO createReqVO) {
-        createReqVO.setPstartTime(createReqVO.getStartTime());
-        createReqVO.setPendTime(createReqVO.getEndTime());
+        // createReqVO.setPstartTime(createReqVO.getStartTime());
+        // createReqVO.setPendTime(createReqVO.getEndTime());
         createReqVO.setGroupCount(1);
         String teamIds = createReqVO.getTeamIds();
         String[] split = teamIds.split(",");
