@@ -13,8 +13,8 @@
   },
   "login": {
     "title": "Login",
-    "phonePlaceholder": "请输入手机号",
-    "passwordPlaceholder": "请输入密码",
+    "phonePlaceholder": "phone number",
+    "passwordPlaceholder": "password",
     "loginButton": "Login",
     "back": "Back"
   },

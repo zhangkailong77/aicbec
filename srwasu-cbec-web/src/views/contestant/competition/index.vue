@@ -53,9 +53,6 @@
           </div>
           <div class="m-l-10px">
             <div class="competition-name">{{ item.name }}</div>
-            <div v-show="item.id === 5" style="color: red">
-              视频文件命名格式为"团队编号+团队名称"（例如TU009贸促英才队）
-            </div>
             <div class="competition-time-body m-t-20px">
               <span class="competition-t">竞赛时间</span>
               <span class="competition-time">{{ schedules.startTime }} — {{ schedules.endTime }}</span>
@@ -77,8 +74,8 @@ v-if="item.tag === 'not' && item.id < 5" type="success" :disabled="isButtonDisab
               :accept="item.fileType" v-else-if="item.tag === 'not' && item.id >= 5">
               <div class="por">
                 <el-button type="success">{{ item.btnText }}</el-button>
-                <div class="progess" v-if="nowLoading">
-                  <el-progress :percentage="progess" :width="50" :color="colors" />
+                <div class="progess" v-if="item.loading">
+                  <el-progress :percentage="item.progress" :width="50" :color="colors" />
                 </div>
               </div>
             </el-upload>
@@ -93,8 +90,8 @@ v-if="item.tag === 'not' && item.id < 5" type="success" :disabled="isButtonDisab
                   item.btnText
                 }}</el-button>
                 <p class="poa">{{ item.fileName }}</p>
-                <div class="progess" v-if="nowLoading">
-                  <el-progress :percentage="progess" :width="50" :color="colors" />
+                <div class="progess" v-if="item.loading">
+                  <el-progress :percentage="item.progress" :width="50" :color="colors" />
                 </div>
               </div>
             </el-upload>
@@ -156,6 +153,16 @@ import tiktokImg from "@/assets/imgs/contestant/competition_img2.png";
 import pdfImg from "@/assets/imgs/contestant/competition_img5.png";
 import videokImg from "@/assets/imgs/contestant/competition_img6.png";
 import ozonImg from '@/assets/imgs/contestant/test_img8.png'
+
+// AI 竞赛图片
+import ai_amazon from '@/assets/imgs/contestant/ai_amazon.png'
+import ai_pdf from '@/assets/imgs/contestant/ai_pdf.png'
+import ai_shopee from '@/assets/imgs/contestant/ai_shopee.png'
+import ai_video from '@/assets/imgs/contestant/ai_video.png'
+import ai_pdf_1 from '@/assets/imgs/contestant/ai_pdf_1.png'
+import ai_video_1 from '@/assets/imgs/contestant/ai_video_1.png'
+
+
 import { ref } from "vue";
 import { ElMessage, UploadProps } from "element-plus";
 import { uploadImgs, sellerInfoGet } from "@/api/B2B/attestation/index";
@@ -218,22 +225,26 @@ const competitionList2 = ref([
 const competitionList_type2 = ref([
   {
     id: 5,
-    name: "AI跨境视觉设计",
-    img: pdfImg,
+    name: "请上传商业计划书",
+    img: ai_pdf_1,
     tag: "not",
     type: 0,
     fileType: ".pdf",
     btnText: "",
     color: "red",
+    progress: 0,
+    loading: false,
   },
   {
     id: 6,
-    name: "AI跨境短视频合成",
-    img: videokImg,
+    name: "请上传产品demo演示视频(可选)",
+    img: ai_video_1,
     tag: "not",
     type: 1,
     fileType: ".mp4",
     btnText: "",
+    progress: 0,
+    loading: false,
   },
 ]);
 
@@ -241,7 +252,7 @@ const competitionList_type3 = ref([
   {
     id: 0,
     name: "Amazon亚马逊竞赛单元",
-    img: amazonImg,
+    img: ai_amazon,
     tag: "not",
     url: "/amazon",
     totalScore: 24,
@@ -249,29 +260,33 @@ const competitionList_type3 = ref([
   {
     id: 2,
     name: "Shopee竞赛单元",
-    img: b2bImg,
+    img: ai_shopee,
     tag: "not",
     url: "/shopeeLogin",
     totalScore: 40,
   },
   {
     id: 5,
-    name: "AI跨境视觉设计",
-    img: pdfImg,
+    name: "AI视觉设计",
+    img: ai_pdf,
     tag: "not",
     type: 0,
-    fileType: ".pdf",
+    fileType: ".png",
     btnText: "",
     color: "red",
+    progress: 0,
+    loading: false,
   },
   {
     id: 6,
-    name: "AI跨境短视频合成",
-    img: videokImg,
+    name: "AI短视频合成",
+    img: ai_video,
     tag: "not",
     type: 1,
     fileType: ".mp4",
     btnText: "",
+    progress: 0,
+    loading: false,
   },
 ]);
 
@@ -311,7 +326,7 @@ const countDown = () => {
 const submit = () => {
   let flag = true;
   competitionListShow.value.forEach((item) => {
-    if (item.tag === "not") {
+    if (item.tag === "not" && item.id !== 6) {
       flag = false;
     }
   });
@@ -414,8 +429,8 @@ async function getTeamInfo() {
 
 const nowLoading = ref(false);
 const handleChange: UploadProps["onChange"] = async (uploadFile, item: any) => {
-  progess.value = 0;
-  const fileType = uploadFile.raw.type;
+  item.progress = 0;
+  const fileType = uploadFile.raw?.type;
   // if (fileType !== "video/mp4") {
   //   ElMessage.error("仅支持mp4格式的文件");
   //   return;
@@ -426,7 +441,7 @@ const handleChange: UploadProps["onChange"] = async (uploadFile, item: any) => {
     return;
   }
 
-  if (nowLoading.value) {
+  if (item.loading) {
     ElMessage.info("正在上传,请稍后...");
     return;
   }
@@ -436,7 +451,7 @@ const handleChange: UploadProps["onChange"] = async (uploadFile, item: any) => {
 
   // uploadTime(item)
 
-  nowLoading.value = true;
+  item.loading = true;
   try {
     const res = await uploadImgs(
       {
@@ -445,9 +460,9 @@ const handleChange: UploadProps["onChange"] = async (uploadFile, item: any) => {
       (e) => {
         let progessNum = parseInt((e.loaded / e.total) * 100) || 0;
         if (progessNum >= 98) {
-          progess.value = 98;
+          item.progress = 98;
         } else {
-          progess.value = progessNum;
+          item.progress = progessNum;
         }
       }
     );
@@ -459,35 +474,36 @@ const handleChange: UploadProps["onChange"] = async (uploadFile, item: any) => {
       url: res.data,
     });
     getTeamInfo();
-    progess.value = 100;
+    item.progress = 100;
     setTimeout(() => {
-      nowLoading.value = false;
+      item.loading = false;
     }, 800);
   } catch (error) {
     // 清除定时器
     item.btnText = "上传作品";
+    item.loading = false;
   }
 };
 
 const handleChangeUpdate: UploadProps["onChange"] = async (uploadFile, item: any) => {
   console.log('上传了')
-  progess.value = 0;
+  item.progress = 0;
   // 限制文件大小50M
   if (uploadFile && uploadFile.raw && uploadFile.raw.size > 50 * 1024 * 1024) {
     ElMessage.error("文件大小不能超过50M");
     return;
   }
   // 限制文件格式为PDF
-  const fileType = uploadFile.raw.type;
-  if (fileType !== "video/mp4") {
-    ElMessage.error("仅支持Mp4格式的文件");
-    return;
-  }
+  // const fileType = uploadFile.raw?.type;
+  // if (fileType !== "video/mp4") {
+  //   ElMessage.error("仅支持Mp4格式的文件");
+  //   return;
+  // }
   let fName = uploadFile.name.split(".")[0];
   item.fileName = fName;
 
   // uploadTime(item)
-  nowLoading.value = true;
+  item.loading = true;
   let fakeProgress = 0;
   const interval = setInterval(() => {
     if (fakeProgress < 95) {
@@ -495,7 +511,7 @@ const handleChangeUpdate: UploadProps["onChange"] = async (uploadFile, item: any
     } else if (fakeProgress < 99) {
       fakeProgress += Math.random() * 1; // 接近 99% 时缓慢增加
     }
-    progess.value = parseFloat(fakeProgress.toFixed(2)); // 进度条不超过 99%
+    item.progress = parseFloat(fakeProgress.toFixed(2)); // 进度条不超过 99%
   }, 300); // 每300毫秒更新一次进度条
 
   try {
@@ -508,7 +524,7 @@ const handleChangeUpdate: UploadProps["onChange"] = async (uploadFile, item: any
       }
     );
     clearInterval(interval); // 上传完成后清除定时器
-    progess.value = 100;
+    item.progress = 100;
     await uploadWorks({
       id: item.worksId,
       type: item.type,
@@ -518,15 +534,16 @@ const handleChangeUpdate: UploadProps["onChange"] = async (uploadFile, item: any
       url: res.data,
     });
     getTeamInfo();
-    progess.value = 100;
+    item.progress = 100;
     setTimeout(() => {
-      nowLoading.value = false;
+      item.loading = false;
     }, 800);
 
     item.btnText = "修改作品";
   } catch (error) {
     // 清除定时器
     item.btnText = "修改作品";
+    item.loading = false;
   }
 };
 

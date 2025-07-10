@@ -79,7 +79,7 @@
               <div class="flex items-center justify-between works" @click="toWorks">
                 <div class="flex items-center">
                   <img width="32" height="32" src="@/assets/imgs/contestant/works_icon.png" />
-                  <span style="padding-left: 10px;">AI跨境视觉设计作品评分</span>
+                  <span style="padding-left: 10px;">作品评分</span>
                 </div>
                 <div class="flex items-center works-right">
                   <span>去评分</span>

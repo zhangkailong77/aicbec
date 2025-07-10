@@ -12,37 +12,37 @@
     <div class="content">
       <div class="content-left">
         <div class="flex-center">
-          <img width="120px" height="120px" src="@/assets/imgs/logo4.png" />
+          <!-- <img width="120px" height="120px" src="@/assets/imgs/logo4.png" />
           <img  width="120px" height="120px" src="@/assets/imgs/login-logo4.png" />
-          <img width="120px" height="120px" src="@/assets/imgs/login-logo3.png" />
+          <img width="120px" height="120px" src="@/assets/imgs/login-logo3.png" /> -->
         </div>
         <div class="mt-80px">
-          <h1>全国高校商业精英挑战赛</h1>
-          <h1>国际贸易竞赛跨境电商赛道</h1>
+          <!-- <h1>全国高校商业精英挑战赛</h1>
+          <h1>国际贸易竞赛跨境电商赛道</h1> -->
           <h1></h1>
         </div>
         <div class="flex-bet mt-200px">
           <div>
             <div>
-              <p>主办单位:</p>
+              <!-- <p>主办单位:</p>
               <p>中国国际贸易促进委员会商业行业委员会</p>
               <p>中国国际商会商业行业商会</p>
-              <p>中国商业经济学会</p>
+              <p>中国商业经济学会</p> -->
             </div>
             <div class="mt-25px">
-              <p>承办单位:</p>
+              <!-- <p>承办单位:</p>
               <p>中国国际贸易促进委员会商业行业委员会</p>
-              <p>颜值立方（厦门)产教融合科技集团有限责任公司</p>
+              <p>颜值立方（厦门)产教融合科技集团有限责任公司</p> -->
             </div>
           </div>
           <div>
             <div>
-              <p>技术支持单位:</p>
-              <p>颜值立方（厦门)产教融合科技集团有限责任公司</p>
+              <!-- <p>技术支持单位:</p>
+              <p>颜值立方（厦门)产教融合科技集团有限责任公司</p> -->
             </div>
             <div class="mt-25px">
-              <p>媒体支持:</p>
-              <p>《中国对外贸易》杂志、《中国贸易报》等</p>
+              <!-- <p>媒体支持:</p>
+              <p>《中国对外贸易》杂志、《中国贸易报》等</p> -->
             </div>
           </div>
         </div>
@@ -54,7 +54,7 @@
       </div>
     </div>
   </div>
-  <div class="bottom">闽ICP备2023022185号 版权所有@颜值立方</div>
+  <!-- <div class="bottom">闽ICP备2023022185号 版权所有@颜值立方</div> -->
   <Footer v-if="footer" />
 </template>
 
@@ -83,7 +83,8 @@ const prefixCls = getPrefixCls('login')
   height: 100%;
   // min-width: 1200px;
   min-height: 730px;
-  background: url("@/assets/imgs/login-bg.png") no-repeat center center;
+  // background: url("@/assets/imgs/login-bg.png") no-repeat center center;
+  background: url("@/assets/imgs/ai-login-bg.png") no-repeat center center;
   background-size: 100% 100%;
   box-sizing: border;
 

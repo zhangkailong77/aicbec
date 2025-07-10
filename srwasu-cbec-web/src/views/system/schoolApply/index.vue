@@ -45,6 +45,11 @@ v-model="dateRange" type="datetimerange" range-separator="至" start-placeholder
   <ContentWrap>
     <el-table v-loading="loading" :data="list" stripe>
       <el-table-column align="center" label="ID" prop="id" width="80" />
+      <el-table-column align="center" label="国家" prop="country">
+        <template #default="{ row }">
+          {{ row.country ? countryCodeToNameZh(row.country) : '' }}
+        </template>
+      </el-table-column>
       <el-table-column align="center" label="学校名称" prop="schoolName" />
       <el-table-column align="center" label="学校负责人" prop="schoolLeaderName" />
       <el-table-column align="center" label="联系方式" prop="phone" />
@@ -57,10 +62,9 @@ v-if="row.registrationFormUrl" type="primary" link
       </el-table-column>
       <el-table-column align="center" label="参赛知情证明书">
         <template #default="{ row }">
-          <el-image
-v-if="row.certificateUrl" :src="row.certificateUrl"
-            style="width: 40px; height: 40px; cursor: pointer" :preview-src-list="[row.certificateUrl]"
-            preview-teleported />
+          <el-button
+            v-if="row.certificateUrl" type="primary" link
+            @click="downloadFile(row.certificateUrl)">下载</el-button>
         </template>
       </el-table-column>
       <el-table-column align="center" label="申请时间" prop="updateTime" />
@@ -97,11 +101,8 @@ v-model:limit="queryParams.pageSize" v-model:page="queryParams.pageNo" :total="t
         <template v-if="editMode">
           <el-select v-model="detailForm.country" placeholder="请选择国家" style="width: 100%">
             <el-option
-              v-for="item in countryList"
-              :key="item.countryCode"
-              :label="item.countryNameZh"
-              :value="item.countryCode"
-            />
+v-for="item in countryList" :key="item.countryCode" :label="item.countryNameZh"
+              :value="item.countryCode" />
           </el-select>
         </template>
         <template v-else>
@@ -134,23 +135,26 @@ v-if="detailForm.registrationFormUrl" type="success"
             @click="downloadFile(detailForm.registrationFormUrl)">下载</el-button>
         </template>
       </el-form-item>
-      <el-form-item label="企业授权证明书" prop="certificateUrl" required>
+      <el-form-item label="参赛知情证明书" prop="certificateUrl" required>
         <template v-if="editMode">
           <el-upload
-:show-file-list="false" :auto-upload="false" :limit="1" :on-change="handleImgChange"
-            :before-remove="() => false" :disabled="!editMode" accept="image/*">
-            <el-button v-if="!detailForm.certificateUrl" type="primary">上传图片</el-button>
+            :show-file-list="false" 
+            :auto-upload="false" 
+            :limit="1" 
+            :on-change="handleFileChange"
+            :before-remove="() => false" 
+            :disabled="!editMode" 
+            accept=".pdf">
+            <el-button v-if="!detailForm.certificateUrl" type="primary">上传PDF文件</el-button>
           </el-upload>
           <template v-if="detailForm.certificateUrl">
-            <el-image
-:src="detailForm.certificateUrl" style="width: 60px; height: 60px;"
-              :preview-src-list="[detailForm.certificateUrl]" />
+            <el-button type="success" @click="downloadFile(detailForm.certificateUrl)">下载</el-button>
           </template>
         </template>
         <template v-else>
-          <el-image
-v-if="detailForm.certificateUrl" :src="detailForm.certificateUrl" style="width: 60px; height: 60px;"
-            :preview-src-list="[detailForm.certificateUrl]" />
+          <el-button
+            v-if="detailForm.certificateUrl" type="success"
+            @click="downloadFile(detailForm.certificateUrl)">下载</el-button>
         </template>
       </el-form-item>
     </el-form>
@@ -343,47 +347,6 @@ const handleFileChange = async (file: any) => {
         if (xhr.status === 200) {
           const res = JSON.parse(xhr.responseText)
           detailForm.registrationFormUrl = res.url
-          uploadStatus.value = 'success'
-          ElMessage.success('上传成功')
-          setTimeout(() => uploadDialogVisible.value = false, 800)
-          resolve()
-        } else {
-          uploadStatus.value = 'error'
-          ElMessage.error('上传失败')
-          setTimeout(() => uploadDialogVisible.value = false, 800)
-          reject()
-        }
-      }
-      xhr.onerror = () => {
-        uploadStatus.value = 'error'
-        ElMessage.error('上传失败')
-        setTimeout(() => uploadDialogVisible.value = false, 800)
-        reject()
-      }
-      xhr.send(formData)
-    })
-  } catch { }
-}
-// 图片上传/删除
-const handleImgChange = async (file: any) => {
-  const formData = new FormData()
-  formData.append('file', file.raw)
-  uploadProgress.value = 0
-  uploadStatus.value = 'uploading'
-  uploadDialogVisible.value = true
-  try {
-    await new Promise<void>((resolve, reject) => {
-      const xhr = new XMLHttpRequest()
-      xhr.open('POST', uploadUrl)
-      xhr.upload.onprogress = (event) => {
-        if (event.lengthComputable) {
-          uploadProgress.value = Math.round((event.loaded / event.total) * 100)
-        }
-      }
-      xhr.onload = () => {
-        if (xhr.status === 200) {
-          const res = JSON.parse(xhr.responseText)
-          detailForm.certificateUrl = res.url
           uploadStatus.value = 'success'
           ElMessage.success('上传成功')
           setTimeout(() => uploadDialogVisible.value = false, 800)

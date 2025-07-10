@@ -12,7 +12,7 @@
     <h2 class="enter-x mb-3 text-center text-2xl font-bold xl:text-center xl:text-3xl">
       <!-- {{ getFormTitle }} -->
       <!-- 跨境电商综合实训平台 -->
-      <img width="320" src="@/assets/imgs/login-title.jpg" />
+      <!-- <img width="320" src="@/assets/imgs/login-title.jpg" /> -->
     </h2>
     <!-- <h3 class="enter-x mb-3 text-center text-2xl font-bold xl:text-center" style="color: #3A44D6;">登录</h3> -->
   </div>
