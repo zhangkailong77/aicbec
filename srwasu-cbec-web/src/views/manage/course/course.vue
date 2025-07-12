@@ -18,7 +18,7 @@ v-model="courseTypes" @change="courseTypeChange" class="m-2 input" placeholder="
         <el-button size="large" :icon="Plus" @click="addCourse">添加赛程</el-button>
       </div>
 
-      <el-table :data="tableData" class="el-table" border="1" style="width: 100%">
+      <el-table :data="tableData" class="el-table" :border="true" style="width: 100%">
         <el-table-column label="序号" type="index" :index="indexMethod" width="100" />
         <el-table-column prop="name" label="赛程名称" style="flex: 1" />
         <el-table-column prop="type" label="赛程类型" style="flex: 1">
@@ -34,7 +34,7 @@ v-model="courseTypes" @change="courseTypeChange" class="m-2 input" placeholder="
         <el-table-column label="状态" style="flex: 1">
           <template #default="scope">
             <div v-if="currentTimestamp < getTimestamp(scope.row.startTime)">
-              <el-tag type="primary">未开始</el-tag>
+              <el-tag type="info">未开始</el-tag>
             </div>
             <div
 v-else-if="
@@ -49,7 +49,7 @@ v-else-if="
               currentTimestamp > getTimestamp(scope.row.endTime) &&
               currentTimestamp < getTimestamp(scope.row.pstartTime)
             ">
-              <el-tag type="primary">等待评审</el-tag>
+              <el-tag type="info">等待评审</el-tag>
             </div>
             <div
 v-else-if="
@@ -59,7 +59,7 @@ v-else-if="
               <el-tag type="warning">评审中</el-tag>
             </div>
             <div v-else>
-              <el-tag type="primary">已结束</el-tag>
+              <el-tag type="info">已结束</el-tag>
             </div>
           </template>
         </el-table-column>
@@ -126,7 +126,7 @@ v-model="competitionEndTime" type="datetime" class="input" size="large"
               @change="handlerTime('end', $event)" style="width: 300px" />
           </div>
         </div>
-        <!-- <div class="el-dialog-box-line">
+        <div class="el-dialog-box-line">
           <div class="el-dialog-box-line-div">
             <span class="span">评审起始时间：</span>
             <el-date-picker
@@ -155,8 +155,8 @@ v-model="competitionEndTime" type="datetime" class="input" size="large"
               style="width: 300px"
             />
           </div>
-        </div> -->
-        <!-- <div class="el-dialog-box-line">
+        </div>
+        <div class="el-dialog-box-line">
           <div class="el-dialog-box-line-div">
             <span class="span">分组数量：</span>
             <el-input
@@ -167,8 +167,8 @@ v-model="competitionEndTime" type="datetime" class="input" size="large"
               style="width: 300px"
             />
           </div>
-        </div> -->
-        <!-- <div class="el-dialog-box-line">
+        </div>
+        <div class="el-dialog-box-line">
           <div class="el-dialog-box-line-div">
             <span class="span">评委选择：</span>
             <el-select
@@ -197,12 +197,12 @@ v-model="competitionEndTime" type="datetime" class="input" size="large"
 
             
           </div>
-        </div> -->
+        </div>
         <div class="el-dialog-box-line" style="align-items: flex-start; justify-content: flex-start">
           <span class="span">选择参赛队伍：</span>
           <el-table
 ref="tableRef" row-key="date" :data="tableData1" @select="selectManual" @select-all="selectAll"
-            border="1" style="width: 100%" @filter-change="filterChange">
+            :border="true" style="width: 100%" @filter-change="filterChange">
             <el-table-column type="selection" width="55" />
             <el-table-column prop="province" label="省份" width="180" column-key="date" :filters="provinceList" />
             <el-table-column prop="school" label="学校名称" style="flex: 1" />
@@ -574,19 +574,20 @@ const addCourse = async () => {
   provinceFlag.value = true;
   schedulesFlag.value = true;
   addCourseVal.value = "";
-  groupCount.value = "";
+  groupCount.value = 1;
   addCourseTypes.value = "";
   competitionStartTime.value = "";
   competitionEndTime.value = "";
   reviewStartTime.value = "";
   reviewEndTime.value = "";
-  judgesValue.value = "";
-  judgesValueCopy.value = "";
-  courseProvince.value = [];
+  judgesValue.value = [];
+  judgesValueCopy.value = [];
+  courseProvince.value = "";
   selectedItem.value = [];
   selectedIds.value = [];
   judgesDisabled.value = false;
-  if (!selectedItem.value.length) {
+  // 添加安全检查，确保tableRef存在
+  if (tableRef.value && !selectedItem.value.length) {
     tableRef.value.clearSelection();
   }
 };
@@ -673,9 +674,9 @@ const confirm = async () => {
   } else if (!addCourseTypes.value) {
     ElMessage.error("请选择赛程类型");
     return;
-    // } else if (!groupCount.value) {
-    //   ElMessage.error("请选择参赛分组数量");
-    //   return;
+    } else if (!groupCount.value) {
+      ElMessage.error("请选择参赛分组数量");
+      return;
   } else if (provinceFlag.value) {
     if (!courseProvince.value) {
       ElMessage.error("请选择赛程省份");
@@ -690,24 +691,24 @@ const confirm = async () => {
       ElMessage.error("竞赛结束时间不能小于竞赛开始时间");
       return;
     }
-    // else if (!reviewStartTime.value) {
-    //   ElMessage.error("请选择评审起始时间");
-    //   return;
-    // }
-    // else if (reviewStartTime.value < competitionEndTime.value) {
-    //   ElMessage.error('评审开始时间不能小于竞赛结束时间')
-    //   return
-    // }
-    // else if (!reviewEndTime.value) {
-    //   ElMessage.error("请选择评审结束时间");
-    //   return;
-    // } else if (reviewEndTime.value < reviewStartTime.value) {
-    //   ElMessage.error("评审结束时间不能小于评审开始时间");
-    //   return;
-    // } else if (!judgesValue.value.length) {
-    //   ElMessage.error("请选择评委");
-    //   return;
-    // } 
+    else if (!reviewStartTime.value) {
+      ElMessage.error("请选择评审起始时间");
+      return;
+    }
+    else if (reviewStartTime.value < competitionEndTime.value) {
+      ElMessage.error('评审开始时间不能小于竞赛结束时间')
+      return
+    }
+    else if (!reviewEndTime.value) {
+      ElMessage.error("请选择评审结束时间");
+      return;
+    } else if (reviewEndTime.value < reviewStartTime.value) {
+      ElMessage.error("评审结束时间不能小于评审开始时间");
+      return;
+    } else if (!judgesValue.value.length) {
+      ElMessage.error("请选择评委");
+      return;
+    } 
     else if (!selectedItem.value.length) {
       ElMessage.error("请选择参赛队伍");
       return;
@@ -723,43 +724,43 @@ const confirm = async () => {
       ElMessage.error("竞赛结束时间不能小于竞赛开始时间");
       return;
     }
-    // else if (!reviewStartTime.value) {
-    //   ElMessage.error("请选择评审起始时间");
-    //   return;
-    // }
-    // else if (reviewStartTime.value < competitionEndTime.value) {
-    //   ElMessage.error('评审开始时间不能小于竞赛结束时间')
-    //   return
-    // }
-    // else if (!reviewEndTime.value) {
-    //   ElMessage.error("请选择评审结束时间");
-    //   return;
-    // } else if (reviewEndTime.value < reviewStartTime.value) {
-    //   ElMessage.error("评审结束时间不能小于评审开始时间");
-    //   return;
-    // } else if (!judgesValue.value.length) {
-    //   ElMessage.error("请选择评委");
-    //   return;
-    // } 
+    else if (!reviewStartTime.value) {
+      ElMessage.error("请选择评审起始时间");
+      return;
+    }
+    else if (reviewStartTime.value < competitionEndTime.value) {
+      ElMessage.error('评审开始时间不能小于竞赛结束时间')
+      return
+    }
+    else if (!reviewEndTime.value) {
+      ElMessage.error("请选择评审结束时间");
+      return;
+    } else if (reviewEndTime.value < reviewStartTime.value) {
+      ElMessage.error("评审结束时间不能小于评审开始时间");
+      return;
+    } else if (!judgesValue.value.length) {
+      ElMessage.error("请选择评委");
+      return;
+    } 
     else if (!selectedItem.value.length) {
       ElMessage.error("请选择参赛队伍");
       return;
     }
   }
 
-  // if (judgesValue.value.length < Number(groupCount.value)) {
-  //   ElMessage.error("评委人数不能小于分组数量");
-  //   return;
-  // }
+  if (judgesValue.value.length < Number(groupCount.value)) {
+    ElMessage.error("评委人数不能小于分组数量");
+    return;
+  }
 
-  // if (selectedItem.value.length < Number(groupCount.value)) {
-  //   ElMessage.error("参赛队伍数量不能小于分组数量");
-  //   return;
-  // }
+  if (selectedItem.value.length < Number(groupCount.value)) {
+    ElMessage.error("参赛队伍数量不能小于分组数量");
+    return;
+  }
 
   let teamIds = selectedItem.value; //团队
-  // let juryIds = []; //评委
-  // juryIds.push(judgesValue.value);
+  let juryIds = []; //评委
+  juryIds.push(judgesValue.value);
 
   let obj = {
     name: addCourseVal.value,
@@ -769,10 +770,10 @@ const confirm = async () => {
     province: courseProvince.value,
     startTime: dayjs(competitionStartTime.value).format(`YYYY-MM-DD HH:mm:ss`),
     endTime: dayjs(competitionEndTime.value).format(`YYYY-MM-DD HH:mm:ss`),
-    // pstartTime: dayjs(reviewStartTime.value).format(`YYYY-MM-DD HH:mm:ss`),
-    // pendTime: dayjs(reviewEndTime.value).format(`YYYY-MM-DD HH:mm:ss`),
+    pstartTime: dayjs(reviewStartTime.value).format(`YYYY-MM-DD HH:mm:ss`),
+    pendTime: dayjs(reviewEndTime.value).format(`YYYY-MM-DD HH:mm:ss`),
     teamIds: teamIds.join(","),
-    // juryIds: juryIds.join(","),
+    juryIds: juryIds.join(","),
   };
   if (obj?.type == "1") {
     delete obj.province;
@@ -824,10 +825,10 @@ const editConfirm = async () => {
       ElMessage.error("请选择评审起始时间");
       return;
     }
-    // else if (reviewStartTime.value < competitionEndTime.value) {
-    //   ElMessage.error('评审开始时间不能小于竞赛结束时间')
-    //   return
-    // }
+    else if (reviewStartTime.value < competitionEndTime.value) {
+      ElMessage.error('评审开始时间不能小于竞赛结束时间')
+      return
+    }
     else if (!reviewEndTime.value) {
       ElMessage.error("请选择评审结束时间");
       return;
@@ -855,10 +856,10 @@ const editConfirm = async () => {
       ElMessage.error("请选择评审起始时间");
       return;
     }
-    // else if (reviewStartTime.value < competitionEndTime.value) {
-    //   ElMessage.error('评审开始时间不能小于竞赛结束时间')
-    //   return
-    // }
+    else if (reviewStartTime.value < competitionEndTime.value) {
+      ElMessage.error('评审开始时间不能小于竞赛结束时间')
+      return
+    }
     else if (!reviewEndTime.value) {
       ElMessage.error("请选择评审结束时间");
       return;

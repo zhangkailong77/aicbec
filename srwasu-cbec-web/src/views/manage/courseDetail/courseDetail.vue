@@ -19,19 +19,19 @@
             <div>
               <span class="span">赛程类型：</span>{{ titleContent?.type == 1 ? "总决赛" : "全国预选赛（省赛）" }}
             </div>
-            <!-- <div><span class="span">评委：</span>{{ titleContent?.juryNames }}</div> -->
+            <div><span class="span">评委：</span>{{ titleContent?.juryNames }}</div>
           </div>
           <div class="div">
             <div>
               <span class="span">竞赛起始时间：</span>{{ titleContent?.startTime }}
             </div>
             <div><span class="span">竞赛结束时间：</span>{{ titleContent?.endTime }}</div>
-            <!-- <div>
+            <div>
               <span class="span">评审起始时间：</span>{{ titleContent?.pstartTime }}
             </div>
             <div>
               <span class="span">评审结束时间：</span>{{ titleContent?.pendTime }}
-            </div> -->
+            </div>
           </div>
           <div class="finals">{{ titleContent?.type == 1 ? "总决赛" : "预选赛" }}</div>
         </div>
@@ -40,7 +40,8 @@
         <el-row :gutter="20">
           <el-col :span="18">
             <div class="box-foter-left">
-              <el-button style="margin-bottom: 20px" color="#2742AC" @click="viewfraction"
+              <el-button
+style="margin-bottom: 20px" color="#2742AC" @click="viewfraction"
                 :disabled="detailDisabled">查看详细分数</el-button>
               <el-table :data="tableData" class="el-table" border style="width: 100%">
                 <el-table-column label="排名" type="index" :index="indexMethod" width="100" />
@@ -51,7 +52,8 @@
                 <el-table-column prop="count3" label="总分" width="200" />
               </el-table>
               <div class="elPagination">
-                <el-pagination v-model:current-page="currentPage" v-model:page-size="pageSize" :small="small"
+                <el-pagination
+v-model:current-page="currentPage" v-model:page-size="pageSize" :small="small"
                   :disabled="disabled" :background="background" layout="prev, pager, next, jumper"
                   :total="currentPageTotal" @current-change="handleCurrentChange" />
               </div>
@@ -82,7 +84,8 @@
       </div>
     </div>
     <el-dialog v-model="visible" title="团队详细分数" style="width: 60%; border-radius: 20px" top="5%" @close="detailScore">
-      <el-table :data="tableData1" style="width: 100%" :header-cell-style="{ 'text-align': 'center', height: '50px' }"
+      <el-table
+:data="tableData1" style="width: 100%" :header-cell-style="{ 'text-align': 'center', height: '50px' }"
         :cell-style="{ 'text-align': 'center', height: '80px' }" @selection-change="selectionChange">
         <el-table-column type="selection" width="50" :selectable="selectable" />
         <el-table-column label="排名" type="index" width="55" />
@@ -163,7 +166,8 @@
         </el-table-column>
       </el-table>
       <div class="elPagination">
-        <el-pagination v-model:current-page="currentPage1" v-model:page-size="pageSize1" :small="small"
+        <el-pagination
+v-model:current-page="currentPage1" v-model:page-size="pageSize1" :small="small"
           :disabled="disabled" :background="background" layout="prev, pager, next, jumper" :total="currentPageTotal1"
           @current-change="handleCurrentChange1" />
       </div>

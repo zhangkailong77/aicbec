@@ -1,5 +1,0 @@
-com.srwasu.framework.apilog.config.BootApiLogAutoConfiguration
-com.srwasu.framework.jackson.config.BootJacksonAutoConfiguration
-com.srwasu.framework.swagger.config.BootSwaggerAutoConfiguration
-com.srwasu.framework.web.config.BootWebAutoConfiguration
-com.srwasu.framework.xss.config.BootXssAutoConfiguration

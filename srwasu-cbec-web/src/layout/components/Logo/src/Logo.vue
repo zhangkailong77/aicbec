@@ -85,14 +85,15 @@ watch(
         {{ title }}
       </div>
     </router-link> -->
-    <div :class="[
+    <div
+:class="[
       prefixCls,
       layout !== 'classic' ? `${prefixCls}__Top` : '',
       'flex !h-[var(--logo-height)] items-center cursor-pointer pl-8px relative decoration-none overflow-hidden'
     ]" to="/index">
       <!-- <img class="h-[calc(var(--logo-height)-10px)] w-[calc(var(--logo-height)-10px)]" src="@/assets/imgs/logo.png" /> -->
       <!-- <img class="h-[calc(var(--logo-height)-10px)]" src="@/assets/imgs/logo.png" /> -->
-      <img class="h-[calc(var(--logo-height)-20px)]" src="@/assets/imgs/login-title.png" />
+      <!-- <img class="h-[calc(var(--logo-height)-20px)]" src="@/assets/imgs/login-title.png" /> -->
       <!-- <div
 v-if="show" :class="[
         'ml-10px text-16px font-700',

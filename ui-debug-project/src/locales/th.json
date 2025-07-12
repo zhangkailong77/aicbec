@@ -1,20 +1,27 @@
 {
   "home": {
-    "title_1": "2025面向东盟“AI+跨境电商”",
-    "title_2": "创新应用大赛",
+    "title_1": "2025 มุ่งสู่อาเซียน \"AI + อีคอมเมิร์ซข้ามพรมแดน\"",
+    "title_2": "การประกวดนวัตกรรมแอปพลิเคชัน",
     "btn_register": "การลงทะเบียนเข้าร่วมการแข่งขัน",
     "btn_practice": "การฝึกซ้อมสำหรับการแข่งขัน",
     "btn_start": "เริ่มการแข่งขัน",
     "btn_judge": "ทางเข้าของกรรมการผู้ตัดสิน",
     "practice_tooltip": "สำหรับใช้เฉพาะทีมในสายการแข่งขันระดับสถาบันการศึกษาเท่านั้น",
-    "not_in_race_period": "当前未在赛程时间内",
-    "start_tooltip": "赛程未开始\n开放时间：{start} - {end}",
+    "not_in_race_period": "ปัจจุบันไม่อยู่ในช่วงกำหนดการของการแข่งขัน",
+    "start_tooltip": "ขณะนี้ยังไม่ถึงเวลาเริ่มการแข่งขัน\nเวลาเปิดทำการ：{start} - {end}",
     "admin_tooltip": "ทางเข้าของผู้ดูแลระบบ"
+  },
+  "login": {
+    "title": "เข้าสู่ระบบผู้ใช้",
+    "phonePlaceholder": "กรุณาใส่หมายเลขโทรศัพท์",
+    "passwordPlaceholder": "กรุณาใส่รหัสผ่านเพื่อเข้าสู่ระบบ",
+    "loginButton": "เข้าสู่ระบบ",
+    "back": "กลับ"
   },
   "info": {
     "host_title": "หน่วยงานผู้จัดงานหลัก",
     "organizer_title": "หน่วยงานผู้รับผิดชอบการดำเนินงาน",
-    "co_organizer_title": "协办单位",
+    "co_organizer_title": "หน่วยงานร่วมดำเนินการ",
     "support_unit_title": "หน่วยงานผู้สนับสนุน",
     "support_media_title": "สื่อมวลชน"
   },
@@ -30,9 +37,9 @@
     "submit_confirm_content": "คุณแน่ใจหรือไม่ว่าต้องการส่งข้อมูลการลงทะเบียน? หลังจากส่งแล้วจะไม่สามารถแก้ไขได้",
     "submit_confirm_ok": "ยืนยัน",
     "submit_confirm_cancel": "ยกเลิก",
-    "duplicate_phone": "该手机号已报名，请勿重复提交！",
-    "submit_success": "报名成功！",
-    "submit_cancel": "已取消提交"
+    "duplicate_phone": "หมายเลขนี้ได้ทำการลงทะเบียนไว้แล้ว ไม่สามารถลงทะเบียนซ้ำได้",
+    "submit_success": "ลงทะเบียนเรียบร้อยแล้ว",
+    "submit_cancel": "ยกเลิกการส่งเรียบร้อยแล้ว"
   },
   "formSocial": {
     "country": "ประเทศ/ภูมิภาค",
@@ -41,12 +48,12 @@
     "project_manager": "หัวหน้าโครงการ",
     "contact": "ข้อมูลการติดต่อ (หมายเลขโทรศัพท์มือถือ)",
     "registration_file": "แบบฟอร์มลงทะเบียน（Excel）",
-    "registration_pdf": "报名表扫描版（PDF）",
+    "registration_pdf": "แบบฟอร์มลงทะเบียนฉบับสแกน（PDF）",
     "upload_btn": "คลิกเพื่ออัปโหลด",
     "submit_btn": "ส่งแบบฟอร์มลงทะเบียน",
-    "download_template": "下载报名表模板",
-    "registration_file_tip": "请先 <a href=\"/社会赛道参赛报名表.xlsx\" download>下载报名表模板</a>，填写后上传 Excel 文件。",
-    "registration_pdf_tip": "请将已填写的报名表打印并签字盖章后，扫描成 PDF 文件上传。",
+    "download_template": "ดาวน์โหลดตัวอย่างแบบฟอร์มลงทะเบียน",
+    "registration_file_tip": "กรุณาก่อน <a href=\"/社会赛道参赛报名表.xlsx\" download>ดาวน์โหลดแบบฟอร์มลงทะเบียน</a>，กรอกข้อมูลแล้วอัปโหลด Excel แบบฟอร์ม。",
+    "registration_pdf_tip": "โปรดพิมพ์แบบฟอร์มลงทะเบียนที่ได้ทำการกรอกข้อมูลเรียบร้อยแล้ว ลงนามและประทับตรา แล้วสแกนเป็นไฟล์ PDF เพื่ออัปโหลด",
     "required_company_name": "กรุณากรอกชื่อบริษัทของคุณ",
     "required_project_name": "กรุณากรอกชื่อโครงการ",
     "required_project_manager": "กรุณากรอกชื่อหัวหน้าโครงการ",
@@ -61,7 +68,7 @@
     "manager_title": "ตำแหน่งของผู้รับผิดชอบสถาบัน",
     "contact": "ข้อมูลการติดต่อ (หมายเลขโทรศัพท์มือถือ)",
     "registration_file": "แบบฟอร์มลงทะเบียน（Excel）",
-    "registration_pdf": "报名表扫描版（PDF）",
+    "registration_pdf": "แบบฟอร์มลงทะเบียนฉบับสแกน（PDF）",
     "upload_btn": "คลิกเพื่ออัปโหลด",
     "submit_btn": "ส่งแบบฟอร์มลงทะเบียน",
     "required_school_name": "กรุณากรอกชื่อสถาบัน",
@@ -70,8 +77,8 @@
     "required_contact": "กรุณากรอกข้อมูลการติดต่อ",
     "required_registration_file": "กรุณาอัปโหลดแบบฟอร์มลงทะเบียน (ไฟล์ Excel)",
     "required_registration_pdf": "กรุณาอัปโหลดแบบฟอร์มลงทะเบียนฉบับสแกน (PDF)",
-    "registration_file_tip_school": "请先 <a href=\"/院校赛道参赛报名表.xlsx\" download>下载报名表模板</a>，填写后上传 Excel 文件。",
-    "registration_pdf_tip": "请将已填写的报名表打印并签字盖章后，扫描成 PDF 文件上传。"
+    "registration_file_tip_school": "กรุณาก่อน <a href=\"/院校赛道参赛报名表.xlsx\" download>ดาวน์โหลดแบบฟอร์มลงทะเบียน</a>，กรอกข้อมูลแล้วอัปโหลด Excel แบบฟอร์ม。",
+    "registration_pdf_tip": "โปรดพิมพ์แบบฟอร์มลงทะเบียนที่ได้ทำการกรอกข้อมูลเรียบร้อยแล้ว ลงนามและประทับตรา แล้วสแกนเป็นไฟล์ PDF เพื่ออัปโหลด"
   },
   "common": {
     "lang_zh": "中文",

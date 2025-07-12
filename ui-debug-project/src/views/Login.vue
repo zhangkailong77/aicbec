@@ -40,103 +40,48 @@
 
           <!-- 新闻轮播 -->
           <div class="marquee-container">
-            <div class="marquee-wrapper">
+            <button class="carousel-btn carousel-btn-left" @click="handleSlide('left')">
+              <el-icon>
+                <ArrowLeftBold />
+              </el-icon>
+            </button>
+
+            <div class="marquee-wrapper" ref="marqueeWrapper">
               <div class="marquee-content">
-                <div class="news-item">
-                  <div class="news-badge">公告</div>
-                  <div class="news-text">
-                    <p class="news-title">大赛报名开始通知</p>
-                    <p class="news-message">
-                      2025面向RCEP"AI+跨境电商"创新应用大赛报名已正式开始，欢迎各高校师生踊跃参与！
-                    </p>
+                <!-- 现有的新闻项 -->
+                <div class="news-item" v-for="(item, index) in newsItems" :key="`news-${index}`">
+                  <div class="news-badge" :style="{ backgroundColor: item.badgeColor }">
+                    {{ item.badgeText }}
                   </div>
-                </div>
-                <div class="news-item">
-                  <div class="news-badge">新闻</div>
                   <div class="news-text">
-                    <p class="news-title">大赛启动仪式成功举办</p>
-                    <p class="news-message">
-                      2025面向RCEP"AI+跨境电商"创新应用大赛启动仪式于广西南宁成功举办，多家媒体报道。
-                    </p>
-                  </div>
-                </div>
-                <div class="news-item">
-                  <div class="news-badge">通知</div>
-                  <div class="news-text">
-                    <p class="news-title">参赛指南发布</p>
-                    <p class="news-message">
-                      大赛组委会已发布详细参赛指南，请各参赛队伍认真阅读，按要求准备参赛材料。
-                    </p>
-                  </div>
-                </div>
-                <div class="news-item">
-                  <div class="news-badge">活动</div>
-                  <div class="news-text">
-                    <p class="news-title">赛前培训安排</p>
-                    <p class="news-message">
-                      大赛将于下周举办线上赛前培训，内容包括AI技术在跨境电商中的应用，请参赛选手关注通知。
-                    </p>
-                  </div>
-                </div>
-                <div class="news-item">
-                  <div class="news-badge">公告</div>
-                  <div class="news-text">
-                    <p class="news-title">评审专家名单公布</p>
-                    <p class="news-message">
-                      大赛评审专家名单已公布，包括多位跨境电商和AI领域的知名专家学者。
-                    </p>
+                    <p class="news-title">{{ item.title }}</p>
+                    <p class="news-message">{{ item.message }}</p>
                   </div>
                 </div>
               </div>
               <!-- 复制一份完全相同的内容，用于无缝循环 -->
               <div class="marquee-content" aria-hidden="true">
-                <div class="news-item">
-                  <div class="news-badge">公告</div>
-                  <div class="news-text">
-                    <p class="news-title">大赛报名开始通知</p>
-                    <p class="news-message">
-                      2025面向RCEP"AI+跨境电商"创新应用大赛报名已正式开始，欢迎各高校师生踊跃参与！
-                    </p>
+                <div
+                  class="news-item"
+                  v-for="(item, index) in newsItems"
+                  :key="`news-clone-${index}`"
+                >
+                  <div class="news-badge" :style="{ backgroundColor: item.badgeColor }">
+                    {{ item.badgeText }}
                   </div>
-                </div>
-                <div class="news-item">
-                  <div class="news-badge">新闻</div>
                   <div class="news-text">
-                    <p class="news-title">大赛启动仪式成功举办</p>
-                    <p class="news-message">
-                      2025面向RCEP"AI+跨境电商"创新应用大赛启动仪式于广西南宁成功举办，多家媒体报道。
-                    </p>
-                  </div>
-                </div>
-                <div class="news-item">
-                  <div class="news-badge">通知</div>
-                  <div class="news-text">
-                    <p class="news-title">参赛指南发布</p>
-                    <p class="news-message">
-                      大赛组委会已发布详细参赛指南，请各参赛队伍认真阅读，按要求准备参赛材料。
-                    </p>
-                  </div>
-                </div>
-                <div class="news-item">
-                  <div class="news-badge">活动</div>
-                  <div class="news-text">
-                    <p class="news-title">赛前培训安排</p>
-                    <p class="news-message">
-                      大赛将于下周举办线上赛前培训，内容包括AI技术在跨境电商中的应用，请参赛选手关注通知。
-                    </p>
-                  </div>
-                </div>
-                <div class="news-item">
-                  <div class="news-badge">公告</div>
-                  <div class="news-text">
-                    <p class="news-title">评审专家名单公布</p>
-                    <p class="news-message">
-                      大赛评审专家名单已公布，包括多位跨境电商和AI领域的知名专家学者。
-                    </p>
+                    <p class="news-title">{{ item.title }}</p>
+                    <p class="news-message">{{ item.message }}</p>
                   </div>
                 </div>
               </div>
             </div>
+
+            <button class="carousel-btn carousel-btn-right" @click="handleSlide('right')">
+              <el-icon>
+                <ArrowRightBold />
+              </el-icon>
+            </button>
           </div>
 
           <!-- info-container -->
@@ -278,15 +223,47 @@
             </template>
             <el-form :model="loginForm" @submit.prevent="submitLogin" class="login-form-body">
               <el-form-item>
-                <el-input
-                  v-model="loginForm.phone"
-                  :placeholder="$t('login.phonePlaceholder')"
-                  size="large"
-                  :prefix-icon="Iphone"
-                  @focus="handleInputFocus"
-                  @blur="handleInputBlur"
-                >
-                </el-input>
+                <div class="phone-input-container">
+                  <el-dropdown
+                    trigger="click"
+                    @command="handleCountrySelect"
+                    class="country-dropdown"
+                    popper-class="country-dropdown-menu"
+                  >
+                    <div class="country-code-selector">
+                      <span>{{ loginForm.countryCode }}</span>
+                      <el-icon class="el-icon--right">
+                        <IEpArrowDown />
+                      </el-icon>
+                    </div>
+
+                    <template #dropdown>
+                      <el-dropdown-menu>
+                        <el-dropdown-item
+                          v-for="country in countryList"
+                          :key="country.value"
+                          :command="country"
+                        >
+                          <div class="country-dropdown-item">
+                            <span class="country-name">{{ country.label }}</span>
+                            <span class="country-code">{{ country.dialCode }}</span>
+                          </div>
+                        </el-dropdown-item>
+                      </el-dropdown-menu>
+                    </template>
+                  </el-dropdown>
+
+                  <el-input
+                    v-model="loginForm.phone"
+                    :placeholder="$t('login.phonePlaceholder')"
+                    size="large"
+                    :prefix-icon="Iphone"
+                    @focus="handleInputFocus"
+                    @blur="handleInputBlur"
+                    class="phone-input"
+                  >
+                  </el-input>
+                </div>
               </el-form-item>
               <el-form-item>
                 <el-input
@@ -308,7 +285,7 @@
                   class="submit-btn"
                   :loading="isLoading"
                 >
-                  {{ isLoading ? $t('login.loggingIn') : $t('login.loginButton') }}
+                  {{ $t('login.loginButton') }}
                 </el-button>
               </el-form-item>
             </el-form>
@@ -324,8 +301,15 @@ import { useRoute, useRouter } from 'vue-router'
 import { Motion } from 'motion-v'
 import { ref, computed, onUnmounted, watch, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ElForm, ElFormItem, ElInput, ElButton, ElCard } from 'element-plus'
-import { ArrowLeft, Lock, Iphone } from '@element-plus/icons-vue'
+import { ElForm, ElFormItem, ElInput, ElButton, ElCard, ElIcon } from 'element-plus'
+import {
+  ArrowLeft,
+  Lock,
+  Iphone,
+  ArrowLeftBold,
+  ArrowRightBold,
+  ArrowDown as IEpArrowDown,
+} from '@element-plus/icons-vue'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -334,25 +318,26 @@ const route = useRoute()
 const showLoginForm = ref(false)
 const loginType = ref('')
 
-// 将 username 改为 phone 以匹配新UI
 const loginForm = ref({
+  countryCode: '+86', // 默认选中中国区号
   phone: '',
   password: '',
 })
 
-// 监听路由查询参数
+const isLoading = ref(false)
+const activeInput = ref('')
+
 watch(
   () => route.query.login,
   (newValue) => {
-    if (newValue === 'admin') {
-      loginType.value = 'admin'
+    if (newValue) {
+      loginType.value = newValue as string
       showLoginForm.value = true
     }
   },
   { immediate: true }
 )
 
-// --- 赛程和按钮处理函数 ---
 const startTime = new Date('2025-07-15T08:00:00')
 const endTime = new Date('2025-07-31T18:00:00')
 const now = ref(new Date())
@@ -360,18 +345,22 @@ const now = ref(new Date())
 const isInRacePeriod = computed(() => now.value >= startTime && now.value <= endTime)
 
 const tooltipText = computed(() => {
-  const startStr = startTime.toLocaleString('zh-CN', {
-    month: 'long',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
-  const endStr = endTime.toLocaleString('zh-CN', {
-    month: 'long',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
+  // 使用标准格式：年-月-日 小时:分钟
+  const formatDate = (date) => {
+    const year = date.getFullYear()
+    const month = date.getMonth() + 1
+    const day = date.getDate()
+    const hours = date.getHours()
+    const minutes = date.getMinutes().toString().padStart(2, '0')
+    const ampm = hours >= 12 ? 'PM' : 'AM'
+    const hour12 = hours % 12 || 12
+
+    return `${year}-${month}-${day} ${hour12}:${minutes} ${ampm}`
+  }
+
+  const startStr = formatDate(startTime)
+  const endStr = formatDate(endTime)
+
   return t('home.start_tooltip', { start: startStr, end: endStr })
 })
 
@@ -382,8 +371,9 @@ const handleRegister = () => {
 }
 
 const handlePractice = () => {
-  loginType.value = 'practice'
-  showLoginForm.value = true
+  // loginType.value = 'practice'
+  // showLoginForm.value = true
+  window.location.href = 'http://192.168.88.57:2025/login?redirect=/index'
 }
 
 const handleStart = () => {
@@ -391,13 +381,15 @@ const handleStart = () => {
     window.alert(t('home.not_in_race_period'))
     return
   }
-  loginType.value = 'start'
-  showLoginForm.value = true
+  // loginType.value = 'start'
+  // showLoginForm.value = true
+  window.location.href = 'http://192.168.88.57:2025/login?redirect=/index'
 }
 
 const handleJudgeLogin = () => {
-  loginType.value = 'judge'
-  showLoginForm.value = true
+  // loginType.value = 'judge'
+  // showLoginForm.value = true
+  window.location.href = 'http://192.168.88.57:2025/login?redirect=/index'
 }
 
 const goBack = () => {
@@ -406,9 +398,6 @@ const goBack = () => {
     router.replace({ query: {} })
   }
 }
-
-const isLoading = ref(false)
-const activeInput = ref('')
 
 const handleInputFocus = (e) => {
   activeInput.value = e.target.name
@@ -420,18 +409,21 @@ const handleInputBlur = () => {
 
 const submitLogin = () => {
   if (!loginForm.value.phone || !loginForm.value.password) {
-    // 可以添加表单验证
     return
   }
 
   isLoading.value = true
-  console.log(`Login attempt for ${loginType.value}`, loginForm.value)
+  // 组合完整的电话号码，移除可能的重复加号
+  const phoneNumber = loginForm.value.phone.startsWith('+')
+    ? loginForm.value.phone
+    : loginForm.value.phone
+  const fullPhoneNumber = `${loginForm.value.countryCode}${phoneNumber}`
 
-  // 模拟登录请求
+  console.log(`Login attempt for ${loginType.value}`, { ...loginForm.value, fullPhoneNumber })
+
   setTimeout(() => {
     isLoading.value = false
-    // 这里添加实际登录逻辑
-    alert(`Simulating login for ${loginType.value} with phone: ${loginForm.value.phone}`)
+    alert(`Simulating login for ${loginType.value} with phone: ${fullPhoneNumber}`)
   }, 1500)
 }
 
@@ -439,36 +431,143 @@ const timer = setInterval(() => {
   now.value = new Date()
 }, 60 * 1000)
 
-// 添加轮播暂停/恢复功能
-onMounted(() => {
-  const marqueeContainer = document.querySelector('.marquee-container')
-  if (marqueeContainer) {
-    marqueeContainer.addEventListener('mouseenter', pauseMarquee)
-    marqueeContainer.addEventListener('mouseleave', resumeMarquee)
+// --- START: 轮播逻辑 ---
+
+const marqueeWrapper = ref<HTMLElement | null>(null)
+let resumeTimer: number | null = null
+
+const pauseMarquee = () => {
+  if (marqueeWrapper.value) {
+    const contents = marqueeWrapper.value.querySelectorAll('.marquee-content')
+    contents.forEach((el) => ((el as HTMLElement).style.animationPlayState = 'paused'))
   }
+}
+
+const resumeMarquee = () => {
+  if (marqueeWrapper.value) {
+    const contents = marqueeWrapper.value.querySelectorAll('.marquee-content')
+    contents.forEach((el) => ((el as HTMLElement).style.animationPlayState = 'running'))
+  }
+}
+
+const handleSlide = (direction: 'left' | 'right') => {
+  if (!marqueeWrapper.value) return
+  pauseMarquee()
+  if (resumeTimer) {
+    clearTimeout(resumeTimer)
+  }
+
+  const firstItem = marqueeWrapper.value.querySelector('.news-item') as HTMLElement
+  if (!firstItem) return
+  const itemStyle = window.getComputedStyle(firstItem)
+  const itemMarginRight = parseFloat(itemStyle.marginRight)
+  const itemWidth = firstItem.offsetWidth + itemMarginRight
+
+  const totalItems = newsItems.length
+  const currentScroll = marqueeWrapper.value.scrollLeft
+
+  let currentIndex = Math.round(currentScroll / itemWidth)
+  let targetIndex = direction === 'left' ? currentIndex - 1 : currentIndex + 1
+
+  if (targetIndex < 0) {
+    targetIndex = totalItems - 1
+    marqueeWrapper.value.scrollLeft = itemWidth * (totalItems + targetIndex)
+    setTimeout(() => {
+      marqueeWrapper.value.scrollTo({
+        left: itemWidth * targetIndex,
+        behavior: 'smooth',
+      })
+    }, 10)
+  } else if (targetIndex >= totalItems) {
+    targetIndex = 0
+    marqueeWrapper.value.scrollTo({
+      left: targetIndex * itemWidth,
+      behavior: 'smooth',
+    })
+  } else {
+    marqueeWrapper.value.scrollTo({
+      left: targetIndex * itemWidth,
+      behavior: 'smooth',
+    })
+  }
+
+  resumeTimer = window.setTimeout(() => {
+    resumeMarquee()
+  }, 1000) // Pause for 5 seconds after manual slide
+}
+
+const initializeCarousel = () => {
+  if (!marqueeWrapper.value) return
+  marqueeWrapper.value.scrollLeft = 0
+  resumeMarquee()
+}
+
+onMounted(() => {
+  const container = marqueeWrapper.value?.parentElement
+  if (container) {
+    container.addEventListener('mouseenter', pauseMarquee)
+    container.addEventListener('mouseleave', resumeMarquee)
+  }
+  initializeCarousel()
 })
 
 onUnmounted(() => {
   clearInterval(timer)
-  const marqueeContainer = document.querySelector('.marquee-container')
-  if (marqueeContainer) {
-    marqueeContainer.removeEventListener('mouseenter', pauseMarquee)
-    marqueeContainer.removeEventListener('mouseleave', resumeMarquee)
+  const container = marqueeWrapper.value?.parentElement
+  if (container) {
+    container.removeEventListener('mouseenter', pauseMarquee)
+    container.removeEventListener('mouseleave', resumeMarquee)
+  }
+  if (resumeTimer) {
+    clearTimeout(resumeTimer)
   }
 })
 
-const pauseMarquee = () => {
-  const marqueeContent = document.querySelectorAll('.marquee-content')
-  marqueeContent.forEach((el) => {
-    el.style.animationPlayState = 'paused'
-  })
-}
+const newsItems = [
+  {
+    badgeText: '公告',
+    badgeColor: '#1976d2',
+    title: '大赛报名开始通知',
+    message: '2025面向RCEP"AI+跨境电商"创新应用大赛报名已正式开始，欢迎各高校师生踊跃参与！',
+  },
+  {
+    badgeText: '新闻',
+    badgeColor: '#4caf50',
+    title: '大赛启动仪式成功举办',
+    message: '2025面向RCEP"AI+跨境电商"创新应用大赛启动仪式于广西南宁成功举办，多家媒体报道。',
+  },
+  {
+    badgeText: '通知',
+    badgeColor: '#ff9800',
+    title: '参赛指南发布',
+    message: '大赛组委会已发布详细参赛指南，请各参赛队伍认真阅读，按要求准备参赛材料。',
+  },
+  {
+    badgeText: '活动',
+    badgeColor: '#9c27b0',
+    title: '赛前培训安排',
+    message: '大赛将于下周举办线上赛前培训，内容包括AI技术在跨境电商中的应用，请参赛选手关注通知。',
+  },
+  {
+    badgeText: '公告',
+    badgeColor: '#d32f2f',
+    title: '评审专家名单公布',
+    message: '大赛评审专家名单已公布，包括多位跨境电商和AI领域的知名专家学者。',
+  },
+]
+// --- END: 轮播逻辑 ---
 
-const resumeMarquee = () => {
-  const marqueeContent = document.querySelectorAll('.marquee-content')
-  marqueeContent.forEach((el) => {
-    el.style.animationPlayState = 'running'
-  })
+// 添加国家代码列表
+const countryList = [
+  { value: 'CN', label: '中国 (China)', dialCode: '+86' },
+  { value: 'TH', label: '泰国 (Thailand)', dialCode: '+66' },
+  { value: 'VN', label: '越南 (Vietnam)', dialCode: '+84' },
+  { value: 'MY', label: '马来西亚 (Malaysia)', dialCode: '+60' },
+]
+
+// 选择国家代码
+const handleCountrySelect = (country) => {
+  loginForm.value.countryCode = country.dialCode
 }
 </script>
 
@@ -484,12 +583,12 @@ const resumeMarquee = () => {
   box-sizing: border-box;
   color: #1d1d1f;
   gap: 2.5rem;
-  /* 确保不会创建新的滚动上下文 */
   overflow: visible;
 }
 
 .title-container {
   text-align: center;
+
   h1 {
     margin: 0;
     font-size: 3.25rem;
@@ -497,6 +596,7 @@ const resumeMarquee = () => {
     line-height: 1.3;
     letter-spacing: 2px;
   }
+
   .nowrap-title {
     white-space: nowrap;
   }
@@ -506,7 +606,6 @@ const resumeMarquee = () => {
   position: relative;
   width: 100%;
   min-height: 550px;
-  /* 确保不会创建新的滚动上下文 */
   overflow: visible;
 }
 
@@ -519,68 +618,73 @@ const resumeMarquee = () => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* 确保不会创建新的滚动上下文 */
   overflow: visible;
 }
+
 /* --- END: 布局和基础样式 --- */
 
 /* --- START: 新闻轮播样式 --- */
 .marquee-container {
+  position: relative;
   width: 100%;
-  overflow: hidden; /* 这个保留，因为它是控制轮播效果的 */
-  margin: 2rem 0;
-  border-radius: 16px;
-  background-color: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  padding: 2rem 0;
+  max-width: 1500px;
+  margin: 2rem auto;
+  padding: 0 50px;
   box-sizing: border-box;
 }
 
 .marquee-wrapper {
   display: flex;
-  position: relative;
-  width: max-content;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 .marquee-content {
   display: flex;
-  animation: marquee 30s linear infinite;
-  padding-left: 1rem;
+  animation: marquee 40s linear infinite;
+  flex-shrink: 0;
+}
+
+.marquee-container:hover .marquee-content {
+  animation-play-state: paused;
 }
 
 @keyframes marquee {
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-100%);
   }
 }
 
-/* 确保第二个轮播内容与第一个完全相同，实现无缝循环 */
-.marquee-wrapper {
-  &:hover .marquee-content {
-    animation-play-state: paused;
-  }
-}
-
 .news-item {
   display: flex;
+  flex-shrink: 0;
   align-items: flex-start;
-  background-color: rgba(255, 255, 255, 0.3);
-  border-radius: 12px;
-  padding: 1.5rem; /* 增加内边距 */
-  margin-right: 1rem;
-  min-width: 300px;
-  max-width: 400px;
-  min-height: 150px; /* 显著增加最小高度 */
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  background-color: rgba(255, 255, 255, 0.4);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-right: 1.5rem;
+  width: 350px;
+  height: 160px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.news-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.news-item:hover .news-title {
+  color: #1976d2;
 }
 
 .news-badge {
-  background-color: #1976d2;
   color: white;
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
@@ -588,50 +692,84 @@ const resumeMarquee = () => {
   font-weight: bold;
   margin-right: 0.75rem;
   white-space: nowrap;
+  transition: background-color 0.3s ease;
+}
+
+.news-item:hover .news-badge {
+  opacity: 0.9;
 }
 
 .news-text {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   height: 100%;
 }
 
 .news-title {
   font-weight: 600;
-  margin: 0 0 0.75rem 0; /* 增加标题下方间距 */
-  font-size: 1.1rem; /* 增加字体大小 */
+  margin: 0 0 0.75rem 0;
+  font-size: 1.1rem;
   color: #333;
 }
 
 .news-message {
   margin: 0;
-  font-size: 0.95rem; /* 增加字体大小 */
+  font-size: 0.95rem;
   color: #555;
-  line-height: 1.6; /* 增加行高 */
+  line-height: 1.6;
 }
 
-/* 为不同类型的通知设置不同的颜色 */
-.news-item:nth-child(1) .news-badge {
-  background-color: #1976d2; /* 蓝色 - 公告 */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  color: #333;
+
+  /* MODIFIED: Make buttons transparent by default */
+  opacity: 0;
+  pointer-events: none;
+
+  transition: all 0.3s ease;
 }
 
-.news-item:nth-child(2) .news-badge {
-  background-color: #2e7d32; /* 绿色 - 新闻 */
+/* MODIFIED: Show buttons on container hover */
+.marquee-container:hover .carousel-btn {
+  opacity: 1;
+  pointer-events: auto;
 }
 
-.news-item:nth-child(3) .news-badge {
-  background-color: #ed6c02; /* 橙色 - 通知 */
+/* MODIFIED: Hover effect for the button itself (when visible) */
+.carousel-btn:hover {
+  background-color: #fff;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.news-item:nth-child(4) .news-badge {
-  background-color: #9c27b0; /* 紫色 - 活动 */
+.carousel-btn-left {
+  left: 0;
 }
 
-.news-item:nth-child(5) .news-badge {
-  background-color: #d32f2f; /* 红色 - 公告 */
+.carousel-btn-right {
+  right: 0;
 }
+
+.carousel-btn .el-icon {
+  font-size: 22px;
+}
+
 /* --- END: 新闻轮播样式 --- */
 
 /* --- START: 登录框美化样式 --- */
@@ -675,19 +813,19 @@ const resumeMarquee = () => {
 .back-button {
   font-size: 1rem;
   font-weight: 500;
-  color: #000000; /* 改为黑色 */
+  color: #000000;
   padding: 0.5rem 1rem;
   margin-left: -1rem;
   border-radius: 8px;
   transition: all 0.2s ease;
 
   &:hover {
-    background-color: rgba(0, 0, 0, 0.08); /* 更改悬停背景色 */
-    color: #333333; /* 悬停时稍微变浅 */
+    background-color: rgba(0, 0, 0, 0.08);
+    color: #333333;
   }
 
   &:active {
-    background-color: rgba(0, 0, 0, 0.15); /* 点击时背景色 */
+    background-color: rgba(0, 0, 0, 0.15);
   }
 
   .el-icon {
@@ -697,7 +835,7 @@ const resumeMarquee = () => {
 }
 
 .spacer {
-  width: 80px; /* 增加宽度，确保标题居中 */
+  width: 80px;
 }
 
 .login-form-body {
@@ -706,8 +844,8 @@ const resumeMarquee = () => {
 
 .submit-btn {
   width: 100%;
-  height: 56px; /* 增加高度 */
-  font-size: 1.15rem; /* 增加字体大小 */
+  height: 56px;
+  font-size: 1.15rem;
   font-weight: 500;
   letter-spacing: 2px;
   background-color: #000;
@@ -726,6 +864,7 @@ const resumeMarquee = () => {
     transform: translateY(-1px);
   }
 }
+
 /* --- END: 登录框美化样式 --- */
 
 /* --- START: 其他和动画样式 --- */
@@ -750,6 +889,7 @@ const resumeMarquee = () => {
     background-color: #333;
     transform: scale(1.05);
   }
+
   &:disabled,
   &.btn-disabled {
     background-color: #ccc !important;
@@ -771,7 +911,7 @@ const resumeMarquee = () => {
   bottom: 110%;
   left: 50%;
   transform: translateX(-50%);
-  width: 350px;
+  width: 500px;
 
   background: rgba(40, 40, 40, 0.35);
   color: #fff;
@@ -835,6 +975,7 @@ const resumeMarquee = () => {
   font-size: 15px;
   font-family: 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
 }
+
 .info-item .en-text {
   font-size: 12px;
   font-family: 'Arial', 'Helvetica Neue', Helvetica, sans-serif;
@@ -845,9 +986,11 @@ const resumeMarquee = () => {
     gap: 1.5rem;
     padding: 1rem;
   }
+
   .title-container h1 {
     font-size: 2.5rem;
   }
+
   .info-container {
     font-size: 12px;
     line-height: 1.6;
@@ -859,15 +1002,18 @@ const resumeMarquee = () => {
 .fade-slide-up-leave-active {
   transition: opacity 0.4s ease-out, transform 0.4s ease-out;
 }
+
 .fade-slide-down-enter-active,
 .fade-slide-up-enter-active {
   transition: opacity 0.4s ease-in 0.2s, transform 0.4s ease-in 0.2s;
 }
+
 .fade-slide-down-leave-to,
 .fade-slide-up-enter-from {
   opacity: 0;
   transform: translateY(30px);
 }
+
 .fade-slide-up-leave-to,
 .fade-slide-down-enter-from {
   opacity: 0;
@@ -878,14 +1024,15 @@ const resumeMarquee = () => {
 :deep(.el-card__header) {
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
+
 :deep(.el-input__wrapper) {
-  background-color: rgba(255, 255, 255, 0.5); /* 增加背景不透明度 */
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) !important; /* 添加默认阴影 */
+  background-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) !important;
   border-radius: 12px;
   transition: all 0.3s ease;
   padding: 0.25rem 1rem;
-  height: 56px; /* 增加高度 */
-  border: 1px solid rgba(0, 0, 0, 0.08); /* 添加默认边框 */
+  height: 56px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 :deep(.el-input__wrapper.is-focus) {
@@ -897,33 +1044,144 @@ const resumeMarquee = () => {
 
 :deep(.el-input__inner) {
   color: #1d1d1f;
-  font-size: 1.05rem; /* 增加字体大小 */
+  font-size: 1.05rem;
 }
 
 :deep(.el-input__icon) {
-  font-size: 1.3rem; /* 增加图标大小 */
+  font-size: 1.3rem;
   color: #444;
 }
 
 :deep(.el-form-item) {
-  margin-bottom: 1.8rem; /* 增加表单项间距 */
+  margin-bottom: 1.8rem;
 }
+
+/* 添加电话输入框相关样式 */
+.phone-input-container {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  width: 100%;
+  /* 确保容器占满整个宽度 */
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.6);
+  }
+
+  &:focus-within {
+    background-color: rgba(255, 255, 255, 0.7);
+    border-color: rgba(0, 0, 0, 0.15);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+}
+
+.country-dropdown {
+  height: 100%;
+}
+
+.country-code-selector {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  height: 56px;
+  min-width: 70px;
+  max-width: 70px;
+  /* 限制最大宽度，确保不会占用太多空间 */
+  font-size: 1.05rem;
+  color: #1d1d1f;
+  cursor: pointer;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+  }
+
+  .el-icon--right {
+    margin-left: 4px;
+    font-size: 12px;
+    opacity: 0.6;
+  }
+}
+
+.phone-input {
+  flex: 1;
+  width: calc(100% - 70px);
+  /* 减去国家代码选择器的宽度 */
+
+  :deep(.el-input__wrapper) {
+    box-shadow: none !important;
+    border: none;
+    background-color: transparent;
+    width: 100%;
+
+    &.is-focus {
+      box-shadow: none !important;
+      transform: none;
+    }
+  }
+}
+
+/* 确保表单项宽度一致 */
+:deep(.el-form-item) {
+  width: 100%;
+}
+
+:deep(.el-input) {
+  width: 100%;
+}
+
+/* 国家下拉菜单样式 */
+.country-dropdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 4px 0;
+}
+
+.country-name {
+  font-size: 14px;
+  color: #1d1d1f;
+}
+
+.country-code {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+  margin-left: 12px;
+}
+
 /* --- END: 其他和动画样式 --- */
 </style>
 
+<style>
+/* 全局样式，确保下拉菜单样式正确 */
+.country-dropdown-menu {
+  min-width: 200px !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  padding: 8px !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1) !important;
+}
 
+.country-dropdown-menu .el-dropdown-menu__item {
+  border-radius: 8px !important;
+  padding: 10px 16px !important;
+  transition: all 0.2s ease !important;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+.country-dropdown-menu .el-dropdown-menu__item:hover {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+</style>
