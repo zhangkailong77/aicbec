@@ -1,4 +1,7 @@
 <template>
+  <div class="language-switcher-container">
+    <LanguageSwitcher />
+  </div>
   <Motion
     :initial="{ opacity: 0, y: 40, filter: 'blur(8px)' }"
     :animate="{ opacity: 1, y: 0, filter: 'blur(0px)' }"
@@ -49,7 +52,7 @@
             <div class="marquee-wrapper" ref="marqueeWrapper">
               <div class="marquee-content">
                 <!-- 现有的新闻项 -->
-                <div class="news-item" v-for="(item, index) in newsItems" :key="`news-${index}`">
+                <div class="news-item" v-for="(item, index) in newsItems" :key="`news-${index}`" @click="openNewsDetail(item)">
                   <div class="news-badge" :style="{ backgroundColor: item.badgeColor }">
                     {{ item.badgeText }}
                   </div>
@@ -65,6 +68,7 @@
                   class="news-item"
                   v-for="(item, index) in newsItems"
                   :key="`news-clone-${index}`"
+                  @click="openNewsDetail(item)"
                 >
                   <div class="news-badge" :style="{ backgroundColor: item.badgeColor }">
                     {{ item.badgeText }}
@@ -82,6 +86,35 @@
                 <ArrowRightBold />
               </el-icon>
             </button>
+          </div>
+
+          <!-- 金融合作投资机构 -->
+          <div class="partners-section">
+            <div class="partners-title-container">
+              <!-- 将标题更新为金融合作投资机构 -->
+              <h2 class="partners-title">金融合作投资机构</h2>
+              <!-- 您可以保留或修改这里的副标题 -->
+              <!-- <p class="partners-subtitle">一些描述文字...</p> -->
+            </div>
+            <div class="partners-grid">
+              <!-- 
+                【核心修改】
+                - 将 v-for 所在的元素从 div 改为 a 标签。
+                - :href 绑定到 partner.websiteUrl。
+                - target="_blank" 让链接在新标签页中打开。
+                - rel="noopener noreferrer" 是出于安全考虑。
+              -->
+              <a
+                v-for="partner in investorPartners"
+                :key="partner.id"
+                :href="partner.websiteUrl"
+                class="partner-card"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img :src="partner.logo" :alt="partner.name" class="partner-logo" />
+              </a>
+            </div>
           </div>
 
           <!-- info-container -->
@@ -294,6 +327,25 @@
       </Transition>
     </div>
   </Motion>
+
+  <!-- 添加新闻详情模态框 -->
+  <Teleport to="body">
+    <Transition name="fade">
+      <div v-if="showNewsModal" class="news-modal-overlay" @click="closeNewsModal">
+        <div class="news-modal" @click.stop>
+          <button class="news-modal-close" @click="closeNewsModal">
+            <el-icon><Close /></el-icon>
+          </button>
+          <div class="news-modal-content" v-if="currentNews">
+            <div class="news-modal-badge" :style="{ backgroundColor: currentNews.badgeColor }">
+              {{ currentNews.badgeText }}
+            </div>
+            <div v-html="currentNews.fullContent" class="news-modal-body"></div>
+          </div>
+        </div>
+      </div>
+    </Transition>
+  </Teleport>
 </template>
 
 <script lang="ts" setup>
@@ -308,8 +360,37 @@ import {
   Iphone,
   ArrowLeftBold,
   ArrowRightBold,
+  Close,
   ArrowDown as IEpArrowDown,
 } from '@element-plus/icons-vue'
+import LanguageSwitcher from '../components/LanguageSwitcher.vue';
+
+
+import zhongjinLogo from '@/assets/金融合作投资机构LOGO/中金资本.png';
+import zhongxinLogo from '@/assets/金融合作投资机构LOGO/中信私募基金.png';
+import hongguiLogo from '@/assets/金融合作投资机构LOGO/宏桂汇智基金.png';
+import nanningLogo from '@/assets/金融合作投资机构LOGO/南宁金投朱槿资本.png';
+import hengbangLogo from '@/assets/金融合作投资机构LOGO/恒邦资本.png';
+import bailianLogo from '@/assets/金融合作投资机构LOGO/百联挚高.png';
+import yongyouLogo from '@/assets/金融合作投资机构LOGO/用友产投.png';
+import aijunLogo from '@/assets/金融合作投资机构LOGO/爱骏资本.png';
+import dingyuLogo from '@/assets/金融合作投资机构LOGO/厦门鼎煜基金.png';
+import xinjiapoLogo from '@/assets/金融合作投资机构LOGO/新加坡庭步苏科技创新投资.png';
+
+// 创建包含所有金融机构信息的数组
+const investorPartners = ref([
+  { id: 1, name: '中金资本', logo: zhongjinLogo, websiteUrl: 'https://www.cicc.com/' },
+  { id: 2, name: '中信私募基金', logo: zhongxinLogo, websiteUrl: 'https://www.cs.ecitic.com/newsite/' },
+  { id: 3, name: '宏桂汇智基金', logo: hongguiLogo },
+  { id: 4, name: '南宁金投朱槿资本', logo: nanningLogo },
+  { id: 5, name: '恒邦资本', logo: hengbangLogo, websiteUrl: 'https://evscap.com/' },
+  { id: 6, name: '百联挚高', logo: bailianLogo, websiteUrl: 'https://www.confitopcapital.cn/' },
+  { id: 7, name: '用友产投', logo: yongyouLogo, websiteUrl: 'https://www.yonyou.com/' },
+  { id: 8, name: '爱骏资本', logo: aijunLogo },
+  { id: 9, name: '厦门鼎煜基金', logo: dingyuLogo },
+  { id: 10, name: '新加坡庭步苏科技创新投资', logo: xinjiapoLogo, websiteUrl: 'https://www.tembusutech.com.sg/zh' },
+]);
+
 
 const { t } = useI18n()
 const router = useRouter()
@@ -523,47 +604,192 @@ onUnmounted(() => {
   }
 })
 
+// --- START: 新闻数据和弹窗逻辑 ---
 const newsItems = [
   {
     badgeText: '公告',
     badgeColor: '#1976d2',
     title: '大赛报名开始通知',
     message: '2025面向RCEP"AI+跨境电商"创新应用大赛报名已正式开始，欢迎各高校师生踊跃参与！',
+    fullContent: `
+      <h2>2025面向RCEP"AI+跨境电商"创新应用大赛报名开始</h2>
+      <p class="news-date">发布日期：2025年5月15日</p>
+      <div class="news-content">
+        <p>我们很高兴地宣布，2025面向RCEP"AI+跨境电商"创新应用大赛报名通道现已正式开启！本次大赛旨在促进AI技术在跨境电商领域的创新应用，为高校学生提供展示才华的平台。</p>
+        <p>本次大赛面向全国高校在校学生，参赛者可以组队参加，每队人数不超过5人。参赛作品应围绕AI技术在跨境电商中的应用展开，包括但不限于以下方向：</p>
+        <ul>
+          <li>智能客服与用户体验优化</li>
+          <li>跨境物流与供应链智能化</li>
+          <li>多语言内容生成与本地化</li>
+          <li>跨境支付与风控系统</li>
+          <li>智能营销与精准推荐</li>
+        </ul>
+        <p>报名截止日期为2025年6月30日，请各位有意参赛的同学尽早组队并提交报名材料。</p>
+        <p>更多详情请访问大赛官网或关注我们的官方社交媒体账号获取最新信息。</p>
+      </div>
+    `,
   },
   {
     badgeText: '新闻',
     badgeColor: '#4caf50',
     title: '大赛启动仪式成功举办',
     message: '2025面向RCEP"AI+跨境电商"创新应用大赛启动仪式于广西南宁成功举办，多家媒体报道。',
+    fullContent: `
+      <h2>2025面向RCEP"AI+跨境电商"创新应用大赛启动仪式成功举办</h2>
+      <p class="news-date">发布日期：2025年5月20日</p>
+      <div class="news-content">
+        <p>5月18日，2025面向RCEP"AI+跨境电商"创新应用大赛启动仪式在广西南宁成功举办。来自政府部门、高校、企业的代表以及媒体记者共200余人参加了此次活动。</p>
+        <p>启动仪式上，组委会详细介绍了本次大赛的背景、目标、赛制和奖励机制。多位行业专家就AI技术在跨境电商中的应用前景进行了精彩的主题演讲，为参赛者提供了宝贵的指导。</p>
+        <p>本次大赛得到了多家知名企业的支持，他们将为参赛团队提供技术指导和资源支持。同时，获奖团队将有机会获得实习和就业机会。</p>
+        <p>启动仪式受到了广泛关注，多家媒体对此进行了报道，引发了社会各界的热烈讨论。</p>
+        <p>大赛组委会表示，希望通过此次比赛，促进AI技术在跨境电商领域的创新应用，培养更多具有国际视野和创新能力的人才。</p>
+      </div>
+    `,
   },
   {
     badgeText: '通知',
     badgeColor: '#ff9800',
     title: '参赛指南发布',
     message: '大赛组委会已发布详细参赛指南，请各参赛队伍认真阅读，按要求准备参赛材料。',
+    fullContent: `
+      <h2>2025面向RCEP"AI+跨境电商"创新应用大赛参赛指南</h2>
+      <p class="news-date">发布日期：2025年5月25日</p>
+      <div class="news-content">
+        <p>为帮助参赛团队更好地准备比赛，大赛组委会特发布以下参赛指南：</p>
+        <h3>一、参赛资格</h3>
+        <p>全国高校在校学生均可报名参赛，可跨校组队，每队人数不超过5人，每队需有1名指导教师。</p>
+        <h3>二、比赛流程</h3>
+        <p>比赛分为初赛和决赛两个阶段。初赛采用作品提交的形式，决赛采用现场答辩的形式。</p>
+        <h3>三、作品要求</h3>
+        <p>参赛作品应围绕AI技术在跨境电商中的应用展开，作品形式可以是软件、应用程序、解决方案等。作品应具有创新性、实用性和可行性。</p>
+        <h3>四、评分标准</h3>
+        <p>作品将从创新性、技术难度、实用价值、完成度和展示效果五个方面进行评分。</p>
+        <h3>五、提交材料</h3>
+        <p>参赛团队需提交项目计划书、技术方案、演示视频和源代码等材料。</p>
+        <p>详细的参赛指南可在大赛官网下载，如有疑问，请通过官方邮箱或电话联系组委会。</p>
+      </div>
+    `,
   },
   {
     badgeText: '活动',
     badgeColor: '#9c27b0',
     title: '赛前培训安排',
     message: '大赛将于下周举办线上赛前培训，内容包括AI技术在跨境电商中的应用，请参赛选手关注通知。',
+    fullContent: `
+      <h2>2025面向RCEP"AI+跨境电商"创新应用大赛赛前培训安排</h2>
+      <p class="news-date">发布日期：2025年6月1日</p>
+      <div class="news-content">
+        <p>为帮助参赛选手更好地准备比赛，大赛组委会将于下周举办一系列线上培训活动。具体安排如下：</p>
+        <h3>培训时间</h3>
+        <p>2025年6月8日至6月12日，每天晚上19:00-21:00</p>
+        <h3>培训内容</h3>
+        <ul>
+          <li>
+          <img src="https://img.freepik.com/free-photo/3d-view-adorable-pet-cat_23-2150499168.jpg?semt=ais_hybrid&w=740" alt="培训内容示例图片">
+          </li>
+          <li>6月8日：AI技术在跨境电商中的应用概述</li>
+          <li>6月9日：自然语言处理在跨境电商中的应用</li>
+          <li>6月10日：计算机视觉在跨境电商中的应用</li>
+          <li>6月11日：推荐系统在跨境电商中的应用</li>
+          <li>6月12日：项目展示与答辩技巧</li>
+        </ul>
+        <h3>培训方式</h3>
+        <p>培训将通过Zoom平台进行，链接将在培训前一天发送至报名邮箱。</p>
+        <h3>培训讲师</h3>
+        <p>培训讲师均为行业内知名专家和学者，他们将分享最新的技术趋势和实践经验。</p>
+        <p>参赛选手可根据自己的兴趣和需求选择参加相应的培训课程。培训视频将录制并上传至大赛官网，供后续查看。</p>
+      </div>
+    `,
   },
   {
     badgeText: '公告',
     badgeColor: '#d32f2f',
     title: '评审专家名单公布',
     message: '大赛评审专家名单已公布，包括多位跨境电商和AI领域的知名专家学者。',
+    fullContent: `
+      <h2>2025面向RCEP"AI+跨境电商"创新应用大赛评审专家名单公布</h2>
+      <p class="news-date">发布日期：2025年6月10日</p>
+      <div class="news-content">
+        <p>大赛组委会正式公布本次比赛的评审专家名单。本次大赛邀请了来自高校、企业和研究机构的多位专家担任评委，他们在跨境电商和AI领域拥有丰富的经验和深厚的学术背景。</p>
+        <h3>评审专家名单（按姓氏拼音排序）</h3>
+        <ul>
+          <li>陈明教授 - 北京大学计算机科学与技术学院</li>
+          <li>高云博士 - 阿里巴巴国际站技术总监</li>
+          <li>李强教授 - 清华大学人工智能研究院</li>
+          <li>刘芳博士 - 中国科学院计算技术研究所</li>
+          <li>王伟教授 - 复旦大学信息科学与工程学院</li>
+          <li>张华博士 - 腾讯AI Lab首席研究员</li>
+          <li>赵明教授 - 上海交通大学电子信息与电气工程学院</li>
+        </ul>
+        <p>评审专家将根据参赛作品的创新性、技术难度、实用价值、完成度和展示效果等方面进行综合评分。</p>
+        <p>大赛组委会表示，本次评审团队阵容强大，将确保比赛的公平、公正和专业性，为参赛选手提供权威、专业的评价和指导。</p>
+      </div>
+    `,
   },
 ]
-// --- END: 轮播逻辑 ---
 
-// 添加国家代码列表
+// 添加新闻详情模态框相关状态
+const showNewsModal = ref(false);
+const currentNews = ref<typeof newsItems[0] | null>(null);
+
+// 打开新闻详情模态框
+const openNewsDetail = (news: typeof newsItems[0]) => {
+  currentNews.value = news;
+  showNewsModal.value = true;
+};
+
+// 关闭新闻详情模态框
+const closeNewsModal = () => {
+  showNewsModal.value = false;
+};
+
+// 监听键盘事件的函数
+const handleKeydown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && showNewsModal.value) {
+    closeNewsModal();
+  }
+};
+// --- END: 新闻数据和弹窗逻辑 ---
+
+// --- START: 生命周期钩子 ---
+onMounted(() => {
+  const container = marqueeWrapper.value?.parentElement
+  if (container) {
+    container.addEventListener('mouseenter', pauseMarquee)
+    container.addEventListener('mouseleave', resumeMarquee)
+  }
+  initializeCarousel()
+  window.addEventListener('keydown', handleKeydown) // 添加键盘监听
+})
+
+onUnmounted(() => {
+  clearInterval(timer)
+  const container = marqueeWrapper.value?.parentElement
+  if (container) {
+    container.removeEventListener('mouseenter', pauseMarquee)
+    container.removeEventListener('mouseleave', resumeMarquee)
+  }
+  if (resumeTimer) {
+    clearTimeout(resumeTimer)
+  }
+  window.removeEventListener('keydown', handleKeydown) // 移除键盘监听
+})
+// --- END: 生命周期钩子 ---
+
 const countryList = [
   { value: 'CN', label: '中国 (China)', dialCode: '+86' },
+  { value: 'BN', label: '文莱 (Brunei)', dialCode: '+673' },
+  { value: 'KH', label: '柬埔寨 (Cambodia)', dialCode: '+855' },
+  { value: 'ID', label: '印度尼西亚 (Indonesia)', dialCode: '+62' },
+  { value: 'LA', label: '老挝 (Laos)', dialCode: '+856' },
+  { value: 'MY', label: '马来西亚 (Malaysia)', dialCode: '+60' },
+  { value: 'MM', label: '缅甸 (Myanmar)', dialCode: '+95' },
+  { value: 'PH', label: '菲律宾 (Philippines)', dialCode: '+63' },
+  { value: 'SG', label: '新加坡 (Singapore)', dialCode: '+65' },
   { value: 'TH', label: '泰国 (Thailand)', dialCode: '+66' },
   { value: 'VN', label: '越南 (Vietnam)', dialCode: '+84' },
-  { value: 'MY', label: '马来西亚 (Malaysia)', dialCode: '+60' },
 ]
+
 
 // 选择国家代码
 const handleCountrySelect = (country) => {
@@ -582,7 +808,7 @@ const handleCountrySelect = (country) => {
   padding: 2rem;
   box-sizing: border-box;
   color: #1d1d1f;
-  gap: 2.5rem;
+  gap: 3.5rem;   // 调整主标题和按钮之间的间距
   overflow: visible;
 }
 
@@ -631,6 +857,7 @@ const handleCountrySelect = (country) => {
   margin: 2rem auto;
   padding: 0 50px;
   box-sizing: border-box;
+  margin-top: 25rem;    // 调整按钮和新闻部分之间的间距
 }
 
 .marquee-wrapper {
@@ -1158,7 +1385,292 @@ const handleCountrySelect = (country) => {
   margin-left: 12px;
 }
 
-/* --- END: 其他和动画样式 --- */
+/* --- START: 优化后的新闻详情模态框样式 --- */
+
+// 弹窗背景遮罩层
+.news-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); // 加深背景，突出主体
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(8px); // 增加背景模糊效果，更有质感
+  -webkit-backdrop-filter: blur(8px);
+}
+
+// 弹窗主体
+.news-modal {
+  position: relative;
+  width: 90%;
+  max-width: 800px;
+  max-height: 85vh;
+  
+  // 核心样式修改：
+  background: linear-gradient(135deg, #ffffff 0%, #f7f8fa 100%); // 使用微妙的渐变背景
+  border-radius: 20px; // 边角更圆润
+  border: 1px solid rgba(255, 255, 255, 0.5); // 添加一个细微的亮边
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); // 更柔和、更深邃的阴影
+  
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  // 使用自定义动画
+  animation: modal-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+// 自定义入场动画 (带有回弹效果)
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// 关闭按钮
+.news-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.05);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.25s ease;
+  
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+    transform: scale(1.1) rotate(90deg); // 增加旋转的微交互
+  }
+  
+  .el-icon {
+    font-size: 22px;
+    color: #333;
+  }
+}
+
+// 弹窗内容区
+.news-modal-content {
+  padding: 48px;
+  overflow-y: auto;
+  height: 100%;
+
+  // 美化滚动条
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+}
+
+// 弹窗内容徽章
+.news-modal-badge {
+  display: inline-block;
+  color: white;
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+}
+
+// 弹窗内容主体 (通过 v-html 注入)
+.news-modal-body {
+  color: #333;
+  
+  :deep(h2) {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  
+  :deep(.news-date) {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 2.5rem;
+  }
+  
+  :deep(.news-content) {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    
+    h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      color: #1976d2;
+    }
+    
+    p, ul {
+      margin-bottom: 1.25rem;
+    }
+
+    ul {
+      padding-left: 1.5rem;
+      
+      li {
+        margin-bottom: 0.5rem;
+      }
+    }
+  }
+}
+
+// 过渡效果 (用于 Teleport)
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* --- 移动端响应式适配 --- */
+@media (max-width: 768px) {
+  .news-modal {
+    width: 100%;
+    max-height: 100%;
+    height: 100%;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .news-modal-content {
+    padding: 40px 24px;
+  }
+
+  .news-modal-close {
+    top: 15px;
+    right: 15px;
+  }
+}
+/* --- END: 优化后的新闻详情模态框样式 --- */
+
+/* =================================
+   金融合作投资机构 Logo 墙样式 (更新版)
+   ================================= */
+
+.partners-section {
+  width: 100%;
+  padding: 60px 20px;
+  background-color: #ffffff;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.partners-title-container {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.partners-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #1a202c;
+  margin-bottom: 12px;
+}
+
+.partners-subtitle {
+  font-size: 16px;
+  color: #718096;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.partner-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  /* 【修改点 ①】 减小内边距，让logo有更多空间 */
+  padding: 0;
+  height: 120px;
+  display: flex;
+  overflow: hidden;
+  justify-content: center;
+  align-items: center;
+  height: 120px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  border-color: #cbd5e0;
+}
+
+.partner-logo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover; /* 保持 contain 以免logo变形 */
+  /* 【修改点 ②】 移除了 filter: grayscale(100%) 和 opacity: 0.7 */
+  /* 现在logo默认就是彩色的 */
+}
+
+/* 之前用于恢复彩色的hover效果现在不再需要，可以删除或留空 */
+/* .partner-card:hover .partner-logo { } */
+
+
+/* =================================
+   响应式布局调整 (保持不变)
+   ================================= */
+
+@media (max-width: 1200px) {
+  .partners-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .partners-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .partners-title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .partners-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 </style>
 
 <style>
@@ -1184,4 +1696,23 @@ const handleCountrySelect = (country) => {
 .country-dropdown-menu .el-dropdown-menu__item:hover {
   background-color: rgba(0, 0, 0, 0.03) !important;
 }
+
+/* --- START: 语言切换器样式 --- */
+.language-switcher-container {
+  position: fixed;
+  top: 15px;
+  right: 100px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+/* --- END: 语言切换器样式 --- */
+
+/* --- START: 分辨率适配 --- */
+/* @media screen and (width: 1920px) {
+  html {
+    zoom: 0.8;
+  }
+} */
 </style>

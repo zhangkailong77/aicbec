@@ -41,7 +41,8 @@
     "submit_confirm_cancel": "Cancel",
     "duplicate_phone": "This phone number has already been registered. Please do not submit again!",
     "submit_success": "Registration successful!",
-    "submit_cancel": "Submission cancelled"
+    "submit_cancel": "Submission cancelled",
+    "form_notice": "Please fill in true and valid information. All fields are required."
   },
   "formSocial": {
     "country": "Country/Region",
@@ -62,7 +63,9 @@
     "required_project_manager": "Please enter the project leader's name",
     "required_contact": "Please enter contact information",
     "required_registration_file": "Please upload the registration form (Excel)",
-    "required_registration_pdf": "Please upload the scanned registration form (PDF)"
+    "required_registration_pdf": "Please upload the scanned registration form (PDF)",
+    "move_file": "将文件拖放到此处，或",
+    "file_type": "仅支持 .pdf 格式"
   },
   "formInstitution": {
     "country": "Country/Region",
@@ -82,7 +85,9 @@
     "required_registration_file": "Please upload the registration form (Excel)",
     "required_registration_pdf": "Please upload the scanned registration form (PDF)",
     "registration_file_tip_school": "Please <a href=\"/院校赛道参赛报名表.xlsx\" download>download the registration template</a>, fill it out and upload the Excel file.",
-    "registration_pdf_tip": "Please print the completed registration form, sign and stamp it, then scan and upload as a PDF file."
+    "registration_pdf_tip": "Please print the completed registration form, sign and stamp it, then scan and upload as a PDF file.",
+    "move_file": "将文件拖放到此处，或",
+    "file_type": "仅支持 .pdf 格式"
   },
   "common": {
     "lang_zh": "中文",
