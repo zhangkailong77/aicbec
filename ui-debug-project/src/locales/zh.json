@@ -39,7 +39,9 @@
     "submit_confirm_cancel": "取消",
     "duplicate_phone": "该手机号已报名，请勿重复提交！",
     "submit_success": "报名成功！",
-    "submit_cancel": "已取消提交"
+    "submit_cancel": "已取消提交",
+    "form_notice": "请填写真实有效的信息，所有字段均为必填项",
+    "form_footer_notice": "提交前请确保所有信息的准确性。提交后将无法修改"
   },
   "formSocial": {
     "country": "国家/地区",
@@ -47,8 +49,9 @@
     "project_name": "项目名称",
     "project_manager": "项目负责人",
     "contact": "联系方式(手机号)",
+    "email": "电子邮件",
     "registration_file": "报名表（Excel）",
-    "registration_pdf": "报名表扫描版（PDF）",
+    "registration_pdf": "佐证材料（PDF）",
     "upload_btn": "点击上传",
     "submit_btn": "提交报名",
     "download_template": "下载报名表模板",
@@ -59,8 +62,11 @@
     "required_project_name": "请输入项目名称",
     "required_project_manager": "请输入项目负责人姓名",
     "required_contact": "请输入联系方式",
+    "required_email": "请输入电子邮件地址",
     "required_registration_file": "请上传报名表（Excel）",
-    "required_registration_pdf": "请上传报名表扫描版（PDF）"
+    "required_registration_pdf": "请上传报名表扫描版（PDF）",
+    "move_file": "将文件拖放到此处，或",
+    "file_type": "仅支持 .pdf 格式"
   },
   "formInstitution": {
     "country": "国家/地区",
@@ -68,8 +74,9 @@
     "manager_name": "院校负责人姓名",
     "manager_title": "院校负责人职务",
     "contact": "联系方式(手机号)",
+    "email": "电子邮件",
     "registration_file": "报名表（Excel）",
-    "registration_pdf": "报名表扫描版（PDF）",
+    "registration_pdf": "佐证材料（PDF）",
     "upload_btn": "点击上传",
     "submit_btn": "提交报名",
     "required_country": "请选择您的国家或地区",
@@ -77,10 +84,13 @@
     "required_manager_name": "请输入院校负责人姓名",
     "required_manager_title": "请输入院校负责人职务",
     "required_contact": "请输入联系方式",
+    "required_email": "请输入电子邮件地址",
     "required_registration_file": "请上传报名表（Excel）",
     "required_registration_pdf": "请上传报名表扫描版（PDF）",
     "registration_file_tip_school": "请先 <a href=\"/院校赛道参赛报名表.xlsx\" download>下载报名表模板</a>，填写后上传 Excel 文件。",
-    "registration_pdf_tip": "请将已填写的报名表打印并签字盖章后，扫描成 PDF 文件上传。"
+    "registration_pdf_tip": "请将已填写的报名表打印并签字盖章后，扫描成 PDF 文件上传。",
+    "move_file": "将文件拖放到此处，或",
+    "file_type": "仅支持 .pdf 格式"
   },
   "common": {
     "lang_zh": "中文",

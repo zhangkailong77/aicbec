@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { RouterLink, RouterView } from 'vue-router'; // Import RouterLink
 import AuroraBackground from './components/AuroraBackground.vue';
-import LanguageSwitcher from './components/LanguageSwitcher.vue';
+// import LanguageSwitcher from './components/LanguageSwitcher.vue';
 import { User } from '@element-plus/icons-vue';
 
 const { t } = useI18n();
@@ -15,7 +15,7 @@ const adminTooltipText = computed(() => t('home.admin_tooltip'));
     
     <div class="global-ui-container">
       <!-- 语言切换器 -->
-      <LanguageSwitcher />
+      <!-- <LanguageSwitcher /> -->
 
       <!-- MODIFIED: Changed to RouterLink and bound to the correct route -->
       <RouterLink 
@@ -30,7 +30,7 @@ const adminTooltipText = computed(() => t('home.admin_tooltip'));
     <router-view />
   </AuroraBackground>
   
-  <div class="bottom">闽ICP备2023022185号 版权所有@颜值立方</div>
+  <!-- <div class="bottom">闽ICP备2023022185号 版权所有@颜值立方</div> -->
 </template>
 
 <style lang="scss">

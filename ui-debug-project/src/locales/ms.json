@@ -39,7 +39,8 @@
     "submit_confirm_cancel": "Batal",
     "duplicate_phone": "Nombor telefon ini telah didaftarkan, sila jangan hantar semula！",
     "submit_success": "Pendaftaran berjaya！",
-    "submit_cancel": "Penyerahan telah dibatalkan"
+    "submit_cancel": "Penyerahan telah dibatalkan",
+    "form_notice": "请填写真实有效的信息，所有字段均为必填项"
   },
   "formSocial": {
     "country": "Negara/Wilayah",

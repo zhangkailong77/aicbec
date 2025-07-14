@@ -1,180 +1,140 @@
 <template>
-  <el-form
-    :model="form"
-    label-position="top"
-    label-width="140px"
-    ref="formRef"
-    :rules="rules"
-    class="custom-form"
-  >
-    <el-form-item prop="country">
-      <template #label>
-        <span style="white-space: nowrap">{{ t('formSocial.country') }}</span>
-      </template>
-      <el-select-v2
-        v-model="form.country"
-        :options="countryOptions"
-        :placeholder="t('formSocial.required_country')"
-        filterable
-        style="width: 100%"
-      />
-    </el-form-item>
+  <!-- 主容器，采用新的样式类 -->
+  <div class="google-style-container">
+    <el-form :model="form" ref="formRef" :rules="rules" class="google-style-form">
+      <!-- 1. 表单头部 -->
+      <!-- <div class="form-header">
+        <p class="form-subtitle">{{ t('register.form_notice') }}</p>
+      </div> -->
 
-    <el-form-item prop="companyName">
-      <template #label>
-        <span style="white-space: nowrap">{{ t('formSocial.company_name') }}</span>
-      </template>
-      <el-input
-        v-model="form.companyName"
-        :placeholder="t('formSocial.required_company_name')"
-      ></el-input>
-    </el-form-item>
-
-    <el-form-item prop="projectName">
-      <template #label>
-        <span style="white-space: nowrap">{{ t('formSocial.project_name') }}</span>
-      </template>
-      <el-input
-        v-model="form.projectName"
-        :placeholder="t('formSocial.required_project_name')"
-      ></el-input>
-    </el-form-item>
-
-    <!-- <el-form-item prop="serviceField">
-      <template #label>
-        <span style="white-space: nowrap;">{{ t('formSocial.service_field') }}</span>
-      </template>
-      <el-input v-model="form.serviceField" :placeholder="t('formSocial.required_service_field')"></el-input>
-    </el-form-item> -->
-
-    <el-form-item prop="projectManager">
-      <template #label>
-        <span style="white-space: nowrap">{{ t('formSocial.project_manager') }}</span>
-      </template>
-      <el-input
-        v-model="form.projectManager"
-        :placeholder="t('formSocial.required_project_manager')"
-      ></el-input>
-    </el-form-item>
-
-    <el-form-item prop="contact">
-      <template #label>
-        <span style="white-space: nowrap">{{ t('formSocial.contact') }}</span>
-      </template>
-      <el-input v-model="form.contact" :placeholder="t('formSocial.required_contact')">
-        <template #prepend>
-          <span>{{ selectedCountryDialCode }}</span>
-        </template>
-      </el-input>
-    </el-form-item>
-
-    <el-form-item prop="registrationFile">
-      <template #label>
-        <span style="white-space: nowrap">{{ t('formSocial.registration_file') }}</span>
-      </template>
-      <div class="file-upload-container">
-        <div v-if="!form.registrationFilePath" class="upload-area">
-          <el-button class="upload-btn" @click="triggerFileInput('registration')">
-            {{ t('formSocial.upload_btn') }}
-          </el-button>
-          <input
-            ref="registrationFileInput"
-            type="file"
-            accept=".xlsx"
-            style="display: none"
-            @change="handleFileSelect($event, 'registration')"
-          />
-          <div class="el-upload__tip" v-html="t('formSocial.registration_file_tip')"></div>
+      <!-- 2. 表单内容区 -->
+      <div class="form-content">
+        <!-- 国家/地区 -->
+        <div class="form-row">
+          <div class="row-label">{{ t('formSocial.country') }}</div>
+          <div class="row-control">
+            <el-form-item prop="country" class="inline-form-item">
+              <el-select-v2 v-model="form.country" :options="countryOptions" :placeholder="t('formSocial.required_country')" filterable />
+            </el-form-item>
+          </div>
         </div>
-        <div v-else class="file-info">
-          <div class="file-item">
-            <el-icon class="file-icon"><Document /></el-icon>
-            <span class="file-name">{{ form.registrationFileName }}</span>
-            <el-button
-              type="danger"
-              size="small"
-              @click="removeFile('registration')"
-              class="remove-btn"
-              >删除</el-button
-            >
+
+        <!-- 企业名称 -->
+        <div class="form-row">
+          <div class="row-label">{{ t('formSocial.company_name') }}</div>
+          <div class="row-control">
+            <el-form-item prop="companyName" class="inline-form-item">
+              <el-input v-model="form.companyName" :placeholder="t('formSocial.required_company_name')" />
+            </el-form-item>
+          </div>
+        </div>
+
+        <!-- 项目名称 -->
+        <div class="form-row">
+          <div class="row-label">{{ t('formSocial.project_name') }}</div>
+          <div class="row-control">
+            <el-form-item prop="projectName" class="inline-form-item">
+              <el-input v-model="form.projectName" :placeholder="t('formSocial.required_project_name')" />
+            </el-form-item>
+          </div>
+        </div>
+
+        <!-- 项目负责人 -->
+        <div class="form-row">
+          <div class="row-label">{{ t('formSocial.project_manager') }}</div>
+          <div class="row-control">
+            <el-form-item prop="projectManager" class="inline-form-item">
+              <el-input v-model="form.projectManager" :placeholder="t('formSocial.required_project_manager')" />
+            </el-form-item>
+          </div>
+        </div>
+
+        <!-- 联系方式 -->
+        <div class="form-row">
+          <div class="row-label">{{ t('formSocial.contact') }}</div>
+          <div class="row-control">
+            <el-form-item prop="contact" class="inline-form-item">
+              <el-input v-model="form.contact" :placeholder="t('formSocial.required_contact')">
+                <template #prepend><span>{{ selectedCountryDialCode }}</span></template>
+              </el-input>
+            </el-form-item>
+          </div>
+        </div>
+
+        <!-- 邮箱 -->
+        <div class="form-row">
+          <div class="row-label">{{ t('formSocial.email') }}</div>
+          <div class="row-control">
+            <el-form-item prop="email" class="inline-form-item">
+              <el-input v-model="form.email" :placeholder="t('formSocial.required_email')" />
+            </el-form-item>
+          </div>
+        </div>
+        
+        <!-- 文件上传区域 -->
+        <!-- <div class="form-row file-row-restyle">
+          <div class="row-label">{{ t('formSocial.registration_file') }}</div>
+          <div class="row-control">
+            <el-form-item prop="registrationFile" class="inline-form-item">
+              <div v-if="!form.registrationFilePath" class="drag-drop-area" @click="triggerFileInput('registration')">
+                <el-icon class="upload-icon-restyle"><UploadFilled /></el-icon>
+                <p class="upload-main-text">将文件拖放到此处，或<span class="upload-click-link">单击上传</span></p>
+                <p class="upload-sub-text">支持 .xlsx 格式</p>
+              </div>
+              <div v-else class="file-info-display">
+                <el-icon class="file-icon"><Document /></el-icon>
+                <span class="file-name">{{ form.registrationFileName }}</span>
+                <el-button link type="danger" @click="removeFile('registration')" class="remove-link">移除</el-button>
+              </div>
+              <input ref="registrationFileInput" type="file" accept=".xlsx" style="display: none" @change="handleFileSelect($event, 'registration')" />
+            </el-form-item>
+            <div class="el-upload__tip" v-html="t('formSocial.registration_file_tip')"></div>
+          </div>
+        </div> -->
+
+        <div class="form-row file-row-restyle">
+          <div class="row-label">{{ t('formSocial.registration_pdf') }}</div>
+          <div class="row-control">
+            <el-form-item prop="registrationPdf" class="inline-form-item">
+              <div v-if="!form.registrationPdfPath" class="drag-drop-area" @click="triggerFileInput('pdf')">
+                <el-icon class="upload-icon-restyle"><UploadFilled /></el-icon>
+                <p class="upload-main-text"><span class="upload-click-link">{{ t('formSocial.upload_btn') }}</span></p>
+                <p class="upload-sub-text">仅支持 .pdf 格式，大小不超过10MB</p>
+              </div>
+              <div v-else class="file-info-display">
+                <el-icon class="file-icon"><Document /></el-icon>
+                <span class="file-name">{{ form.registrationPdfName }}</span>
+                <el-button link type="danger" @click="removeFile('pdf')" class="remove-link">移除</el-button>
+              </div>
+              <input ref="pdfFileInput" type="file" accept=".pdf" style="display: none" @change="handleFileSelect($event, 'pdf')" />
+            </el-form-item>
+            <!-- <div class="el-upload__tip">{{ t('formSocial.registration_pdf_tip') }}</div> -->
           </div>
         </div>
       </div>
-    </el-form-item>
 
-    <el-form-item prop="registrationPdf">
-      <template #label>
-        <span style="white-space: nowrap">{{ t('formSocial.registration_pdf') }}</span>
-      </template>
-      <div class="file-upload-container">
-        <div v-if="!form.registrationPdfPath" class="upload-area">
-          <el-button class="upload-btn" @click="triggerFileInput('pdf')">
-            {{ t('formSocial.upload_btn') }}
-          </el-button>
-          <input
-            ref="pdfFileInput"
-            type="file"
-            accept=".pdf"
-            style="display: none"
-            @change="handleFileSelect($event, 'pdf')"
-          />
-          <div class="el-upload__tip">{{ t('formSocial.registration_pdf_tip') }}</div>
-        </div>
-        <div v-else class="file-info">
-          <div class="file-item">
-            <el-icon class="file-icon"><Document /></el-icon>
-            <span class="file-name">{{ form.registrationPdfName }}</span>
-            <el-button type="danger" size="small" @click="removeFile('pdf')" class="remove-btn"
-              >删除</el-button
-            >
-          </div>
-        </div>
+      <!-- 3. 表单脚部 -->
+      <div class="form-footer">
+        <!-- 将提示信息和按钮放在同一行，并用样式控制它们的对齐 -->
+        <p class="form-tip">{{ t('register.form_footer_notice') }}</p>
+        <el-button class="submit-btn-google" @click="onFormSubmit" :loading="submitting">{{ t('formSocial.submit_btn') }}</el-button>
       </div>
-    </el-form-item>
+    </el-form>
 
-    <el-dialog
-      v-model="uploadDialogVisible"
-      title="文件上传中"
-      width="400px"
-      :close-on-click-modal="false"
-      :close-on-press-escape="false"
-      :show-close="false"
-    >
-      <div class="upload-progress">
-        <el-progress
-          :percentage="uploadProgress"
-          :status="uploadProgress === 100 ? 'success' : ''"
-        />
-        <p class="upload-text">{{ uploadFileName }}</p>
-      </div>
+    <!-- 弹窗部分 -->
+    <el-dialog v-model="uploadDialogVisible" title="文件上传中" width="400px" :close-on-click-modal="false" :close-on-press-escape="false" :show-close="false">
+      <div class="upload-progress"><el-progress :percentage="uploadProgress" :status="uploadProgress === 100 ? 'success' : ''" /><p class="upload-text">{{ uploadFileName }}</p></div>
     </el-dialog>
-
-    <!-- 确认提交弹窗 -->
-    <el-dialog
-      v-model="confirmDialogVisible"
-      title="确认提交"
-      width="400px"
-      :close-on-click-modal="false"
-    >
-      <div class="confirm-content">
-        <p>确认要提交此报名信息吗？</p>
-      </div>
+    <el-dialog v-model="confirmDialogVisible" title="确认提交" width="400px" :close-on-click-modal="false">
+      <div class="confirm-content"><p>确认要提交此报名信息吗？</p></div>
       <template #footer>
         <span class="dialog-footer">
           <el-button @click="confirmDialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="confirmSubmit" :loading="submitting">
-            确认提交
-          </el-button>
+          <el-button type="primary" @click="confirmSubmit" :loading="submitting">确认提交</el-button>
         </span>
       </template>
     </el-dialog>
-
-    <el-form-item class="submit-form-item">
-      <el-button class="submit-btn" @click="onFormSubmit">{{
-        t('formSocial.submit_btn')
-      }}</el-button>
-    </el-form-item>
-  </el-form>
+  </div>
 </template>
 
 <script setup>
@@ -183,27 +143,30 @@ import { useI18n } from 'vue-i18n'
 import axios from 'axios'
 import { getCountryList, createSocialTeam } from '@/api/modules/race'
 import { ElMessage } from 'element-plus'
-import { Document } from '@element-plus/icons-vue'
+import { Document, UploadFilled } from '@element-plus/icons-vue'
 
 const { t } = useI18n()
 const emit = defineEmits(['submit'])
 const formRef = ref(null)
-const registrationFileInput = ref(null)
+// const registrationFileInput = ref(null)
 const pdfFileInput = ref(null)
 
-// 国家列表
 const countryList = ref([])
 const countryOptions = ref([])
 const getCountryListFunc = async () => {
-  const res = await getCountryList()
-  countryList.value = res.data
-  countryOptions.value = countryList.value.map((item) => ({
-    label: item.countryNameZh + '(' + item.countryNameEn + ')',
-    value: item.countryCode,
-    dialCode: item.dialCode,
-  }))
+  try {
+    const res = await getCountryList();
+    countryList.value = res.data;
+    countryOptions.value = countryList.value.map((item) => ({
+      label: item.countryNameZh + '(' + item.countryNameEn + ')',
+      value: item.countryCode,
+      dialCode: item.dialCode,
+    }));
+  } catch(error) {
+    console.error("Failed to get country list:", error);
+  }
 }
-getCountryListFunc()
+getCountryListFunc();
 
 const form = reactive({
   country: 'CN',
@@ -212,155 +175,130 @@ const form = reactive({
   serviceField: '',
   projectManager: '',
   contact: '',
-  registrationFilePath: '',
-  registrationFileName: '',
+  email: '',
+  // registrationFilePath: '',
+  // registrationFileName: '',
   registrationPdfPath: '',
   registrationPdfName: '',
-})
+});
 
 const selectedCountryDialCode = computed(() => {
-  const selected = countryOptions.value.find((c) => c.value === form.country)
-  return selected ? selected.dialCode : '+'
-})
+  const selected = countryOptions.value.find((c) => c.value === form.country);
+  return selected ? selected.dialCode : '+';
+});
 
-// 上传相关状态
-const uploadDialogVisible = ref(false)
-const uploadProgress = ref(0)
-const uploadFileName = ref('')
+const uploadDialogVisible = ref(false);
+const uploadProgress = ref(0);
+const uploadFileName = ref('');
 
-// 确认提交相关状态
-const confirmDialogVisible = ref(false)
-const submitting = ref(false)
+const confirmDialogVisible = ref(false);
+const submitting = ref(false);
 
-// 文件选择与上传
 const triggerFileInput = (type) => {
-  if (type === 'registration') registrationFileInput.value.click()
-  else if (type === 'pdf') pdfFileInput.value.click()
-}
+  // if (type === 'registration') registrationFileInput.value.click();
+  if (type === 'pdf') pdfFileInput.value.click();
+};
+
 const handleFileSelect = async (event, type) => {
-  const file = event.target.files[0]
-  if (!file) return
-  if (type === 'registration' && !file.name.endsWith('.xlsx')) {
-    ElMessage.error('请选择 Excel 文件 (.xlsx)')
-    return
-  }
-  if (type === 'pdf' && !file.name.endsWith('.pdf')) {
-    ElMessage.error('请选择 PDF 文件 (.pdf)')
-    return
-  }
-  const maxSize = 10 * 1024 * 1024
-  if (file.size > maxSize) {
-    ElMessage.error('文件大小不能超过 10MB')
-    return
-  }
+  const file = event.target.files[0];
+  if (!file) return;
+
+  // const isXlsx = file.name.endsWith('.xlsx');
+  const isPdf = file.name.endsWith('.pdf');
+  const isSizeOk = file.size <= 10 * 1024 * 1024;
+
+  // if (type === 'registration' && !isXlsx) return ElMessage.error('请选择 Excel 文件 (.xlsx)');
+  if (type === 'pdf' && !isPdf) return ElMessage.error('请选择 PDF 文件 (.pdf)');
+  if (!isSizeOk) return ElMessage.error('文件大小不能超过 10MB');
+
   try {
-    await uploadFile(file, type)
+    await uploadFile(file, type);
   } catch (error) {
-    ElMessage.error('文件上传失败')
+    ElMessage.error('文件上传失败');
   }
-}
+};
+
 const uploadFile = async (file, type) => {
-  const uploadUrl = import.meta.env.VITE_UPLOAD_URL
-  const formData = new FormData()
-  formData.append('file', file)
-  uploadDialogVisible.value = true
-  uploadProgress.value = 0
-  uploadFileName.value = file.name
+  const uploadUrl = import.meta.env.VITE_UPLOAD_URL;
+  const formData = new FormData();
+  formData.append('file', file);
+
+  uploadDialogVisible.value = true;
+  uploadProgress.value = 0;
+  uploadFileName.value = file.name;
+
   try {
     const res = await axios.post(uploadUrl, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
       onUploadProgress: (e) => {
-        if (e.total > 0) uploadProgress.value = Math.round((e.loaded * 100) / e.total)
+        if (e.total > 0) uploadProgress.value = Math.round((e.loaded * 100) / e.total);
       },
-    })
-    const filePath = res.data.data || res.data.filePath || res.data.url
-    // // 测试
-    // const filePath = 'https://www.baidu.com'
+    });
+    const filePath = res.data.data || res.data.filePath || res.data.url;
+
     if (type === 'registration') {
-      form.registrationFilePath = filePath
-      form.registrationFileName = file.name
-      formRef.value.validateField('registrationFile')
+      form.registrationFilePath = filePath;
+      form.registrationFileName = file.name;
+      formRef.value.validateField('registrationFile');
     } else if (type === 'pdf') {
-      form.registrationPdfPath = filePath
-      form.registrationPdfName = file.name
-      formRef.value.validateField('registrationPdf')
+      form.registrationPdfPath = filePath;
+      form.registrationPdfName = file.name;
+      formRef.value.validateField('registrationPdf');
     }
-    ElMessage.success('文件上传成功')
+    ElMessage.success('文件上传成功');
   } catch (error) {
-    ElMessage.error('文件上传失败')
-    throw error
+    console.error('Upload error:', error);
+    ElMessage.error('文件上传失败');
+    throw error;
   } finally {
     setTimeout(() => {
-      uploadDialogVisible.value = false
-      uploadProgress.value = 0
-    }, 1000)
+      uploadDialogVisible.value = false;
+      uploadProgress.value = 0;
+    }, 1000);
   }
-}
-const removeFile = (type) => {
-  if (type === 'registration') {
-    form.registrationFilePath = ''
-    form.registrationFileName = ''
-    registrationFileInput.value.value = ''
-    formRef.value.validateField('registrationFile')
-  } else if (type === 'pdf') {
-    form.registrationPdfPath = ''
-    form.registrationPdfName = ''
-    pdfFileInput.value.value = ''
-    formRef.value.validateField('registrationPdf')
-  }
-}
+};
 
-// 表单校验
+const removeFile = (type) => {
+  // if (type === 'registration') {
+  //   form.registrationFilePath = '';
+  //   form.registrationFileName = '';
+  //   if (registrationFileInput.value) registrationFileInput.value.value = '';
+  //   formRef.value.validateField('registrationFile');
+  // } else 
+  if (type === 'pdf') {
+    form.registrationPdfPath = '';
+    form.registrationPdfName = '';
+    if (pdfFileInput.value) pdfFileInput.value.value = '';
+    formRef.value.validateField('registrationPdf');
+  }
+};
+
 const rules = {
   country: [{ required: true, message: t('formSocial.required_country'), trigger: 'change' }],
-  companyName: [
-    { required: true, message: t('formSocial.required_company_name'), trigger: 'blur' },
-  ],
-  projectName: [
-    { required: true, message: t('formSocial.required_project_name'), trigger: 'blur' },
-  ],
-  projectManager: [
-    { required: true, message: t('formSocial.required_project_manager'), trigger: 'blur' },
-  ],
+  companyName: [{ required: true, message: t('formSocial.required_company_name'), trigger: 'blur' }],
+  projectName: [{ required: true, message: t('formSocial.required_project_name'), trigger: 'blur' }],
+  projectManager: [{ required: true, message: t('formSocial.required_project_manager'), trigger: 'blur' }],
   contact: [{ required: true, message: t('formSocial.required_contact'), trigger: 'blur' }],
-  registrationFile: [
-    {
-      required: true,
-      validator: (rule, value, callback) => {
-        if (!form.registrationFilePath)
-          callback(new Error(t('formSocial.required_registration_file')))
-        else callback()
-      },
-      trigger: 'change',
-    },
+  email: [
+    { required: true, message: t('formSocial.required_email'), trigger: 'blur' },
+    { type: 'email', message: t('formSocial.invalid_email'), trigger: ['blur', 'change'] }
   ],
-  registrationPdf: [
-    {
-      required: true,
-      validator: (rule, value, callback) => {
-        if (!form.registrationPdfPath)
-          callback(new Error(t('formSocial.required_registration_pdf')))
-        else callback()
-      },
-      trigger: 'change',
-    },
-  ],
-}
+  // registrationFile: [{ required: true, validator: (rule, value, callback) => form.registrationFilePath ? callback() : callback(new Error(t('formSocial.required_registration_file'))), trigger: 'change' }],
+  registrationPdf: [{ required: true, validator: (rule, value, callback) => form.registrationPdfPath ? callback() : callback(new Error(t('formSocial.required_registration_pdf'))), trigger: 'change' }],
+};
 
 const onFormSubmit = () => {
-  formRef.value.validate(async (valid) => {
+  formRef.value.validate((valid) => {
     if (valid) {
-      // 显示确认弹窗
-      confirmDialogVisible.value = true
+      confirmDialogVisible.value = true;
     } else {
-      return false
+      ElMessage.error('请检查并填写所有必填项');
     }
-  })
-}
+  });
+};
 
-// 确认提交
 const confirmSubmit = async () => {
-  submitting.value = true
+  submitting.value = true;
   try {
     const data = {
       companyName: form.companyName,
@@ -368,229 +306,217 @@ const confirmSubmit = async () => {
       projectName: form.projectName,
       projectLeader: form.projectManager,
       phone: form.contact,
-      registrationFormUrl: form.registrationFilePath,
+      email: form.email,
+      // registrationFormUrl: form.registrationFilePath,
       certificateUrl: form.registrationPdfPath,
-    }
-
-    await createSocialTeam(data)
-
-    // 提交成功后清空表单
-    resetForm()
-
-    // 关闭确认弹窗
-    confirmDialogVisible.value = false
-
-    ElMessage.success('报名信息提交成功')
-    // emit('submit', { ...form, fullPhoneNumber })
+    };
+    await createSocialTeam(data);
+    resetForm();
+    confirmDialogVisible.value = false;
+    ElMessage.success('报名信息提交成功');
   } catch (error) {
-    console.error('Submit error:', error)
-    ElMessage.error('提交失败')
+    console.error('Submit error:', error);
+    ElMessage.error('提交失败');
   } finally {
-    submitting.value = false
+    submitting.value = false;
   }
-}
+};
 
-// 重置表单
 const resetForm = () => {
-  // 重置表单数据
-  form.country = 'CN'
-  form.companyName = ''
-  form.projectName = ''
-  form.serviceField = ''
-  form.projectManager = ''
-  form.contact = ''
-  form.registrationFilePath = ''
-  form.registrationFileName = ''
-  form.registrationPdfPath = ''
-  form.registrationPdfName = ''
-
-  // 清空文件输入框
-  if (registrationFileInput.value) {
-    registrationFileInput.value.value = ''
-  }
-  if (pdfFileInput.value) {
-    pdfFileInput.value.value = ''
-  }
-
-  // 重置表单验证状态
-  formRef.value.resetFields()
-}
+  formRef.value.resetFields();
+  Object.assign(form, {
+    country: 'CN',
+    companyName: '',
+    projectName: '',
+    serviceField: '',
+    projectManager: '',
+    contact: '',
+    email: '',
+    // registrationFilePath: '',
+    // registrationFileName: '',
+    registrationPdfPath: '',
+    registrationPdfName: '',
+  });
+  // if (registrationFileInput.value) registrationFileInput.value.value = '';
+  if (pdfFileInput.value) pdfFileInput.value.value = '';
+};
 </script>
 
 <style scoped lang="scss">
-.custom-form {
-  max-width: 800px;
-  margin: 0 auto;
-  :deep(.el-form-item) {
-    margin-bottom: 24px;
-  }
-  :deep(.el-form-item__label) {
-    color: #374151;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 2;
-  }
+// 主容器
+.google-style-container {
+  max-width: 960px;
+  margin: 40px auto;
+  background-color: #fff;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  overflow: hidden;
+}
 
-  /* 输入框和选择框统一样式 */
-  :deep(.el-input__wrapper),
-  :deep(.el-select-v2__wrapper),
-  :deep(.el-select-v2 .el-select-v2__wrapper) {
-    height: 48px !important;
-    min-height: 48px !important;
-    padding: 0 16px !important;
-    background-color: #f9fafb !important;
-    border: 1px solid #d1d5db !important;
-    box-shadow: none !important;
-    border-radius: 8px !important;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    box-sizing: border-box;
-    &:hover {
-      border-color: #a5b4fc !important;
-    }
-    &.is-focus {
-      border-color: #4f46e5 !important;
-      box-shadow: 0 0 0 1px #4f46e5 !important;
-    }
+// 表单头部
+.form-header {
+  padding: 24px;
+  border-bottom: 1px solid #dadce0;
+  .form-title {
+    font-size: 22px; font-weight: 500; color: #202124; margin: 0 0 8px 0;
   }
-
-  :deep(.el-input__inner) {
-    color: #111827;
-    font-size: 16px;
-    line-height: 48px !important;
-    height: 48px !important;
-    padding: 0 !important;
-    &::placeholder {
-      color: #9ca3af;
-    }
-  }
-
-  /* select v2 内部输入框高度 */
-  :deep(.el-select-v2__input-wrapper) {
-    height: 48px !important;
-    display: flex;
-    align-items: center;
-  }
-  :deep(.el-select-v2__placeholder),
-  :deep(.el-select-v2__wrapper .el-select-v2__input-wrapper) {
-    font-size: 16px;
-    color: #111827;
-    line-height: 48px !important;
-    height: 48px !important;
-    display: flex;
-    align-items: center;
-  }
-  :deep(.el-select-v2__placeholder.is-transparent) {
-    color: #9ca3af !important;
-  }
-
-  /* prepend 插槽样式 */
-  :deep(.el-input-group__prepend) {
-    background-color: #f9fafb;
-    color: #374151;
-    border: 1px solid #d1d5db;
-    border-right: none;
-    padding: 0 15px;
-    box-shadow: none !important;
-    border-radius: 8px 0 0 8px;
-    font-size: 16px;
-    height: 48px !important;
-    display: flex;
-    align-items: center;
-  }
-  :deep(.el-input-group--prepend .el-input__wrapper) {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-  }
-
-  .upload-btn {
-    background-color: #409eff;
-    border-color: #409eff;
-    color: #fff;
-    width: 120px;
-    &:hover {
-      background-color: #66b1ff;
-      border-color: #66b1ff;
-    }
-  }
-  .submit-btn {
-    height: 40px;
-    font-size: 16px;
-    background-color: #10b981;
-    border-color: #10b981;
-    color: #fff;
-    &:hover {
-      background-color: #059669;
-      border-color: #059669;
-    }
-  }
-  .submit-form-item {
-    margin-bottom: 0;
-    :deep(.el-form-item__content) {
-      justify-content: flex-end;
-    }
-  }
-  :deep(.el-upload__tip) {
-    color: #6b7280;
-    a {
-      color: #409eff;
-      text-decoration: none;
-      &:hover {
-        text-decoration: underline;
-      }
-    }
+  .form-subtitle {
+    font-size: 20px; font-weight: 600; color: #5f6368; margin: 0;
   }
 }
 
-.file-upload-container {
-  .upload-area {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+// 表单内容区
+.form-content {
+  padding: 8px 0;
+}
+
+// 表单行
+.form-row {
+  display: flex; align-items: center; min-height: 64px;
+  padding: 0 24px; border-bottom: 1px solid #e8eaed;
+  transition: background-color 0.2s ease-in-out;
+  &:hover { background-color: #f8f9fa; }
+  .row-label {
+    width: 160px; flex-shrink: 0; font-size: 14px;
+    color: #5f6368; padding-right: 16px;
   }
-
-  .file-info {
-    .file-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      background-color: #f9fafb;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-
-      .file-icon {
-        color: #409eff;
-        font-size: 20px;
-      }
-
-      .file-name {
-        flex: 1;
-        color: #374151;
-        font-size: 14px;
-        word-break: break-all;
-      }
-
-      .remove-btn {
-        flex-shrink: 0;
-      }
-    }
+  .row-control {
+    flex-grow: 1; font-size: 15px; color: #202124;
   }
 }
 
-.confirm-content {
-  p {
-    margin-bottom: 16px;
-    color: #374151;
-    font-size: 14px;
-    text-align: center;
+// 隐藏 el-form-item 默认布局
+.inline-form-item {
+  width: 100%; margin-bottom: 0 !important;
+  :deep(.el-form-item__label-wrap) { display: none; }
+  :deep(.el-form-item__content) { display: block; }
+}
+
+// 输入框和选择框透明化
+:deep(.el-input__wrapper),
+:deep(.el-select-v2 .el-select-v2__wrapper) {
+  background-color: transparent !important; box-shadow: none !important;
+  border: none !important; padding: 0 !important; border-radius: 0 !important;
+  border-bottom: 1px solid transparent !important; transition: border-color 0.3s ease;
+}
+:deep(.el-input__inner) { height: 40px !important; line-height: 40px !important; }
+:deep(.el-input-group__prepend) {
+  background-color: transparent !important; box-shadow: none !important;
+  border: none !important; color: #5f6368; padding: 0 10px 0 0;
+}
+
+// 激活时的下划线
+:deep(.el-input__wrapper.is-focus),
+:deep(.el-select-v2 .el-select-v2__wrapper.is-focused) {
+  border-bottom: 2px solid #1a73e8 !important;
+}
+
+// 文件上传行样式
+.file-row-restyle {
+  align-items: flex-start; padding-top: 20px; padding-bottom: 20px;
+  .row-label { padding-top: 8px; }
+}
+
+// 全新的拖拽上传区域样式
+.drag-drop-area {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 100%; min-height: 140px; border: 2px dashed #d9d9d9;
+  border-radius: 6px; background-color: #fafafa;
+  cursor: pointer; transition: border-color 0.3s ease;
+  padding: 20px; box-sizing: border-box;
+  &:hover { border-color: #1a73e8; }
+  .upload-icon-restyle {
+    font-size: 42px; color: #8c939d; margin-bottom: 16px;
+  }
+  .upload-main-text {
+    font-size: 15px; color: #606266; margin: 0;
+    .upload-click-link { color: #1a73e8; font-weight: 500; }
+  }
+  .upload-sub-text {
+    font-size: 12px; color: #909399; margin-top: 8px;
   }
 }
 
-.dialog-footer {
+// 上传后文件信息显示
+.file-info-display {
+  display: flex; align-items: center; height: 40px;
+  .file-icon { color: #5f6368; margin-right: 8px; }
+  .file-name {
+    flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .remove-link { margin-left: auto; font-size: 13px; flex-shrink: 0; }
+}
+
+// 附件提示
+.el-upload__tip {
+  font-size: 12px; color: #5f6368; margin-top: 8px; line-height: 1.4;
+  :deep(a) {
+    color: #1a73e8; text-decoration: none;
+    &:hover { text-decoration: underline; }
+  }
+}
+
+// 表单验证错误提示
+:deep(.el-form-item__error) {
+  padding-top: 2px; font-size: 12px; position: static;
+}
+
+// 表单脚部
+.form-footer {
   display: flex;
-  justify-content: flex-end;
-  gap: 12px;
+  justify-content: space-between; // *** 核心修改：让两端对齐 ***
+  align-items: center;
+  padding: 24px;
+  background-color: #f8f9fa;
+  border-top: 1px solid #e8eaed;
+
+  // 控制提示文字的样式
+  .form-tip {
+    font-size: 13px;
+    color: #5f6368;
+    margin: 0; // 确保没有多余的外边距
+  }
 }
+
+// 全新的黑色提交按钮样式
+.submit-btn-google {
+  background-color: #242222;
+  color: white; // 基础状态文字颜色
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  padding: 20px 32px;
+  font-size: 16px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.3s ease-in-out;
+  
+  // *** 核心修正：使用 :deep() 提高样式优先级 ***
+  :deep(span) {
+    color: white !important; // 确保任何状态下文字都是白色
+  }
+
+  &:hover {
+    background-color: #464445;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  &.is-loading {
+    background-color: #8f8f8f;
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+// 弹窗样式
+.upload-progress { text-align: center; }
+.upload-text { margin-top: 16px; color: #6b7280; font-size: 14px; }
+.confirm-content p { margin-bottom: 16px; color: #374151; font-size: 14px; text-align: center; }
+.dialog-footer { display: flex; justify-content: flex-end; gap: 12px; }
 </style>
