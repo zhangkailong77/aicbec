@@ -87,7 +87,6 @@ const page = ref<PageFace>({
   pageSize: 10,
   scheduleId: 0,
   juryId: 0,
-  type: 0
 })
 
 const worksList = ref<FormFace[]>([])
@@ -97,7 +96,7 @@ const total = ref(0)
 
 async function getTeamInfo() {
   const res = await getJuryInfoApi()
-  console.log(res)
+  console.log("getJuryInfoApi", res)
   if (res.schedulesDO) {
     sName.value = res.schedulesDO.name
     noSchedules.value = false
@@ -111,7 +110,7 @@ async function getTeamInfo() {
     }
     countDown();
     setIntervalCount.value = setInterval(countDown, 1000)
-
+    console.log("res", res)
     page.value.scheduleId = res.schedulesDO.id
     page.value.juryId = res.id
 
@@ -129,8 +128,9 @@ async function getTeamInfo() {
 }
 
 const getPageWorks = async () => {
+  console.log("page.value", page.value)
   const worksRes = await pageWorks(page.value)
-  console.log(worksRes)
+  console.log("worksRes", worksRes)
   if (worksRes) {
     worksList.value = worksRes.list
     total.value = worksRes.total

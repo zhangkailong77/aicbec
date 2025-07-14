@@ -40,6 +40,9 @@ public class WorksDO extends BaseDO {
      * 作品地址
      */
     private String url;
+    /**
+     * 作品类型
+     */
     private Integer type;
 
     private Integer teamId;

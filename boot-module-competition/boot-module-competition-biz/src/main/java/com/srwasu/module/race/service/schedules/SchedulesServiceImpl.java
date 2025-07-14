@@ -95,27 +95,28 @@ public class SchedulesServiceImpl implements SchedulesService {
 
 
     @Override
-    public boolean isExists(Integer jId,Integer sId) {
+    public boolean isExists(Integer jId, Integer sId) {
         WorksGradeDO worksGradeDO = worksGradeMapper.selectOne(new LambdaQueryWrapperX<WorksGradeDO>().eq(WorksGradeDO::getJuryId, jId).last(" limit 1"));
-        if (worksGradeDO!=null){
+        if (worksGradeDO != null) {
             Integer workId = worksGradeDO.getWorkId();
             WorksDO worksDO = worksMapper.selectById(workId);
-            if (worksDO.getScheduleId().equals(sId)){
+            if (worksDO.getScheduleId().equals(sId)) {
                 //存在关联分数信息
                 return false;
             }
-        }else {
+        } else {
             return true;
         }
         return true;
     }
+
     @Override
-    public boolean isExists1(Integer jId,Integer sId) {
+    public boolean isExists1(Integer jId, Integer sId) {
         List<WorksGradeDO> worksGradeDOS = worksGradeMapper.selectB(sId, jId);
-        if (worksGradeDOS.size()!=0){
-                //存在关联分数信息
-                return false;
-            }
+        if (worksGradeDOS.size() != 0) {
+            //存在关联分数信息
+            return false;
+        }
         return true;
     }
 
@@ -162,15 +163,15 @@ public class SchedulesServiceImpl implements SchedulesService {
 
     @Override
     public List<Map<String, Long>> getIndexAll() {
-        List<Map<String, Long>> list=new ArrayList<>();
-        Map<String, Long> m1=new HashMap<>();
-        Map<String, Long> m2=new HashMap<>();
-        Map<String, Long> m3=new HashMap<>();
-        Map<String, Long> m4=new HashMap<>();
-        Map<String, Long> m5=new HashMap<>();
-        Map<String, Long> m6=new HashMap<>();
-        Map<String, Long> m7=new HashMap<>();
-        Map<String, Long> m8=new HashMap<>();
+        List<Map<String, Long>> list = new ArrayList<>();
+        Map<String, Long> m1 = new HashMap<>();
+        Map<String, Long> m2 = new HashMap<>();
+        Map<String, Long> m3 = new HashMap<>();
+        Map<String, Long> m4 = new HashMap<>();
+        Map<String, Long> m5 = new HashMap<>();
+        Map<String, Long> m6 = new HashMap<>();
+        Map<String, Long> m7 = new HashMap<>();
+        Map<String, Long> m8 = new HashMap<>();
         //赛程数量
         int size = schedulesMapper.selectList().size();
         m1.put("0", (long) size);
@@ -187,14 +188,14 @@ public class SchedulesServiceImpl implements SchedulesService {
         Long distinctPhone = teamMenbersMapper.selectCount(new QueryWrapperX<TeamMenbersDO>().select("DISTINCT phone"));
         m5.put("4", distinctPhone);
         //累计方案作品个数
-        Long aLong2 = worksMapper.selectCount(new LambdaQueryWrapperX<WorksDO>().eq(WorksDO::getType,0));
+        Long aLong2 = worksMapper.selectCount(new LambdaQueryWrapperX<WorksDO>().eq(WorksDO::getType, 0));
         m6.put("5", aLong2);
         //累计直播作品数量
-        Long aLong3 = worksMapper.selectCount(new LambdaQueryWrapperX<WorksDO>().eq(WorksDO::getType,1));
+        Long aLong3 = worksMapper.selectCount(new LambdaQueryWrapperX<WorksDO>().eq(WorksDO::getType, 1));
         m7.put("6", aLong3);
         //竞赛训练总人次数
         Long distinctAccount = countsMapper.selectCount(new QueryWrapperX<CountsDO>().select("DISTINCT acount"));
-        m8.put("7",distinctAccount);
+        m8.put("7", distinctAccount);
         list.add(m1);
         list.add(m2);
         list.add(m3);
@@ -212,23 +213,23 @@ public class SchedulesServiceImpl implements SchedulesService {
         String juryIds = schedulesDO.getJuryIds();
         String[] split = juryIds.split(",");
         List<JuryDO> juryDOS = juryMapper.selectBatchIds(Arrays.asList(split));
-        List<getGradingProgressListVO> getGradingProgressListVOList=new ArrayList<>();
+        List<getGradingProgressListVO> getGradingProgressListVOList = new ArrayList<>();
         juryDOS.forEach(juryDO -> {
             Integer uid = juryDO.getUid();
             //评委姓名
             String nickname = userMapper.selectById(uid).getNickname();
             //进度百分比
-            List<WorksGradeDO> worksGradeDOS = worksGradeMapper.getA(schedulesDO.getId(),juryDO.getId());
+            List<WorksGradeDO> worksGradeDOS = worksGradeMapper.getA(schedulesDO.getId(), juryDO.getId());
             long count = worksGradeDOS.stream()
                     .filter(worksGradeDO -> worksGradeDO.getGrade() != null)
                     .count();
-            getGradingProgressListVO g1=new getGradingProgressListVO();
+            getGradingProgressListVO g1 = new getGradingProgressListVO();
             g1.setNickname(nickname);
             g1.setPresent(BigDecimal.ZERO);
             // 计算grade不为空的对象占比，并使用BigDecimal表示
-            if (!ObjectUtils.isEmpty(worksGradeDOS)){
+            if (!ObjectUtils.isEmpty(worksGradeDOS)) {
                 double completionRate = (double) count / worksGradeDOS.size() * 100;
-                if (!ObjectUtils.isEmpty(completionRate)){
+                if (!ObjectUtils.isEmpty(completionRate)) {
                     g1.setPresent(BigDecimal.valueOf(completionRate));
                 }
             }
@@ -240,11 +241,11 @@ public class SchedulesServiceImpl implements SchedulesService {
     }
 
     @Override
-    public PageResult<getListRespVO> select(Integer id,Integer pageSize,Integer pageIndex){
+    public PageResult<getListRespVO> select(Integer id, Integer pageSize, Integer pageIndex) {
         SchedulesDO schedulesDO = schedulesMapper.selectById(id);
-        if (schedulesDO.getType()==0){
+        if (schedulesDO.getType() == 0) {
             return getListPage(id, pageSize, pageIndex);
-        }else {
+        } else {
             return getListPageZ(id, pageSize, pageIndex);
         }
     }
@@ -252,15 +253,15 @@ public class SchedulesServiceImpl implements SchedulesService {
     @Override
     public PageResult<getDetailRespVO> select11(Integer id, Integer pageSize, Integer pageIndex) {
         SchedulesDO schedulesDO = schedulesMapper.selectById(id);
-        if (schedulesDO.getType()==0){
+        if (schedulesDO.getType() == 0) {
             return getDetailListPage(id, pageSize, pageIndex);
-        }else {
+        } else {
             return getDetailListPageZ(id, pageSize, pageIndex);
         }
     }
 
     @Override
-    public PageResult<getListRespVO> getListPage(Integer id,Integer pageSize,Integer pageIndex) {
+    public PageResult<getListRespVO> getListPage(Integer id, Integer pageSize, Integer pageIndex) {
         //获取赛程信息
         SchedulesDO schedulesDO = schedulesMapper.selectById(id);
         Long aLong = worksMapper.selectCount(new LambdaQueryWrapperX<WorksDO>().eq(WorksDO::getScheduleId, schedulesDO.getId()));
@@ -268,51 +269,51 @@ public class SchedulesServiceImpl implements SchedulesService {
 //            throw exception(RACE_NOT);
 //        }
         String[] teamIds = schedulesDO.getTeamIds().split(",");
-        List<getListRespVO> respVOList=new ArrayList<>();
+        List<getListRespVO> respVOList = new ArrayList<>();
 
         List<TeamsDO> teamsDOS = teamsMapper.selectBatchIds(Arrays.asList(teamIds));
-            teamsDOS.forEach(teamsDO -> {
-                getListRespVO getListRespVO = BeanUtils.toBean(teamsDO, getListRespVO.class);
-                // 平台分
-                List<PlatformScoreDO> platformScoreDOS = platformScoreMapper.selectList(new LambdaQueryWrapperX<PlatformScoreDO>()
-                        .eq(PlatformScoreDO::getTeamId, teamsDO.getId())
-                        .eq(PlatformScoreDO::getScheduleId, schedulesDO.getId()));
-                BigDecimal sum = platformScoreDOS.stream()
-                        .map(PlatformScoreDO::getGrade)
-                        .filter(Objects::nonNull)
-                        .reduce(BigDecimal.ZERO, BigDecimal::add);
-                BigDecimal averageGrade = sum.add(BigDecimal.ZERO);
-                // 将分数总和乘以50%
-                getListRespVO.setCount1(sum);
+        teamsDOS.forEach(teamsDO -> {
+            getListRespVO getListRespVO = BeanUtils.toBean(teamsDO, getListRespVO.class);
+            // 平台分
+            List<PlatformScoreDO> platformScoreDOS = platformScoreMapper.selectList(new LambdaQueryWrapperX<PlatformScoreDO>()
+                    .eq(PlatformScoreDO::getTeamId, teamsDO.getId())
+                    .eq(PlatformScoreDO::getScheduleId, schedulesDO.getId()));
+            BigDecimal sum = platformScoreDOS.stream()
+                    .map(PlatformScoreDO::getGrade)
+                    .filter(Objects::nonNull)
+                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+            BigDecimal averageGrade = sum.add(BigDecimal.ZERO);
+            // 将分数总和乘以50%
+            getListRespVO.setCount1(sum);
 
-                // 作品平均分
-                List<WorksDO> worksDOS = worksMapper.selectList(new LambdaQueryWrapperX<WorksDO>().eq(WorksDO::getScheduleId, schedulesDO.getId()).eq(WorksDO::getType, 0));
+            // 作品平均分
+            List<WorksDO> worksDOS = worksMapper.selectList(new LambdaQueryWrapperX<WorksDO>().eq(WorksDO::getScheduleId, schedulesDO.getId()).eq(WorksDO::getType, 0));
 
-                List<WorksGradeDO> worksGradeDOS = worksGradeMapper.selectPdf(schedulesDO.getId(), teamsDO.getId());
-                BigDecimal wg = worksDOS.stream()
-                        .map(worksDO -> worksGradeDOS
-                                .stream()
-                                .map(WorksGradeDO::getGrade)
-                                .filter(Objects::nonNull)
-                                .reduce(BigDecimal.ZERO, BigDecimal::add))
-                        .findFirst()
-                        .orElse(BigDecimal.ZERO);
-                // 计算平均值
-                if (worksGradeDOS.isEmpty()) {
-                    wg = BigDecimal.ZERO;
-                } else {
-                    wg = wg.divide(BigDecimal.valueOf(worksGradeDOS.size()), 2, RoundingMode.HALF_UP);
-                }
-                getListRespVO.setCount2(wg);
-                // 最终平均分
-                BigDecimal average = averageGrade.multiply(new BigDecimal("0.5")).setScale(2, RoundingMode.HALF_UP).add(wg.multiply(new BigDecimal("0.5")).setScale(2, RoundingMode.HALF_UP));
+            List<WorksGradeDO> worksGradeDOS = worksGradeMapper.selectPdf(schedulesDO.getId(), teamsDO.getId());
+            BigDecimal wg = worksDOS.stream()
+                    .map(worksDO -> worksGradeDOS
+                            .stream()
+                            .map(WorksGradeDO::getGrade)
+                            .filter(Objects::nonNull)
+                            .reduce(BigDecimal.ZERO, BigDecimal::add))
+                    .findFirst()
+                    .orElse(BigDecimal.ZERO);
+            // 计算平均值
+            if (worksGradeDOS.isEmpty()) {
+                wg = BigDecimal.ZERO;
+            } else {
+                wg = wg.divide(BigDecimal.valueOf(worksGradeDOS.size()), 2, RoundingMode.HALF_UP);
+            }
+            getListRespVO.setCount2(wg);
+            // 最终平均分
+            BigDecimal average = averageGrade.multiply(new BigDecimal("0.5")).setScale(2, RoundingMode.HALF_UP).add(wg.multiply(new BigDecimal("0.5")).setScale(2, RoundingMode.HALF_UP));
 //                BigDecimal average = averageGrade.add(wg);
-                getListRespVO.setCount3(average);
+            getListRespVO.setCount3(average);
 
-                respVOList.add(getListRespVO);
-            });
+            respVOList.add(getListRespVO);
+        });
         // MyBatis Plus 查询
-        PageParam pageParam=new PageParam();
+        PageParam pageParam = new PageParam();
         pageParam.setPageSize(pageSize);
         pageParam.setPageNo(pageIndex);
         IPage<getListRespVO> mpPage = MyBatisUtils.buildPage(pageParam);
@@ -325,7 +326,7 @@ public class SchedulesServiceImpl implements SchedulesService {
     }
 
     @Override
-    public PageResult<getListRespVO> getListPageZ(Integer id,Integer pageSize,Integer pageIndex) {
+    public PageResult<getListRespVO> getListPageZ(Integer id, Integer pageSize, Integer pageIndex) {
         SchedulesDO schedulesDO = schedulesMapper.selectById(id);
         //暂无作品评分，没有成绩信息
         Long worksCount = worksMapper.selectCount(new LambdaQueryWrapperX<WorksDO>().eq(WorksDO::getScheduleId, schedulesDO.getId()));
@@ -359,8 +360,8 @@ public class SchedulesServiceImpl implements SchedulesService {
                     BigDecimal sum = grades.stream()
                             .reduce(BigDecimal.ZERO, BigDecimal::add);
                     MP4 = sum.divide(BigDecimal.valueOf(grades.size()), 2, RoundingMode.HALF_UP);
-                }else {
-                    MP4=BigDecimal.ZERO;
+                } else {
+                    MP4 = BigDecimal.ZERO;
                 }
             }
             // 计算平均值
@@ -392,16 +393,16 @@ public class SchedulesServiceImpl implements SchedulesService {
                 getListRespVO.setCount2(wg);
             }
             //最终平均分
-            if (MP4.equals(BigDecimal.ZERO) && wg.equals(BigDecimal.ZERO)){
+            if (MP4.equals(BigDecimal.ZERO) && wg.equals(BigDecimal.ZERO)) {
                 getListRespVO.setCount3(BigDecimal.ZERO);
-            }else {
+            } else {
                 getListRespVO.setCount3(MP4.multiply(new BigDecimal("0.5")).setScale(2, RoundingMode.HALF_UP).add(wg.multiply(new BigDecimal("0.5")).setScale(2, RoundingMode.HALF_UP)));
             }
             respVOList.add(getListRespVO);
         });
 
         // MyBatis Plus 查询
-        PageParam pageParam=new PageParam();
+        PageParam pageParam = new PageParam();
         pageParam.setPageSize(pageSize);
         pageParam.setPageNo(pageIndex);
         IPage<getListRespVO> mpPage = MyBatisUtils.buildPage(pageParam);
@@ -418,11 +419,11 @@ public class SchedulesServiceImpl implements SchedulesService {
         //获取赛程信息
         SchedulesDO schedulesDO = schedulesMapper.selectById(id);
         String[] teamIds = schedulesDO.getTeamIds().split(",");
-        List<getDetailRespVO> respVOList=new ArrayList<>();
+        List<getDetailRespVO> respVOList = new ArrayList<>();
         List<TeamsDO> teamsDOS = teamsMapper.selectBatchIds(Arrays.asList(teamIds));
         teamsDOS.forEach(teamsDO -> {
             getDetailRespVO getListRespVO = BeanUtils.toBean(teamsDO, getDetailRespVO.class);
-            TeamMenbersDO teamMenbersDO=teamMenbersMapper.selectOne(TeamMenbersDO::getTid, getListRespVO.getId(),TeamMenbersDO::getType,1);
+            TeamMenbersDO teamMenbersDO = teamMenbersMapper.selectOne(TeamMenbersDO::getTid, getListRespVO.getId(), TeamMenbersDO::getType, 1);
             getListRespVO.setCaptainName(teamMenbersDO.getNickname());
             getListRespVO.setCaptainPhone(teamMenbersDO.getPhone());
 
@@ -467,11 +468,11 @@ public class SchedulesServiceImpl implements SchedulesService {
             respVOList.add(getListRespVO);
         });
         // MyBatis Plus 查询
-        PageParam pageParam=new PageParam();
+        PageParam pageParam = new PageParam();
         pageParam.setPageSize(pageSize);
         pageParam.setPageNo(pageIndex);
         IPage<getDetailRespVO> mpPage = MyBatisUtils.buildPage(pageParam);
-        AtomicInteger i= new AtomicInteger(1);
+        AtomicInteger i = new AtomicInteger(1);
         List<getDetailRespVO> collect = respVOList.stream().sorted(Comparator.comparing(getDetailRespVO::getCount3).reversed()).peek(getDetailRespVO -> getDetailRespVO.setIndex(i.getAndIncrement())).collect(Collectors.toList());
         List<getDetailRespVO> respVOList1 = paginateList(collect, pageSize, pageIndex);
         //进行按照总平均分排序，从高到底
@@ -480,13 +481,14 @@ public class SchedulesServiceImpl implements SchedulesService {
         // 转换返回
         return new PageResult<>(mpPage.getRecords(), mpPage.getTotal());
     }
+
     @Override
     public PageResult<getDetailRespVO> getDetailListPageZ(Integer id, Integer pageSize, Integer pageIndex) {
         //总决赛详细分数展示
         //获取赛程信息
         SchedulesDO schedulesDO = schedulesMapper.selectById(id);
         String[] teamIds = schedulesDO.getTeamIds().split(",");
-        List<getDetailRespVO> respVOList=new ArrayList<>();
+        List<getDetailRespVO> respVOList = new ArrayList<>();
         List<TeamsDO> teamsDOS = teamsMapper.selectBatchIds(Arrays.asList(teamIds));
 //        List<String> juryIdList = Arrays.asList(schedulesDO.getJuryIds().split(","));
 //        List<String> juryNames = new ArrayList<>();
@@ -500,10 +502,10 @@ public class SchedulesServiceImpl implements SchedulesService {
         teamsDOS.forEach(teamsDO -> {
             getDetailRespVO getListRespVO = BeanUtils.toBean(teamsDO, getDetailRespVO.class);
             //获取视频评语
-            WorksDO work=worksMapper.selectOne(new LambdaQueryWrapperX<WorksDO>()
+            WorksDO work = worksMapper.selectOne(new LambdaQueryWrapperX<WorksDO>()
                     .eq(WorksDO::getScheduleId, schedulesDO.getId())
                     .eq(WorksDO::getTeamId, getListRespVO.getId())
-                    .eq(WorksDO::getType,1));
+                    .eq(WorksDO::getType, 1));
 
 //            // 平台平均分
 //            BigDecimal tgrade = BigDecimal.ZERO;
@@ -533,16 +535,16 @@ public class SchedulesServiceImpl implements SchedulesService {
                     BigDecimal sum = grades.stream()
                             .reduce(BigDecimal.ZERO, BigDecimal::add);
                     MP4 = sum.divide(BigDecimal.valueOf(grades.size()), 2, RoundingMode.HALF_UP);
-                }else {
-                    MP4=BigDecimal.ZERO;
+                } else {
+                    MP4 = BigDecimal.ZERO;
                 }
 
             }
 
             // 计算平均值
             BigDecimal averageGrade = MP4.multiply(new BigDecimal("0.5")).setScale(2, RoundingMode.HALF_UP);
-            List<PlatformScoreDO> list=new ArrayList<>();
-            if (platformScoreDOS!=null){
+            List<PlatformScoreDO> list = new ArrayList<>();
+            if (platformScoreDOS != null) {
                 PlatformScoreDO platformScoreDO = BeanUtils.toBean(platformScoreDOS, PlatformScoreDO.class);
                 platformScoreDO.setGrade(averageGrade);
                 list.add(platformScoreDO);
@@ -575,19 +577,19 @@ public class SchedulesServiceImpl implements SchedulesService {
                 getListRespVO.setWorksGradeDOList(worksGradeDOList1);
             }
             //最终平均分
-            if (averageGrade.equals(BigDecimal.ZERO) && wg.equals(BigDecimal.ZERO)){
+            if (averageGrade.equals(BigDecimal.ZERO) && wg.equals(BigDecimal.ZERO)) {
                 getListRespVO.setCount3(BigDecimal.ZERO);
-            }else {
+            } else {
                 getListRespVO.setCount3(averageGrade.add(wg.multiply(new BigDecimal("1.0")).setScale(2, RoundingMode.HALF_UP)));
             }
             respVOList.add(getListRespVO);
         });
         // MyBatis Plus 查询
-        PageParam pageParam=new PageParam();
+        PageParam pageParam = new PageParam();
         pageParam.setPageSize(pageSize);
         pageParam.setPageNo(pageIndex);
         IPage<getDetailRespVO> mpPage = MyBatisUtils.buildPage(pageParam);
-        AtomicInteger i= new AtomicInteger(1);
+        AtomicInteger i = new AtomicInteger(1);
         List<getDetailRespVO> collect = respVOList.stream().sorted(Comparator.comparing(getDetailRespVO::getCount3).reversed()).peek(getDetailRespVO -> getDetailRespVO.setIndex(i.getAndIncrement())).collect(Collectors.toList());
         List<getDetailRespVO> respVOList1 = paginateList(collect, pageSize, pageIndex);
         //进行按照总平均分排序，从高到底
@@ -603,6 +605,7 @@ public class SchedulesServiceImpl implements SchedulesService {
         int endIdx = Math.min(startIdx + pageSize, totalItems);
         return dataList.subList(startIdx, endIdx);
     }
+
     //竞赛时间冲突划分
     public boolean checkTimeConflict(LocalDateTime newStartTime, LocalDateTime newEndTime) {
         List<SchedulesDO> competitions = schedulesMapper.selectList();
@@ -616,8 +619,9 @@ public class SchedulesServiceImpl implements SchedulesService {
         }
         return false; // 时间不冲突
     }
+
     //评委评分时间冲突划分
-    public boolean checkTimeConflict1(LocalDateTime newStartTime, LocalDateTime newEndTime,Integer jId) {
+    public boolean checkTimeConflict1(LocalDateTime newStartTime, LocalDateTime newEndTime, Integer jId) {
         List<SchedulesDO> competitions = schedulesMapper.selectList(new LambdaQueryWrapperX<SchedulesDO>().like(SchedulesDO::getJuryIds, jId));
         for (SchedulesDO competition : competitions) {
             //竞赛开始时间 ，评委结束时间
@@ -629,6 +633,7 @@ public class SchedulesServiceImpl implements SchedulesService {
         }
         return false; // 时间不冲突
     }
+
     //同一队伍现在无法同一时间在别的竞赛
     public boolean checkTimeConflict2(LocalDateTime newStartTime, LocalDateTime newEndTime, Integer tid, Integer currentId) {
         // 查询存在时间重叠的竞赛记录
@@ -651,89 +656,97 @@ public class SchedulesServiceImpl implements SchedulesService {
         Long count = schedulesMapper.selectCount(queryWrapper);
         return count > 0;
     }
+
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Integer createSchedules(SchedulesSaveReqVO createReqVO) {
         // createReqVO.setPstartTime(createReqVO.getStartTime());
         // createReqVO.setPendTime(createReqVO.getEndTime());
-        createReqVO.setGroupCount(1);
+        // createReqVO.setGroupCount(1);
         String teamIds = createReqVO.getTeamIds();
         String[] split = teamIds.split(",");
-        Set<String> phones=new HashSet<>();
+        Set<String> phones = new HashSet<>();
         Integer type = createReqVO.getType();
-        if(type==0){
+        if (type == 0) {
             //预选赛
             //查看当前省份中是否有这段时间的比赛，如果库里面没有当前省份，直接插入即可
             String province = createReqVO.getProvince();
-                //判断是否团队负责人重复,同一赛程不能有相同团队队长的信息
-                int i=0;
-                for (String id : split) {
-                    //团队id
-                    int teamId = Integer.parseInt(id);
-                    //队长信息
-                    TeamMenbersDO teamMenbersDO = teamMenbersMapper.selectOne(new LambdaQueryWrapperX<TeamMenbersDO>().eq(TeamMenbersDO::getType, 1).eq(TeamMenbersDO::getTid, teamId));
-                    if (teamMenbersDO==null){
-                        throw exception(GOODS_ADVERTISES_NOT_EXISTS);
-                    }
-                    String phone = teamMenbersDO.getPhone();
-                    phones.add(phone);
-                    i++;
-                    //判断同一时间是否已经出现这个队伍在别的团队
-                    if (checkTimeConflict2(createReqVO.getPstartTime(), createReqVO.getPendTime(),teamId,null)){
-                        throw exception(GOODS_COUPONS_NOT_EXISTS);
-                    }
+            // //判断是否团队负责人重复,同一赛程不能有相同团队队长的信息
+            int i = 0;
+            for (String id : split) {
+                //团队id
+                int teamId = Integer.parseInt(id);
+                //队长信息
+                TeamMenbersDO teamMenbersDO = teamMenbersMapper.selectOne(new LambdaQueryWrapperX<TeamMenbersDO>().eq(TeamMenbersDO::getType, 1).eq(TeamMenbersDO::getTid, teamId));
+                if (teamMenbersDO == null) {
+                    throw exception(GOODS_ADVERTISES_NOT_EXISTS);
                 }
-//            String juryIds = createReqVO.getJuryIds();
-//            List<Integer> jIds = Arrays.stream(juryIds.split(",")).map(Integer::parseInt).collect(Collectors.toList());
-//            for (Integer jId : jIds) {
-////                Long aLong = schedulesMapper.selectCount(new LambdaQueryWrapperX<SchedulesDO>().between(SchedulesDO::getPendTime, createReqVO.getStartTime(), createReqVO.getPendTime())
-////                        .like(SchedulesDO::getJuryIds, jId));
-////                if(aLong!=0){
-//                //判断时间冲突，预选赛是可以不同省份进行同一时间预选赛的
-////                Long aLong = schedulesMapper.selectCount(new LambdaQueryWrapperX<SchedulesDO>().between(SchedulesDO::getPendTime, createReqVO.getStartTime(), createReqVO.getPendTime())
-////                        .eq(SchedulesDO::getType, 0).eq(SchedulesDO::getProvince, createReqVO.getProvince()).last(" and id!=" + createReqVO.getId()));
-////                if (aLong!=0){
-//                if (checkTimeConflict1(createReqVO.getPstartTime(), createReqVO.getPendTime(),jId)){
-//                    //一个评委一次只能评审一个比赛
-//                    throw exception(COUPONS_NOT_EXISTS);
-//                }
-//            }
-            if (phones.size()!=i){
-                    throw exception(SCHEDULES_NOT_CREATE1);
-            }else {
-                    // 插入
-                    SchedulesDO schedules = BeanUtils.toBean(createReqVO, SchedulesDO.class);
-                    //库中评教最晚结束时间
-                    SchedulesDO pend = schedulesMapper.selectOne(new LambdaQueryWrapperX<SchedulesDO>().orderByDesc(SchedulesDO::getPendTime).eq(SchedulesDO::getType,type).eq(SchedulesDO::getProvince,province).last(" limit 1"));
-                    if(pend==null){
-                        //当前不存在预选赛赛程
-                        schedulesMapper.insert(schedules);
-                    }else {
-//                        Long aLong = schedulesMapper.selectCount(new LambdaQueryWrapperX<SchedulesDO>().between(SchedulesDO::getPendTime, createReqVO.getStartTime(), createReqVO.getPendTime())
-//                                .eq(SchedulesDO::getType, 0).eq(SchedulesDO::getProvince, createReqVO.getProvince()));
-
-//                        boolean b = checkTimeConflict(createReqVO.getStartTime(), createReqVO.getPendTime());
-//                        if (b) {
-                        Long aLong = schedulesMapper.selectCount(new LambdaQueryWrapperX<SchedulesDO>().between(SchedulesDO::getPendTime, createReqVO.getStartTime(), createReqVO.getPendTime())
-                                .eq(SchedulesDO::getType, 0).eq(SchedulesDO::getProvince, createReqVO.getProvince()) .ne(createReqVO.getId() != null, SchedulesDO::getId, createReqVO.getId()));
-                        if (aLong!=0){
-                            // pendTime 在 startTime 之前
-                            throw exception(SCHEDULES_NOT_CREATE);
-                        } else {
-                            // pendTime 在 startTime 之后
-                            schedulesMapper.insert(schedules);
+                String phone = teamMenbersDO.getPhone();
+                phones.add(phone);
+                i++;
+                //判断同一时间是否已经出现这个队伍在别的团队
+                if (checkTimeConflict2(createReqVO.getPstartTime(), createReqVO.getPendTime(), teamId, null)) {
+                    throw exception(GOODS_COUPONS_NOT_EXISTS);
+                }
+            }
+            String juryIds = createReqVO.getJuryIds();
+            List<Integer> jIds = Arrays.stream(juryIds.split(",")).map(Integer::parseInt).collect(Collectors.toList());
+            for (Integer jId : jIds) {
+                Long aLong = schedulesMapper.selectCount(new LambdaQueryWrapperX<SchedulesDO>()
+                        .between(SchedulesDO::getPendTime, createReqVO.getStartTime(), createReqVO.getPendTime())
+                        .like(SchedulesDO::getJuryIds, jId));
+                if (aLong != 0) {
+                    // 判断时间冲突，预选赛是可以不同省份进行同一时间预选赛的
+                    aLong = schedulesMapper.selectCount(new LambdaQueryWrapperX<SchedulesDO>()
+                            .between(SchedulesDO::getPendTime, createReqVO.getStartTime(), createReqVO.getPendTime())
+                            .eq(SchedulesDO::getType, 0)
+                            .eq(SchedulesDO::getProvince, createReqVO.getProvince())
+                            .last(" and id!=" + createReqVO.getId()));
+                    if (aLong != 0) {
+                        if (checkTimeConflict1(createReqVO.getPstartTime(), createReqVO.getPendTime(), jId)) {
+                            //一个评委一次只能评审一个比赛
+                            throw exception(COUPONS_NOT_EXISTS);
                         }
                     }
-                //进行分组数量入库
-//                List<GroupDO> schedulesGroup = getSchedulesGroup(schedules.getId(), createReqVO.getGroupCount());
-                //先删除
-//                groupMapper.delete(new LambdaQueryWrapperX<GroupDO>().eq(GroupDO::getSId, createReqVO.getId()));
-//                groupMapper.insertBatch(schedulesGroup);
-                    return schedules.getId();
+                    if (phones.size() != i) {
+                        throw exception(SCHEDULES_NOT_CREATE1);
+                    } else {
+                        // 插入
+                        SchedulesDO schedules = BeanUtils.toBean(createReqVO, SchedulesDO.class);
+                        //库中评教最晚结束时间
+                        SchedulesDO pend = schedulesMapper.selectOne(new LambdaQueryWrapperX<SchedulesDO>().orderByDesc(SchedulesDO::getPendTime).eq(SchedulesDO::getType, type).eq(SchedulesDO::getProvince, province).last(" limit 1"));
+                        if (pend == null) {
+                            //当前不存在预选赛赛程
+                            schedulesMapper.insert(schedules);
+                        } else {
+                            aLong = schedulesMapper.selectCount(new LambdaQueryWrapperX<SchedulesDO>().between(SchedulesDO::getPendTime, createReqVO.getStartTime(), createReqVO.getPendTime())
+                                    .eq(SchedulesDO::getType, 0).eq(SchedulesDO::getProvince, createReqVO.getProvince()));
+
+                            boolean b = checkTimeConflict(createReqVO.getStartTime(), createReqVO.getPendTime());
+                            if (b) {
+                                aLong = schedulesMapper.selectCount(new LambdaQueryWrapperX<SchedulesDO>().between(SchedulesDO::getPendTime, createReqVO.getStartTime(), createReqVO.getPendTime())
+                                        .eq(SchedulesDO::getType, 0).eq(SchedulesDO::getProvince, createReqVO.getProvince()).ne(createReqVO.getId() != null, SchedulesDO::getId, createReqVO.getId()));
+                                if (aLong != 0) {
+                                    // pendTime 在 startTime 之前
+                                    throw exception(SCHEDULES_NOT_CREATE);
+                                } else {
+                                    // pendTime 在 startTime 之后
+                                    schedulesMapper.insert(schedules);
+                                }
+                            }
+                            //进行分组数量入库
+                            List<GroupDO> schedulesGroup = getSchedulesGroup(schedules.getId(), createReqVO.getGroupCount());
+                            //先删除
+                            groupMapper.delete(new LambdaQueryWrapperX<GroupDO>().eq(GroupDO::getSId, createReqVO.getId()));
+                            groupMapper.insertBatch(schedulesGroup);
+                            return schedules.getId();
+                        }
+                    }
                 }
-        }else {
-            //全国总决赛
-            int i=0;
+            }
+        } else {
+            // 全国总决赛
+            int i = 0;
             for (String id : split) {
                 int teamId = Integer.parseInt(id);
                 //队长信息
@@ -742,62 +755,61 @@ public class SchedulesServiceImpl implements SchedulesService {
                 phones.add(phone);
                 i++;
                 //判断同一时间是否已经出现这个队伍在别的团队
-                if (checkTimeConflict2(createReqVO.getPstartTime(), createReqVO.getPendTime(),teamId,null)){
+                if (checkTimeConflict2(createReqVO.getPstartTime(), createReqVO.getPendTime(), teamId, null)) {
                     throw exception(GOODS_COUPONS_NOT_EXISTS);
                 }
             }
-            if (phones.size()!=i){
+            if (phones.size() != i) {
                 throw exception(SCHEDULES_NOT_CREATE1);
-            }else {
-//                String juryIds = createReqVO.getJuryIds();
-//                List<Integer> jIds = Arrays.stream(juryIds.split(",")).map(Integer::parseInt).collect(Collectors.toList());
-//                for (Integer jId : jIds) {
-////                    Long aLong = schedulesMapper.selectCount(new LambdaQueryWrapperX<SchedulesDO>().between(SchedulesDO::getPendTime, createReqVO.getStartTime(), createReqVO.getPendTime())
-////                            .like(SchedulesDO::getJuryIds, jId));
-////                    if(aLong!=0){
-//                        //一个评委一次只能评审一个比赛，不同的省比赛
-////                        throw exception(COUPONS_NOT_EXISTS);
-////                    }
-//                    if (checkTimeConflict1(createReqVO.getPstartTime(), createReqVO.getPendTime(),jId)){
-//                        //一个评委一次只能评审一个比赛
-//                        throw exception(COUPONS_NOT_EXISTS);
-//                    }
-//                }
+            } else {
+                String juryIds = createReqVO.getJuryIds();
+                List<Integer> jIds = Arrays.stream(juryIds.split(",")).map(Integer::parseInt).collect(Collectors.toList());
+                for (Integer jId : jIds) {
+                    Long aLong = schedulesMapper.selectCount(new LambdaQueryWrapperX<SchedulesDO>().between(SchedulesDO::getPendTime, createReqVO.getStartTime(), createReqVO.getPendTime())
+                            .like(SchedulesDO::getJuryIds, jId));
+                    if (aLong != 0) {
+                        // 一个评委一次只能评审一个比赛，不同的省比赛
+                        throw exception(COUPONS_NOT_EXISTS);
+                    }
+                    if (checkTimeConflict1(createReqVO.getPstartTime(), createReqVO.getPendTime(), jId)) {
+                        //一个评委一次只能评审一个比赛
+                        throw exception(COUPONS_NOT_EXISTS);
+                    }
+                }
                 // 插入
                 SchedulesDO schedules = BeanUtils.toBean(createReqVO, SchedulesDO.class);
                 //库中评教最晚结束时间
-//                SchedulesDO pend = schedulesMapper.selectOne(new LambdaQueryWrapperX<SchedulesDO>().orderByDesc(SchedulesDO::getPendTime).eq(SchedulesDO::getType,type).last(" limit 1"));
-//                if(pend==null){
+                SchedulesDO pend = schedulesMapper.selectOne(new LambdaQueryWrapperX<SchedulesDO>().orderByDesc(SchedulesDO::getPendTime).eq(SchedulesDO::getType, type).last(" limit 1"));
+                if (pend == null) {
                     //当前不存在总决赛赛程
                     schedulesMapper.insert(schedules);
-//                }else {
-//                    // Long aLong = schedulesMapper.selectCount(new LambdaQueryWrapperX<SchedulesDO>().between(SchedulesDO::getPendTime, createReqVO.getStartTime(), createReqVO.getPendTime())
-//                    // .eq(SchedulesDO::getType, 0).eq(SchedulesDO::getProvince, createReqVO.getProvince()));
-//                    boolean b = checkTimeConflict(createReqVO.getStartTime(), createReqVO.getPendTime());
-//                    if (b) {
-//                        // pendTime 在 startTime 之前
-//                        throw exception(SCHEDULES_NOT_CREATE);
-//                    } else {
-//                        // pendTime 在 startTime 之后
-//                        schedulesMapper.insert(schedules);
-//                    }
-//                }
+                } else {
+                    Long aLong = schedulesMapper.selectCount(new LambdaQueryWrapperX<SchedulesDO>().between(SchedulesDO::getPendTime, createReqVO.getStartTime(), createReqVO.getPendTime())
+                            .eq(SchedulesDO::getType, 0).eq(SchedulesDO::getProvince, createReqVO.getProvince()));
+                    boolean b = checkTimeConflict(createReqVO.getStartTime(), createReqVO.getPendTime());
+                    if (b) {
+                        // pendTime 在 startTime 之前
+                        throw exception(SCHEDULES_NOT_CREATE);
+                    } else {
+                        // pendTime 在 startTime 之后
+                        schedulesMapper.insert(schedules);
+                    }
+                }
                 //分组数据
                 //进行分组数量入库
-//                List<GroupDO> schedulesGroup = getSchedulesGroup(schedules.getId(), createReqVO.getGroupCount());
+                List<GroupDO> schedulesGroup = getSchedulesGroup(schedules.getId(), createReqVO.getGroupCount());
                 //先删除
-//                groupMapper.delete(new LambdaQueryWrapperX<GroupDO>().eq(GroupDO::getSId, createReqVO.getId()));
-//                groupMapper.insertBatch(schedulesGroup);
+                groupMapper.delete(new LambdaQueryWrapperX<GroupDO>().eq(GroupDO::getSId, createReqVO.getId()));
+                groupMapper.insertBatch(schedulesGroup);
                 // 返回
                 return schedules.getId();
             }
         }
-
-
+        return null;
     }
 
     @Override
-    public List<GroupDO> getSchedulesGroup(Integer sId,Integer count) {
+    public List<GroupDO> getSchedulesGroup(Integer sId, Integer count) {
         SchedulesDO schedulesDO = schedulesMapper.selectById(sId);
         List<Integer> judges = Arrays.stream(schedulesDO.getJuryIds().split(","))
                 .map(Integer::parseInt)
@@ -888,8 +900,8 @@ public class SchedulesServiceImpl implements SchedulesService {
         //判断是否团队负责人重复,同一赛程不能有相同团队队长的信息
         String teamIds = updateReqVO.getTeamIds();
         String[] split = teamIds.split(",");
-        Set<String> phones=new HashSet<>();
-        int i=0;
+        Set<String> phones = new HashSet<>();
+        int i = 0;
         for (String id : split) {
             int teamId = Integer.parseInt(id);
             //队长信息
@@ -898,20 +910,20 @@ public class SchedulesServiceImpl implements SchedulesService {
             phones.add(phone);
             i++;
             //判断同一时间是否已经出现这个队伍在别的团队
-            if (checkTimeConflict2(updateReqVO.getPstartTime(), updateReqVO.getPendTime(),teamId,updateReqVO.getId())){
+            if (checkTimeConflict2(updateReqVO.getPstartTime(), updateReqVO.getPendTime(), teamId, updateReqVO.getId())) {
                 throw exception(GOODS_COUPONS_NOT_EXISTS);
             }
         }
-        if (phones.size()!=i){
+        if (phones.size() != i) {
             throw exception(SCHEDULES_NOT_CREATE1);
-        }else {
-            if (updateReqVO.getType()==0){
+        } else {
+            if (updateReqVO.getType() == 0) {
                 //判断当前赛程的相同省份是否有比赛
-                List<SchedulesDO> schedulesDOs = schedulesMapper.selectList(new LambdaQueryWrapperX<SchedulesDO>().eq(SchedulesDO::getType, type).eq(SchedulesDO::getProvince,updateReqVO.getProvince()).last(" and id!=" + updateReqVO.getId()));
+                List<SchedulesDO> schedulesDOs = schedulesMapper.selectList(new LambdaQueryWrapperX<SchedulesDO>().eq(SchedulesDO::getType, type).eq(SchedulesDO::getProvince, updateReqVO.getProvince()).last(" and id!=" + updateReqVO.getId()));
                 //如果只有自己这个赛程，那么直接修改即可
-                if(schedulesDOs.size()==0){
+                if (schedulesDOs.size() == 0) {
                     fun(updateReqVO);
-                }else if(schedulesDOs.size()==1){
+                } else if (schedulesDOs.size() == 1) {
                     //,还有一个情况，想改的这个省份现在也只有一个
                     throw exception(SCHEDULES_NOT_CREATE);
                 } else {
@@ -919,17 +931,17 @@ public class SchedulesServiceImpl implements SchedulesService {
                     //判断时间冲突，预选赛是可以不同省份进行同一时间预选赛的
                     Long aLong = schedulesMapper.selectCount(new LambdaQueryWrapperX<SchedulesDO>().between(SchedulesDO::getPendTime, updateReqVO.getStartTime(), updateReqVO.getPendTime())
                             .eq(SchedulesDO::getType, 0).eq(SchedulesDO::getProvince, updateReqVO.getProvince()).last(" and id!=" + updateReqVO.getId()));
-                    if (aLong!=0){
+                    if (aLong != 0) {
 //                    boolean b = checkTimeConflict(updateReqVO.getStartTime(), updateReqVO.getPendTime());
 //                    if (b) {
                         //冲突
                         throw exception(SCHEDULES_NOT_CREATE);
-                    }else {
+                    } else {
                         fun(updateReqVO);
 
                     }
                 }
-            }else {
+            } else {
                 //总决赛
                 //要不所有时间小于，要不就全部大于
                 Long aLong = schedulesMapper.selectCount(new LambdaQueryWrapperX<SchedulesDO>().between(SchedulesDO::getPendTime, updateReqVO.getStartTime(), updateReqVO.getPendTime())
@@ -937,10 +949,10 @@ public class SchedulesServiceImpl implements SchedulesService {
 //                if (aLong!=0){
                 //如果只有的当前自己，就直接修改
                 boolean b = checkTimeConflict(updateReqVO.getStartTime(), updateReqVO.getPendTime());
-                if (b && aLong!=0) {
+                if (b && aLong != 0) {
                     //冲突
                     throw exception(SCHEDULES_NOT_CREATE);
-                }else {
+                } else {
                     fun(updateReqVO);
                 }
             }
@@ -948,8 +960,9 @@ public class SchedulesServiceImpl implements SchedulesService {
         }
 
     }
+
     @Transactional(rollbackFor = Exception.class)
-    public void fun(SchedulesSaveReqVO updateReqVO){
+    public void fun(SchedulesSaveReqVO updateReqVO) {
         // 插入
         SchedulesDO schedules = BeanUtils.toBean(updateReqVO, SchedulesDO.class);
         // pendTime 在 startTime 之后
@@ -967,7 +980,7 @@ public class SchedulesServiceImpl implements SchedulesService {
                 }
             }
         }
-        if (count!=tIds.size()){
+        if (count != tIds.size()) {
             throw exception(SCHEDULES_NOT_CREATE2);
         }
         schedulesMapper.updateById(schedules);
@@ -1028,9 +1041,9 @@ public class SchedulesServiceImpl implements SchedulesService {
         List<WorksDO> worksDOS = worksMapper.selectList(new LambdaQueryWrapperX<WorksDO>().eq(WorksDO::getScheduleId, id));
         worksDOS.forEach(worksDO -> {
             Integer wId = worksDO.getId();
-            worksGradeMapper.delete(new LambdaQueryWrapperX<WorksGradeDO>().eq(WorksGradeDO::getWorkId,wId));
+            worksGradeMapper.delete(new LambdaQueryWrapperX<WorksGradeDO>().eq(WorksGradeDO::getWorkId, wId));
         });
-        worksMapper.delete(new LambdaQueryWrapperX<WorksDO>().eq(WorksDO::getScheduleId,id));
+        worksMapper.delete(new LambdaQueryWrapperX<WorksDO>().eq(WorksDO::getScheduleId, id));
         // 删除
         schedulesMapper.deleteById(id);
     }
@@ -1065,7 +1078,7 @@ public class SchedulesServiceImpl implements SchedulesService {
 
     @Override
     public List<Integer> getTeams(Integer id) {
-        SchedulesDO schedulesDO=schedulesMapper.selectOne(new LambdaQueryWrapperX<SchedulesDO>().eq(SchedulesDO::getId, id));
+        SchedulesDO schedulesDO = schedulesMapper.selectOne(new LambdaQueryWrapperX<SchedulesDO>().eq(SchedulesDO::getId, id));
 
         String teamIdsStr = schedulesDO.getTeamIds();
 
@@ -1079,7 +1092,8 @@ public class SchedulesServiceImpl implements SchedulesService {
         return teams;
     }
 
-    public void writeDataToExcel(List<getDetailRespVO> getDetailRespVOList,HttpServletResponse response) throws IOException {
+    public void writeDataToExcel(List<getDetailRespVO> getDetailRespVOList, HttpServletResponse response) throws
+            IOException {
 
         Workbook workbook = new XSSFWorkbook();
         // 写入团队信息
@@ -1105,7 +1119,7 @@ public class SchedulesServiceImpl implements SchedulesService {
         teamHeaderRow2.createCell(2).setCellValue("亚马逊");
         teamHeaderRow2.createCell(3).setCellValue("速卖通");
         teamHeaderRow2.createCell(4).setCellValue("Shopee");
-        AtomicInteger ii= new AtomicInteger(5);
+        AtomicInteger ii = new AtomicInteger(5);
         //处理第二行的评委评分
         getDetailRespVO maxWorksGradeVO = null;
         int maxWorksGradeCount = 0;
@@ -1117,18 +1131,18 @@ public class SchedulesServiceImpl implements SchedulesService {
             }
         }
         List<WorksGradeDO> worksGradeDOList = maxWorksGradeVO.getWorksGradeDOList();
-        AtomicReference<Integer> int1=new AtomicReference<>();
-        AtomicInteger atomicInteger1= new AtomicInteger(1);
+        AtomicReference<Integer> int1 = new AtomicReference<>();
+        AtomicInteger atomicInteger1 = new AtomicInteger(1);
         worksGradeDOList.forEach(worksGradeDO -> {
             //依次添加到5列开始
             int1.set(ii.intValue());
-            teamHeaderRow2.createCell(ii.getAndIncrement()).setCellValue("评委"+ atomicInteger1.getAndIncrement()+"号");
+            teamHeaderRow2.createCell(ii.getAndIncrement()).setCellValue("评委" + atomicInteger1.getAndIncrement() + "号");
         });
         int i1 = int1.get();
         // 合并单元格并设置值
-        if(i1==5){
+        if (i1 == 5) {
             teamHeaderRow.createCell(5).setCellValue("选品方案得分(评委给分)");
-        }else {
+        } else {
             CellRangeAddress mergedRegion1 = new CellRangeAddress(0, 0, 5, i1); // 合并第一行的第5到第...列
             teamSheet.addMergedRegion(mergedRegion1);
             teamHeaderRow.createCell(5).setCellValue("选品方案得分(评委给分)");
@@ -1156,7 +1170,7 @@ public class SchedulesServiceImpl implements SchedulesService {
                         row.createCell(cellIndex).setCellValue(gradeString);
                     }
                 } else {
-                    row.createCell(j+2).setCellValue("无成绩");
+                    row.createCell(j + 2).setCellValue("无成绩");
                 }
             }
 //            for (int j = 0; j < 3; j++) {
@@ -1192,13 +1206,13 @@ public class SchedulesServiceImpl implements SchedulesService {
 //                    row.createCell(i.getAndIncrement()).setCellValue("无成绩");
 //                }
 //            }
-            AtomicInteger i= new AtomicInteger(5);
+            AtomicInteger i = new AtomicInteger(5);
             //评委作品评分
 //            int cc=i1-5;
             List<WorksGradeDO> worksGradeDOList1 = gg.getWorksGradeDOList();
 
 
-            if (worksGradeDOList1.size()>0) {
+            if (worksGradeDOList1.size() > 0) {
                 row.createCell(10).setCellValue(worksGradeDOList1.get(0).getName());
 
                 for (int j = 0; j < worksGradeDOList.size(); j++) {
@@ -1218,7 +1232,7 @@ public class SchedulesServiceImpl implements SchedulesService {
             }
             //选品评委得分
             row.createCell(ii.intValue()).setCellValue(String.valueOf(gg.getCount3()));
-            TeamMenbersDO teamMenbersDO=teamMenbersMapper.selectOne(TeamMenbersDO::getTid, gg.getId(),TeamMenbersDO::getType,1);
+            TeamMenbersDO teamMenbersDO = teamMenbersMapper.selectOne(TeamMenbersDO::getTid, gg.getId(), TeamMenbersDO::getType, 1);
             row.createCell(12).setCellValue(teamMenbersDO.getNickname());
             row.createCell(13).setCellValue(teamMenbersDO.getPhone());
         }
@@ -1243,7 +1257,8 @@ public class SchedulesServiceImpl implements SchedulesService {
         }
     }
 
-    public void writeDataToExcel1(List<getDetailRespVO> getDetailRespVOList, HttpServletResponse response) {
+    public void writeDataToExcel1(List<getDetailRespVO> getDetailRespVOList, HttpServletResponse
+            response) {
 //        Workbook workbook = new XSSFWorkbook();
 //        Sheet teamSheet = workbook.createSheet("团队详细分数");
 //        int rowNum = 0;
@@ -1375,7 +1390,7 @@ public class SchedulesServiceImpl implements SchedulesService {
             for (int j = 0; j < maxWorksGradeVO.getWorksGradeDOList().size(); j++) {
                 if (j < worksGradeDOList.size()) {
                     WorksGradeDO worksGradeDO = worksGradeDOList.get(j);
-                    row.createCell(3 + j).setCellValue(worksGradeDO.getGrade() != null ? worksGradeDO.getGrade().toString(): "无成绩");
+                    row.createCell(3 + j).setCellValue(worksGradeDO.getGrade() != null ? worksGradeDO.getGrade().toString() : "无成绩");
                 } else {
                     row.createCell(3 + j).setCellValue("无成绩"); // 填充空位
                 }

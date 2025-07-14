@@ -25,8 +25,8 @@ export interface FormFace {
   comments?: string;
 }
 
-export interface PageFace {  
-  pageNo: number;  
+export interface PageFace {
+  pageNo: number;
   pageSize: number;
   id?: number;
   workId?: number;

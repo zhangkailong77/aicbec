@@ -64,28 +64,37 @@ public class WorksServiceImpl implements WorksService {
 
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public Integer createWorks(WorksSaveReqVO createReqVO) {
         // 插入
         WorksDO works = BeanUtils.toBean(createReqVO, WorksDO.class);
         WorksPageReqVO reqVO = BeanUtils.toBean(createReqVO, WorksPageReqVO.class);
-        reqVO.setPageNo(1);reqVO.setPageSize(10);
+        reqVO.setPageNo(1);
+        reqVO.setPageSize(10);
+        // 查询作品是否存在
+        System.out.println("测试0：" + reqVO);
         PageResult<WorksDO> result = worksMapper.selectPage(reqVO);
+        System.out.println("测试1：" +  result);
         if (ObjectUtils.isEmpty(result.getList())) {
+            // 如果作品不存在就插入数据
             worksMapper.insert(works);
             //上传作品同时生成作品评分记录
             //获取所以评委
 
-            //step 4:根据当teamId获取竞赛信息
+            //step 4:根据当scheduleId获取竞赛信息
             QueryWrapper queryWrapper = new QueryWrapper();
             queryWrapper.like("id", works.getScheduleId());
             SchedulesDO schedulesDO = schedulesMapper.selectOne(queryWrapper);
+            System.out.println("测试1.1: " + schedulesDO);
             if (!ObjectUtils.isEmpty(schedulesDO)) {
                 //step 5:根据当SchedulesId获取评委信息
                 String juryIds = schedulesDO.getJuryIds();
                 Integer teamId = createReqVO.getTeamId();
+                System.out.println("测试1.2: " + juryIds);
                 if (!ObjectUtils.isEmpty(juryIds)) {
                     //根据赛事id和团队id获取评委分组
                     GroupDO groupDO = groupMapper.selectOne(new QueryWrapper<GroupDO>().eq("s_id", works.getScheduleId()).eq("deleted", 0).apply("FIND_IN_SET({0}, t_ids)", teamId));
+                    System.out.println("测试1.3: " + groupDO);
                     if (!ObjectUtils.isEmpty(groupDO.getJIds())) {
                         List<JuryDO> juryDOS = juryMapper.selectBatchIds(Arrays.asList(groupDO.getJIds().split(",")));
                         juryDOS.stream().forEach(f -> {
@@ -102,21 +111,21 @@ public class WorksServiceImpl implements WorksService {
                     }
                 }
             }
-        //上传作品同时生成成绩记录
-        QueryWrapper ScoreDOWrapper=new QueryWrapper();
-        ScoreDOWrapper.eq("schedule_id",createReqVO.getScheduleId());
-        ScoreDOWrapper.eq("team_id",createReqVO.getTeamId());
-        List<ScoreDO> list = scoreMapper.selectList(ScoreDOWrapper);
-        if (ObjectUtils.isEmpty(list)){
             //上传作品同时生成成绩记录
-            ScoreDO scoreDO=new ScoreDO();
-            scoreDO.setTeamId(Long.valueOf(createReqVO.getTeamId()));
-            scoreDO.setScheduleId(createReqVO.getScheduleId());
-            scoreMapper.insert(scoreDO);
-        }
+            QueryWrapper ScoreDOWrapper=new QueryWrapper();
+            ScoreDOWrapper.eq("schedule_id",createReqVO.getScheduleId());
+            ScoreDOWrapper.eq("team_id",createReqVO.getTeamId());
+            List<ScoreDO> list = scoreMapper.selectList(ScoreDOWrapper);
+            if (ObjectUtils.isEmpty(list)){
+                //上传作品同时生成成绩记录
+                ScoreDO scoreDO=new ScoreDO();
+                scoreDO.setTeamId(Long.valueOf(createReqVO.getTeamId()));
+                scoreDO.setScheduleId(createReqVO.getScheduleId());
+                scoreMapper.insert(scoreDO);
+            }
 
-        // 返回
-        return works.getId();
+            // 返回
+            return works.getId();
         }
         return null;
     }

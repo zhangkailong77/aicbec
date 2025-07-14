@@ -180,94 +180,128 @@ public class WorksGradeServiceImpl implements WorksGradeService {
         //过滤一下没有完赛的团队的作品
         Integer scheduleId = pageReqVO.getScheduleId();
         SchedulesDO schedulesDOS = schedulesMapper.selectOne("id", scheduleId);
+        System.out.println("schedulesDOS: " + schedulesDOS);
         List<String> teamIdList = Arrays.asList(schedulesDOS.getTeamIds().split(","));
         //先去查询所有团队的平台操作是否完赛
-        List<PlatformScoreDO> platformScoreDOS = platformScoreMapper.selectList(new QueryWrapper<PlatformScoreDO>().eq("schedule_id", scheduleId).eq("status", 1).in("team_id", teamIdList));
-        if (schedulesDOS.getType()==1){
+        // List<PlatformScoreDO> platformScoreDOS = platformScoreMapper.selectList(new QueryWrapper<PlatformScoreDO>().eq("schedule_id", scheduleId).eq("status", 1).in("team_id", teamIdList));
+        // System.out.println("platformScoreDOS: " + platformScoreDOS);
 
-            Set<Integer> plateSet=platformScoreDOS.stream().map(PlatformScoreDO::getTeamId).collect(Collectors.toSet());
-            List<WorksDO> worksPdf = worksMapper.selectList(new QueryWrapper<WorksDO>().eq("schedule_id", scheduleId).eq("status", 1).eq("type",1).in("team_id", teamIdList));
-            if (!ObjectUtils.isEmpty(worksPdf)){
-                Set<Integer> result=new HashSet<>();
-                Set<Integer> worksPdfSet=worksPdf.stream().map(WorksDO::getTeamId).collect(Collectors.toSet());
-                result.clear();
-                worksPdfSet.forEach(o->{
-                    if (plateSet.contains(o)){
-                        result.add(o);
-                    }
-                });
-                List<WorksDO> worksDOList = worksMapper.selectList("schedule_id", scheduleId);
-                if (!ObjectUtils.isEmpty(worksDOList)){
-                    QueryWrapper queryWrapper=new QueryWrapper();
-                    queryWrapper.in("team_id",result);
-                    queryWrapper.in("jury_id",pageReqVO.getJuryId());
-//                    if (!ObjectUtils.isEmpty(pageReqVO.getType())){
-//                        queryWrapper.eq("type",pageReqVO.getType());
-//                    }
-                    if (schedulesDOS.getType()==1){
-                        queryWrapper.eq("type",1);
-                    }
-                    queryWrapper.in("work_id",worksDOList.stream().map(WorksDO::getId).collect(Collectors.toList()));
-                    PageParam param=new PageParam();
-                    param.setPageNo(pageReqVO.getPageNo());
-                    param.setPageSize(pageReqVO.getPageSize());
-                    return  worksGradeMapper.selectPage(param,queryWrapper);
+        // 显示所有作品列表
+        // Set<Integer> plateSet=platformScoreDOS.stream().map(PlatformScoreDO::getTeamId).collect(Collectors.toSet());
+        // List<WorksDO> worksPdf = worksMapper.selectList(new QueryWrapper<WorksDO>().eq("schedule_id", scheduleId).eq("status", 1).eq("type",schedulesDOS.getType()).in("team_id", teamIdList));
+        List<WorksDO> worksPdf = worksMapper.selectList(new QueryWrapper<WorksDO>().eq("schedule_id", scheduleId).eq("status", 1).in("team_id", teamIdList));
+        System.out.println("worksPdf: " + worksPdf);
+        if (!ObjectUtils.isEmpty(worksPdf)){
+            // Set<Integer> result=new HashSet<>();
+            // Set<Integer> worksPdfSet=worksPdf.stream().map(WorksDO::getTeamId).collect(Collectors.toSet());
+            // result.clear();
+            // worksPdfSet.forEach(o->{
+            //     if (plateSet.contains(o)){
+            //         result.add(o);
+            //     }
+            // });
+            List<WorksDO> worksDOList = worksMapper.selectList("schedule_id", scheduleId);
+            if (!ObjectUtils.isEmpty(worksDOList)){
+                QueryWrapper queryWrapper=new QueryWrapper();
+                // queryWrapper.in("team_id",result);
+                queryWrapper.in("team_id",teamIdList);
+                queryWrapper.in("jury_id",pageReqVO.getJuryId());
+                if (!ObjectUtils.isEmpty(pageReqVO.getType())){
+                    queryWrapper.eq("type",pageReqVO.getType());
                 }
-            }
-
-
-        }
-        if (!ObjectUtils.isEmpty(platformScoreDOS)){
-            Set<Integer> plateSet=platformScoreDOS.stream().map(PlatformScoreDO::getTeamId).collect(Collectors.toSet());
-            //直播作品
-            List<WorksDO> worksDOS = worksMapper.selectList(new QueryWrapper<WorksDO>().eq("schedule_id", scheduleId).eq("status", 1).eq("type",0).in("team_id", teamIdList));
-            if ((!ObjectUtils.isEmpty(worksDOS) && !ObjectUtils.isEmpty(platformScoreDOS)) ){
-                Set<Integer> worksSet=worksDOS.stream().map(WorksDO::getTeamId).collect(Collectors.toSet());
-                Set<Integer> resultTeamIds=new HashSet<>();
-                Set<Integer> result=new HashSet<>();
-                worksSet.forEach(o->{
-                    if (plateSet.contains(o)){
-                        resultTeamIds.add(o);
-                        result.add(o);
-                    }
-                });
-                //如果是决赛单独判断一下
-                if (schedulesDOS.getType()==1){
-                    List<WorksDO> worksPdf = worksMapper.selectList(new QueryWrapper<WorksDO>().eq("schedule_id", scheduleId).eq("status", 1).eq("type",1).in("team_id", teamIdList));
-                    if (!ObjectUtils.isEmpty(worksPdf)){
-                        Set<Integer> worksPdfSet=worksPdf.stream().map(WorksDO::getTeamId).collect(Collectors.toSet());
-                        result.clear();
-                        worksPdfSet.forEach(o->{
-                            if (resultTeamIds.contains(o)){
-                                result.add(o);
-                            }
-                        });
-                    }
-
-                }
-
-                //查询竞赛id的所以workId
-                List<WorksDO> worksDOList = worksMapper.selectList("schedule_id", scheduleId);
-                if (!ObjectUtils.isEmpty(worksDOList)){
-                    QueryWrapper queryWrapper=new QueryWrapper();
-                    queryWrapper.in("team_id",result);
-//                    queryWrapper.in("jury_id",pageReqVO.getJuryId());
-//                    if (!ObjectUtils.isEmpty(pageReqVO.getType())){
-//                        queryWrapper.eq("type",pageReqVO.getType());
-//                    }
-                    if (schedulesDOS.getType()==1){
-                        queryWrapper.eq("type",1);
-                    }
-                    queryWrapper.in("work_id",worksDOList.stream().map(WorksDO::getId).collect(Collectors.toList()));
-                    PageParam param=new PageParam();
-                    param.setPageNo(pageReqVO.getPageNo());
-                    param.setPageSize(pageReqVO.getPageSize());
-                    return  worksGradeMapper.selectPage(param,queryWrapper);
-                }
-
-
+                // if (schedulesDOS.getType()==1){
+                //     queryWrapper.eq("type",1);
+                // }
+                queryWrapper.in("work_id",worksDOList.stream().map(WorksDO::getId).collect(Collectors.toList()));
+                PageParam param=new PageParam();
+                param.setPageNo(pageReqVO.getPageNo());
+                param.setPageSize(pageReqVO.getPageSize());
+                return  worksGradeMapper.selectPage(param,queryWrapper);
             }
         }
+        // if (schedulesDOS.getType()==1){
+        //
+        //     Set<Integer> plateSet=platformScoreDOS.stream().map(PlatformScoreDO::getTeamId).collect(Collectors.toSet());
+        //     List<WorksDO> worksPdf = worksMapper.selectList(new QueryWrapper<WorksDO>().eq("schedule_id", scheduleId).eq("status", 1).eq("type",1).in("team_id", teamIdList));
+        //     if (!ObjectUtils.isEmpty(worksPdf)){
+        //         Set<Integer> result=new HashSet<>();
+        //         Set<Integer> worksPdfSet=worksPdf.stream().map(WorksDO::getTeamId).collect(Collectors.toSet());
+        //         result.clear();
+        //         worksPdfSet.forEach(o->{
+        //             if (plateSet.contains(o)){
+        //                 result.add(o);
+        //             }
+        //         });
+        //         List<WorksDO> worksDOList = worksMapper.selectList("schedule_id", scheduleId);
+        //         if (!ObjectUtils.isEmpty(worksDOList)){
+        //             QueryWrapper queryWrapper=new QueryWrapper();
+        //             queryWrapper.in("team_id",result);
+        //             queryWrapper.in("jury_id",pageReqVO.getJuryId());
+        //            if (!ObjectUtils.isEmpty(pageReqVO.getType())){
+        //                queryWrapper.eq("type",pageReqVO.getType());
+        //            }
+        //             // if (schedulesDOS.getType()==1){
+        //             //     queryWrapper.eq("type",1);
+        //             // }
+        //             queryWrapper.in("work_id",worksDOList.stream().map(WorksDO::getId).collect(Collectors.toList()));
+        //             PageParam param=new PageParam();
+        //             param.setPageNo(pageReqVO.getPageNo());
+        //             param.setPageSize(pageReqVO.getPageSize());
+        //             return  worksGradeMapper.selectPage(param,queryWrapper);
+        //         }
+        //     }
+        // }
+        // if (!ObjectUtils.isEmpty(platformScoreDOS)){
+        //     Set<Integer> plateSet=platformScoreDOS.stream().map(PlatformScoreDO::getTeamId).collect(Collectors.toSet());
+        //     //直播作品
+        //     List<WorksDO> worksDOS = worksMapper.selectList(new QueryWrapper<WorksDO>().eq("schedule_id", scheduleId).eq("status", 1).eq("type",0).in("team_id", teamIdList));
+        //     if ((!ObjectUtils.isEmpty(worksDOS) && !ObjectUtils.isEmpty(platformScoreDOS)) ){
+        //         Set<Integer> worksSet=worksDOS.stream().map(WorksDO::getTeamId).collect(Collectors.toSet());
+        //         Set<Integer> resultTeamIds=new HashSet<>();
+        //         Set<Integer> result=new HashSet<>();
+        //         worksSet.forEach(o->{
+        //             if (plateSet.contains(o)){
+        //                 resultTeamIds.add(o);
+        //                 result.add(o);
+        //             }
+        //         });
+        //         //如果是决赛单独判断一下
+        //         if (schedulesDOS.getType()==1){
+        //             List<WorksDO> worksPdf = worksMapper.selectList(new QueryWrapper<WorksDO>().eq("schedule_id", scheduleId).eq("status", 1).eq("type",1).in("team_id", teamIdList));
+        //             if (!ObjectUtils.isEmpty(worksPdf)){
+        //                 Set<Integer> worksPdfSet=worksPdf.stream().map(WorksDO::getTeamId).collect(Collectors.toSet());
+        //                 result.clear();
+        //                 worksPdfSet.forEach(o->{
+        //                     if (resultTeamIds.contains(o)){
+        //                         result.add(o);
+        //                     }
+        //                 });
+        //             }
+        //
+        //         }
+        //
+        //         //查询竞赛id的所以workId
+        //         List<WorksDO> worksDOList = worksMapper.selectList("schedule_id", scheduleId);
+        //         if (!ObjectUtils.isEmpty(worksDOList)){
+        //             QueryWrapper queryWrapper=new QueryWrapper();
+        //             queryWrapper.in("team_id",result);
+        //            queryWrapper.in("jury_id",pageReqVO.getJuryId());
+        //            if (!ObjectUtils.isEmpty(pageReqVO.getType())){
+        //                queryWrapper.eq("type",pageReqVO.getType());
+        //            }
+        //             // if (schedulesDOS.getType()==1){
+        //             //     queryWrapper.eq("type",1);
+        //             // }
+        //             queryWrapper.in("work_id",worksDOList.stream().map(WorksDO::getId).collect(Collectors.toList()));
+        //             PageParam param=new PageParam();
+        //             param.setPageNo(pageReqVO.getPageNo());
+        //             param.setPageSize(pageReqVO.getPageSize());
+        //             return  worksGradeMapper.selectPage(param,queryWrapper);
+        //         }
+        //
+        //
+        //     }
+        // }
 
       return  null;
     }

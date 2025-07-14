@@ -22,6 +22,7 @@ public interface WorksMapper extends BaseMapperX<WorksDO> {
                 .likeIfPresent(WorksDO::getName, reqVO.getName())
                 .eqIfPresent(WorksDO::getUrl, reqVO.getUrl())
                 .eqIfPresent(WorksDO::getTeamId, reqVO.getTeamId())
+                .eqIfPresent(WorksDO::getType, reqVO.getType())
                 .betweenIfPresent(WorksDO::getCreateTime, reqVO.getCreateTime())
                 .orderByDesc(WorksDO::getId));
     }
