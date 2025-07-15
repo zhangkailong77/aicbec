@@ -150,8 +150,8 @@ import b2bImg from "@/assets/imgs/contestant/competition_img4.png";
 import expressImg from "@/assets/imgs/contestant/competition_img3.png";
 import amazonImg from "@/assets/imgs/contestant/competition_img1.png";
 import tiktokImg from "@/assets/imgs/contestant/competition_img2.png";
-import pdfImg from "@/assets/imgs/contestant/competition_img5.png";
-import videokImg from "@/assets/imgs/contestant/competition_img6.png";
+// import pdfImg from "@/assets/imgs/contestant/competition_img5.png";
+// import videokImg from "@/assets/imgs/contestant/competition_img6.png";
 import ozonImg from '@/assets/imgs/contestant/test_img8.png'
 
 // AI 竞赛图片
@@ -164,8 +164,8 @@ import ai_video_1 from '@/assets/imgs/contestant/ai_video_1.png'
 
 
 import { ref } from "vue";
-import { ElMessage, UploadProps } from "element-plus";
-import { uploadImgs, sellerInfoGet } from "@/api/B2B/attestation/index";
+import { ElMessage, UploadProps, ElLoading } from "element-plus";
+import {  sellerInfoGet } from "@/api/B2B/attestation/index";
 const submitted = ref(false);
 const scheduleOver = ref(true);
 
@@ -271,7 +271,7 @@ const competitionList_type3 = ref([
     img: ai_pdf,
     tag: "not",
     type: 0,
-    fileType: ".png",
+    fileType: ".pdf",
     btnText: "",
     color: "red",
     progress: 0,
@@ -293,7 +293,6 @@ const competitionList_type3 = ref([
 
 
 const endData = ref("");
-const progess = ref(0);
 const endTimes = ref("");
 const colors = [
   {
@@ -334,18 +333,7 @@ const submit = () => {
     ElMessage.error("请完成所有竞赛单元");
     return;
   }
-
-  // ElMessageBox.confirm('是否确定完赛?', '提示', {
-  //   confirmButtonText: '确认提交',
-  //   cancelButtonText: '取消',
-  //   type: 'warning'
-  // }).then(() => {
-  //   submitted.value = true
-  //   ElMessage.success('完赛成功')
-  // }).catch(() => {
-  //   ElMessage.info('已取消完赛')
-  // })
-
+  // 打开完赛弹窗
   dialogVisible.value = true;
 };
 
@@ -427,7 +415,6 @@ async function getTeamInfo() {
   }
 }
 
-const nowLoading = ref(false);
 const handleChange: UploadProps["onChange"] = async (uploadFile, item: any) => {
   item.progress = 0;
   const fileType = uploadFile.raw?.type;
@@ -435,11 +422,7 @@ const handleChange: UploadProps["onChange"] = async (uploadFile, item: any) => {
   //   ElMessage.error("仅支持mp4格式的文件");
   //   return;
   // }
-  // 限制文件大小50M
-  if (uploadFile?.raw?.size > 50 * 1024 * 1024) {
-    ElMessage.error("文件大小不能超过50M");
-    return;
-  }
+
 
   if (item.loading) {
     ElMessage.info("正在上传,请稍后...");
@@ -490,7 +473,6 @@ const handleChange: UploadProps["onChange"] = async (uploadFile, item: any) => {
 };
 
 const handleChangeUpdate: UploadProps["onChange"] = async (uploadFile, item: any) => {
-  console.log('上传了')
   item.progress = 0;
   // 限制文件大小50M
   if (uploadFile && uploadFile.raw && uploadFile.raw.size > 50 * 1024 * 1024) {
@@ -498,11 +480,11 @@ const handleChangeUpdate: UploadProps["onChange"] = async (uploadFile, item: any
     return;
   }
   // 限制文件格式为PDF
-  // const fileType = uploadFile.raw?.type;
-  // if (fileType !== "video/mp4") {
-  //   ElMessage.error("仅支持Mp4格式的文件");
-  //   return;
-  // }
+  const fileType = uploadFile.raw?.type;
+  if (fileType !== item.fileType) {
+    ElMessage.error("仅支持" + item.fileType + "格式的文件");
+    return;
+  }
   let fName = uploadFile.name.split(".")[0];
   item.fileName = fName;
 

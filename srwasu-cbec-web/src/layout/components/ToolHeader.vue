@@ -27,7 +27,7 @@ const hamburger = computed(() => appStore.getHamburger)
 const screenfull = computed(() => appStore.getScreenfull)
 
 // 搜索图片
-const search = computed(() => appStore.search)
+const search = computed(() => false) // 隐藏搜索图标
 
 // 尺寸图标
 const size = computed(() => appStore.getSize)
@@ -39,7 +39,7 @@ const layout = computed(() => appStore.getLayout)
 const locale = computed(() => appStore.getLocale)
 
 // 消息图标
-const message = computed(() => appStore.getMessage)
+const message = computed(() => false) // 隐藏通知图标
 
 export default defineComponent({
   name: 'ToolHeader',
