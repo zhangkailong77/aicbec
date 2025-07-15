@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
  */
 @Data
 @Schema(description = " 竞赛管理后台 - 社会赛道队伍审核 Response VO")
-public class SocialTrackReviewRespVO {
+public class SocialTrackReviewReqVO {
     @Schema(description = "id", requiredMode = Schema.RequiredMode.REQUIRED, example = "1024")
     private Long id;
     @Schema(description = "审核状态", requiredMode = Schema.RequiredMode.REQUIRED, example = "0未审核, 1通过, 2拒绝")

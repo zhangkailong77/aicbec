@@ -3,8 +3,8 @@
 <mapper namespace="com.srwasu.module.race.dal.mysql.tracks.TracksMapper">
     <!-- 社会通道 -->
     <insert id="insertSocialTrack">
-        INSERT INTO race_tracks_social (company_name, project_name, country, project_leader, phone, registration_form_url, certificate_url, create_time, update_time, status)
-        VALUES (#{companyName}, #{projectName}, #{country}, #{projectLeader}, #{phone}, #{registrationFormUrl}, #{certificateUrl}, #{createTime}, #{updateTime}, #{status})
+        INSERT INTO race_tracks_social (company_name, project_name, country, project_leader, phone, email, registration_form_url, certificate_url, create_time, update_time, status)
+        VALUES (#{companyName}, #{projectName}, #{country}, #{projectLeader}, #{phone}, #{email}, #{registrationFormUrl}, #{certificateUrl}, #{createTime}, #{updateTime}, #{status})
     </insert>
 
     <delete id="deleteSocialTrackById">
@@ -25,6 +25,7 @@
             country    = #{country},
             project_leader   = #{projectLeader},
             phone            = #{phone},
+            email            = #{email},
             registration_form_url = #{registrationFormUrl},
             certificate_url  = #{certificateUrl},
             update_time      = #{updateTime},
@@ -105,8 +106,8 @@
 
     <!--院校通道-->
     <insert id="insertSchoolTrack">
-        INSERT INTO race_tracks_school (school_name, school_leader_name, school_leader_office, phone, registration_form_url, certificate_url, update_time, status, country, create_time)
-        VALUES (#{schoolName}, #{schoolLeaderName}, #{schoolLeaderOffice}, #{phone}, #{registrationFormUrl}, #{certificateUrl}, #{updateTime}, #{status}, #{country}, #{createTime})
+        INSERT INTO race_tracks_school (school_name, school_leader_name, school_leader_office, phone, email, registration_form_url, certificate_url, update_time, status, country, create_time)
+        VALUES (#{schoolName}, #{schoolLeaderName}, #{schoolLeaderOffice}, #{phone}, #{email}, #{registrationFormUrl}, #{certificateUrl}, #{updateTime}, #{status}, #{country}, #{createTime})
     </insert>
 
     <delete id="deleteSchoolTrackById">
@@ -126,6 +127,7 @@
             school_leader_name   = #{schoolLeaderName},
             school_leader_office = #{schoolLeaderOffice},
             phone                = #{phone},
+            email               = #{email},
             registration_form_url = #{registrationFormUrl},
             certificate_url      = #{certificateUrl},
             update_time          = #{updateTime},

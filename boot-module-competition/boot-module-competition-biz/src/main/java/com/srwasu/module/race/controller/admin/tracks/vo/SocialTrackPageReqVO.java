@@ -29,6 +29,8 @@ public class SocialTrackPageReqVO extends PageParam {
     private String country;
     @Schema(description = "手机号码", example = "13888888888")
     private String phone;
+    @Schema(description = "邮箱", example = "xx@xx.com")
+    private String email;
     @Schema(description = "审核状态", example = "0未审核, 1通过, 2拒绝")
     private Integer status;
     @Schema(description = "开始时间", example = "2022-01-01 00:00:00", pattern = "yyyy-MM-dd HH:mm:ss")

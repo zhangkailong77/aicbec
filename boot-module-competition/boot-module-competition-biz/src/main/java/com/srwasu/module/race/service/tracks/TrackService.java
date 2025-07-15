@@ -4,7 +4,6 @@ package com.srwasu.module.race.service.tracks;
 import com.srwasu.framework.common.pojo.PageResult;
 import com.srwasu.module.race.controller.admin.tracks.vo.*;
 
-import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
 import java.io.IOException;
 
@@ -56,7 +55,7 @@ public interface TrackService {
      * @param socialTrackReviewRespVO
      * @return
      */
-    Boolean reviewSocialTrack(SocialTrackReviewRespVO socialTrackReviewRespVO);
+    Boolean reviewSocialTrack(SocialTrackReviewReqVO socialTrackReviewRespVO);
 
     /**
      * * 导出社会赛道团队

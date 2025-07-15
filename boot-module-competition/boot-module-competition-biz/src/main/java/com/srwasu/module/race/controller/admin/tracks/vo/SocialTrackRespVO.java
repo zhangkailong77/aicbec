@@ -25,6 +25,8 @@ public class SocialTrackRespVO {
     private String country;
     @Schema(description = "电话")
     private String phone;
+    @Schema(description = "邮箱")
+    private String email;
     @Schema(description = "报名表链接")
     private String registrationFormUrl;
     @Schema(description = "证书链接")

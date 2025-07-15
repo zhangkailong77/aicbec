@@ -17,6 +17,7 @@ public class SchoolTracksDO {
     private String schoolLeaderOffice;
     private String country;
     private String phone;
+    private String email;
     private String registrationFormUrl;
     private String certificateUrl;
     private LocalDateTime createTime;

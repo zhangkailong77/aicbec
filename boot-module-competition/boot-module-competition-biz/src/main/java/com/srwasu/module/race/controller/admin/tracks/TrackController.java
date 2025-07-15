@@ -2,7 +2,6 @@ package com.srwasu.module.race.controller.admin.tracks;
 
 import com.srwasu.framework.common.pojo.CommonResult;
 import com.srwasu.framework.common.pojo.PageResult;
-import com.srwasu.framework.operatelog.core.annotations.NoOperateLog;
 import com.srwasu.module.race.controller.admin.tracks.vo.*;
 import com.srwasu.module.race.service.tracks.TrackService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -15,9 +14,6 @@ import org.springframework.web.bind.annotation.*;
 import javax.annotation.security.PermitAll;
 import javax.validation.Valid;
 
-
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 import static com.srwasu.framework.common.pojo.CommonResult.success;
 
@@ -80,7 +76,7 @@ public class TrackController {
     @Operation(summary = "审核社会赛道队伍")
     @PermitAll
     @Parameter()
-    public CommonResult<Boolean> reviewSocialTrack(@Valid @RequestBody SocialTrackReviewRespVO reviewRespVO) {
+    public CommonResult<Boolean> reviewSocialTrack(@Valid @RequestBody SocialTrackReviewReqVO reviewRespVO) {
         trackService.reviewSocialTrack(reviewRespVO);
         return CommonResult.success(true);
     }

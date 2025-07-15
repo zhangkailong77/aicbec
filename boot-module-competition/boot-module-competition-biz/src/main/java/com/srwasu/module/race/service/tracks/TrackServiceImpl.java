@@ -5,15 +5,11 @@ import com.srwasu.module.race.controller.admin.tracks.vo.*;
 import com.srwasu.module.race.dal.dataobject.tracks.SchoolTracksDO;
 import com.srwasu.module.race.dal.dataobject.tracks.SocialTracksDO;
 import com.srwasu.module.race.dal.mysql.tracks.TracksMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import javax.annotation.Resource;
-import javax.servlet.ServletOutputStream;
-import javax.servlet.http.HttpServletResponse;
-import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -41,6 +37,10 @@ public class TrackServiceImpl implements TrackService {
             throw exception(PHONE_CAN_NOT); // 手机号无效
         }
 
+        if (!isValidEmail(createReqVO.getEmail())) {
+            throw exception(EMAIL_CAN_NOT); // 邮箱无效
+        }
+
         SocialTracksDO existing = tracksMapper.selectSocialByPhone(createReqVO.getPhone());
         if (existing != null) {
             throw exception(PHONE_IS_EXISTS);
@@ -52,6 +52,7 @@ public class TrackServiceImpl implements TrackService {
         socialTracksDO.setCountry(createReqVO.getCountry());
         socialTracksDO.setProjectLeader(createReqVO.getProjectLeader());
         socialTracksDO.setPhone(createReqVO.getPhone());
+        socialTracksDO.setEmail(createReqVO.getEmail());
         socialTracksDO.setRegistrationFormUrl(createReqVO.getRegistrationFormUrl());
         socialTracksDO.setCertificateUrl(createReqVO.getCertificateUrl());
         socialTracksDO.setStatus(0);
@@ -71,6 +72,7 @@ public class TrackServiceImpl implements TrackService {
         socialTracksDO.setCountry(updateReqVO.getCountry());
         socialTracksDO.setProjectLeader(updateReqVO.getProjectLeader());
         socialTracksDO.setPhone(updateReqVO.getPhone());
+        socialTracksDO.setEmail(updateReqVO.getEmail());
         socialTracksDO.setRegistrationFormUrl(updateReqVO.getRegistrationFormUrl());
         socialTracksDO.setCertificateUrl(updateReqVO.getCertificateUrl());
         socialTracksDO.setStatus(updateReqVO.getStatus());
@@ -108,7 +110,7 @@ public class TrackServiceImpl implements TrackService {
     }
 
     @Override
-    public Boolean reviewSocialTrack(SocialTrackReviewRespVO reviewRespVO) {
+    public Boolean reviewSocialTrack(SocialTrackReviewReqVO reviewRespVO) {
         SocialTracksDO socialTracksDO = tracksMapper.selectSocialTrackById(reviewRespVO.getId());
         if (socialTracksDO == null) {
             throw exception(TEAMS_NOT_EXISTS);
@@ -125,6 +127,10 @@ public class TrackServiceImpl implements TrackService {
             throw exception(PHONE_CAN_NOT); // 手机号无效
         }
 
+        if (!isValidEmail(createReqVO.getEmail())) {
+            throw exception(EMAIL_CAN_NOT); // 邮箱无效
+        }
+
         SchoolTracksDO existing = tracksMapper.selectSchoolByPhone(createReqVO.getPhone());
         if (existing != null) {
             throw exception(PHONE_IS_EXISTS);
@@ -135,6 +141,7 @@ public class TrackServiceImpl implements TrackService {
         schoolTracksDO.setSchoolLeaderOffice(createReqVO.getSchoolLeaderOffice());
         schoolTracksDO.setCountry(createReqVO.getCountry());
         schoolTracksDO.setPhone(createReqVO.getPhone());
+        schoolTracksDO.setEmail(createReqVO.getEmail());
         schoolTracksDO.setRegistrationFormUrl(createReqVO.getRegistrationFormUrl());
         schoolTracksDO.setCertificateUrl(createReqVO.getCertificateUrl());
         schoolTracksDO.setStatus(0);
@@ -154,6 +161,7 @@ public class TrackServiceImpl implements TrackService {
         schoolTracksDO.setSchoolLeaderOffice(updateReqVO.getSchoolLeaderOffice());
         schoolTracksDO.setCountry(updateReqVO.getCountry());
         schoolTracksDO.setPhone(updateReqVO.getPhone());
+        schoolTracksDO.setEmail(updateReqVO.getEmail());
         schoolTracksDO.setRegistrationFormUrl(updateReqVO.getRegistrationFormUrl());
         schoolTracksDO.setCertificateUrl(updateReqVO.getCertificateUrl());
         schoolTracksDO.setStatus(updateReqVO.getStatus());
@@ -212,6 +220,7 @@ public class TrackServiceImpl implements TrackService {
         respVO.setCountry(socialTracksDO.getCountry());
         respVO.setProjectLeader(socialTracksDO.getProjectLeader());
         respVO.setPhone(socialTracksDO.getPhone());
+        respVO.setEmail(socialTracksDO.getEmail());
         respVO.setRegistrationFormUrl(socialTracksDO.getRegistrationFormUrl());
         respVO.setCertificateUrl(socialTracksDO.getCertificateUrl());
         respVO.setUpdateTime(socialTracksDO.getUpdateTime());
@@ -230,6 +239,7 @@ public class TrackServiceImpl implements TrackService {
         respVO.setSchoolLeaderOffice(schoolTracksDO.getSchoolLeaderOffice());
         respVO.setCountry(schoolTracksDO.getCountry());
         respVO.setPhone(schoolTracksDO.getPhone());
+        respVO.setEmail(schoolTracksDO.getEmail());
         respVO.setRegistrationFormUrl(schoolTracksDO.getRegistrationFormUrl());
         respVO.setCertificateUrl(schoolTracksDO.getCertificateUrl());
         respVO.setUpdateTime(schoolTracksDO.getUpdateTime());
@@ -245,5 +255,11 @@ public class TrackServiceImpl implements TrackService {
         String regex1 = "^1[3456789]\\d{9}$";
 
         return phone.matches(regex) && phone.matches(regex1);
+    }
+
+    public boolean isValidEmail(String email) {
+        // 正则表达式匹配邮箱格式
+        String regex = "^[a-zA-Z0-9_-]+@[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+)+$";
+        return email.matches(regex);
     }
 }

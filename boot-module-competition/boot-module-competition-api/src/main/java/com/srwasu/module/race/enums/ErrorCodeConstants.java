@@ -33,6 +33,7 @@ public interface ErrorCodeConstants {
     ErrorCode PHONE_CAN_NOT = new ErrorCode( 2_032_000_099, " 存在手机号格式不正确，请检查！");
     ErrorCode PHONE_IS_EXISTS = new ErrorCode( 2_032_000_199, " 用户手机号已存在！");
     ErrorCode TAMS_NOT_ONE = new ErrorCode( 2_032_000_088, " 请查看队长是否唯一，一个团队只有一个队长！");
+    ErrorCode EMAIL_CAN_NOT = new ErrorCode( 2_032_000_099, " 存在邮箱格式不正确，请检查！");
     /**
      * 系统中指导教师信息不存在
      */

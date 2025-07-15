@@ -19,6 +19,8 @@ public class SocialTrackSaveReqVO {
     private String projectLeader;
     @Schema(description = "项目负责人电话")
     private String phone;
+    @Schema(description = "邮箱")
+    private String email;
     @Schema(description = "国家", example = "CN")
     private String country;
     @Schema(description = "报名表链接")
