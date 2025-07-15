@@ -1,41 +1,43 @@
 <script setup>
-import { computed } from 'vue';
-import { useI18n } from 'vue-i18n';
-import { RouterLink, RouterView } from 'vue-router'; // Import RouterLink
-import AuroraBackground from './components/AuroraBackground.vue';
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { RouterView } from 'vue-router' // 移除 RouterLink 导入
+import AuroraBackground from './components/AuroraBackground.vue'
 // import LanguageSwitcher from './components/LanguageSwitcher.vue';
-import { User } from '@element-plus/icons-vue';
+import { User } from '@element-plus/icons-vue'
 
-const { t } = useI18n();
-const adminTooltipText = computed(() => t('home.admin_tooltip'));
+const { t } = useI18n()
+const { locale } = useI18n()
+const adminTooltipText = computed(() => t('home.admin_tooltip'))
+
+// 添加重定向函数
+const handleAdminRedirect = () => {
+  window.location.href = 'http://localhost:6002/login?redirect=/index&locale=' + locale.value
+}
 </script>
 
 <template>
   <AuroraBackground :radialGradient="true">
-    
     <div class="global-ui-container">
       <!-- 语言切换器 -->
       <!-- <LanguageSwitcher /> -->
 
-      <!-- MODIFIED: Changed to RouterLink and bound to the correct route -->
-      <RouterLink 
-        :to="{ path: '/', query: { login: 'admin' } }"
-        class="admin-entry-btn" 
-        :data-tooltip="adminTooltipText"
-      >
+      <!-- MODIFIED: Changed to button with click handler for redirect -->
+      <button @click="handleAdminRedirect" class="admin-entry-btn" :data-tooltip="adminTooltipText">
         <el-icon><User /></el-icon>
-      </RouterLink>
+      </button>
     </div>
 
     <router-view />
   </AuroraBackground>
-  
+
   <!-- <div class="bottom">闽ICP备2023022185号 版权所有@颜值立方</div> -->
 </template>
 
 <style lang="scss">
 /* 全局样式，确保只有一个滚动条 */
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   height: 100%;
@@ -78,20 +80,20 @@ html {
 }
 
 .admin-entry-btn {
-  position: relative; 
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
-  
+
   background-color: rgba(0, 0, 0, 0.8);
   color: #fff;
   border-radius: 50%;
   text-decoration: none;
-  
+
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 
   .el-icon {
     font-size: 20px;
@@ -100,7 +102,7 @@ html {
   &:hover {
     background-color: #000;
     transform: scale(1.1);
-    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
   }
 }
 
@@ -121,7 +123,7 @@ html {
   color: #fff;
   text-align: center;
   z-index: 10;
-  
+
   background: rgba(40, 40, 40, 0.35);
   border-radius: 8px;
   backdrop-filter: blur(8px) saturate(180%);

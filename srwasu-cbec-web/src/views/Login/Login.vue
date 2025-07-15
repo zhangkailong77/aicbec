@@ -9,62 +9,36 @@
 
 <template>
   <div class="page">
+    <div class="language-switcher-container">
+      <LanguageSwitcher @language-change="handleLanguageChange" />
+    </div>
     <div class="content">
-      <div class="content-left">
-        <div class="flex-center">
-          <!-- <img width="120px" height="120px" src="@/assets/imgs/logo4.png" />
-          <img  width="120px" height="120px" src="@/assets/imgs/login-logo4.png" />
-          <img width="120px" height="120px" src="@/assets/imgs/login-logo3.png" /> -->
-        </div>
-        <div class="mt-80px">
-          <!-- <h1>全国高校商业精英挑战赛</h1>
-          <h1>国际贸易竞赛跨境电商赛道</h1> -->
-          <h1></h1>
-        </div>
-        <div class="flex-bet mt-200px">
-          <div>
-            <div>
-              <!-- <p>主办单位:</p>
-              <p>中国国际贸易促进委员会商业行业委员会</p>
-              <p>中国国际商会商业行业商会</p>
-              <p>中国商业经济学会</p> -->
-            </div>
-            <div class="mt-25px">
-              <!-- <p>承办单位:</p>
-              <p>中国国际贸易促进委员会商业行业委员会</p>
-              <p>颜值立方（厦门)产教融合科技集团有限责任公司</p> -->
-            </div>
-          </div>
-          <div>
-            <div>
-              <!-- <p>技术支持单位:</p>
-              <p>颜值立方（厦门)产教融合科技集团有限责任公司</p> -->
-            </div>
-            <div class="mt-25px">
-              <!-- <p>媒体支持:</p>
-              <p>《中国对外贸易》杂志、《中国贸易报》等</p> -->
-            </div>
-          </div>
-        </div>
+      <!-- 标题 -->
+      <div class="title-container">
+        <h1 class="nowrap-title">2025面向东盟"AI+跨境电商"</h1>
+        <h1>创新应用大赛</h1>
       </div>
-      <div class="content-item item-right">
-        <!-- 账号登录 -->
-        <LoginForm class="m-auto h-auto p-20px lt-xl:(rounded-3xl light:bg-white)" />
-        <RegisterForm class="m-auto h-auto p-20px lt-xl:(rounded-3xl light:bg-white)" />
+
+      <!-- 登录表单区域 -->
+      <div class="login-container">
+        <LoginForm class="login-form" :current-locale="currentLocale" />
       </div>
     </div>
   </div>
-  <!-- <div class="bottom">闽ICP备2023022185号 版权所有@颜值立方</div> -->
   <Footer v-if="footer" />
 </template>
 
 <script lang="ts" setup>
+import { ref, computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 import { useAppStore } from '@/store/modules/app'
+import { LanguageSwitcher } from './components'
 const appStore = useAppStore()
 
 import { useDesign } from '@/hooks/web/useDesign'
 
-import { LoginForm, MobileForm, QrCodeForm, RegisterForm, SSOLoginVue } from './components'
+import { LoginForm } from './components'
 
 import { Footer } from '@/layout/components/Footer'
 
@@ -75,155 +49,131 @@ const footer = computed(() => appStore.getFooter)
 const { t } = useI18n()
 const { getPrefixCls } = useDesign()
 const prefixCls = getPrefixCls('login')
+
+const route = useRoute()
+
+// 获取URL参数中的locale，如果没有则使用localStorage中的值，最后默认为'zh'
+const getInitialLocale = () => {
+  const urlLocale = route.query.locale
+  if (urlLocale && typeof urlLocale === 'string') {
+    return urlLocale
+  }
+  return localStorage.getItem('locale') || 'zh'
+}
+
+// 当前语言状态
+const currentLocale = ref(getInitialLocale())
+
+// 处理语言变化
+const handleLanguageChange = (newLocale: string) => {
+  currentLocale.value = newLocale
+}
+
+// 组件挂载时，如果URL中有locale参数，更新localStorage
+onMounted(() => {
+  const urlLocale = route.query.locale
+  if (urlLocale && typeof urlLocale === 'string') {
+    localStorage.setItem('locale', urlLocale)
+  }
+})
 </script>
 
 <style lang="scss" scoped>
 .page {
   position: relative;
-  height: 100%;
-  // min-width: 1200px;
+  height: 100vh;
   min-height: 730px;
-  // background: url("@/assets/imgs/login-bg.png") no-repeat center center;
   background: url("@/assets/imgs/ai-login-bg.png") no-repeat center center;
   background-size: 100% 100%;
-  box-sizing: border;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .language-switcher-container {
+    position: fixed;
+    top: 15px;
+    right: 100px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
 
   .content {
-    position: absolute;
-    top: 5%;
-    // right: 6.25%;
-    display: flex;
     width: 100%;
-    padding: 0 120px;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
     box-sizing: border-box;
-    // width: 600px;
-    // height: 650px;
-    // overflow: hidden;
-    // border-radius: 40px;
-    align-items: flex-end;
-    justify-content: space-between;
 
-    .content-left {
-      color: #fff;
-
-      img+img {
-        margin-left: 30px;
-      }
+    .title-container {
+      text-align: center;
+      margin-bottom: 100px;
 
       h1 {
         margin: 0;
-        font-size: 64px;
+        font-size: 3.25rem;
         font-weight: 600;
-        // 字体间距
-        letter-spacing: 5px;
+        line-height: 1.3;
+        letter-spacing: 2px;
       }
 
-      .flex-bet {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        padding-right: 110px;
-        font-size: 16px;
-        letter-spacing: 3px;
-
-        p {
-          margin: 5px 0;
-        }
+      .nowrap-title {
+        white-space: nowrap;
       }
     }
 
 
-    .content-item {
+    .login-container {
       display: flex;
-      width: 600px;
-      height: 700px;
-      padding: 0 120px;
-      box-sizing: border-box;
-      align-items: center;
       justify-content: center;
-    }
-
-    // .item-left {
-    //   background: url("@/assets/imgs/login-bg2.png") no-repeat center center;
-    //   background-size: 100% 100%;
-    // }
-
-    .item-right {
-      overflow: hidden;
-      background: #fff;
-      border-radius: 40px;
-    }
-
-  }
-}
-
-.flex-center {
-  display: flex;
-}
-
-.bottom {
-  position: fixed;
-  bottom: 30px;
-  z-index: 1;
-  width: 100%;
-  font-size: 15px;
-  color: #fff;
-  text-align: center;
-}
-
-@media (width <=1730px) {
-  .page {
-    .content {
-      padding: 0 60px;
-
-      .content-left {
-        h1 {
-          font-size: 54px;
-        }
-
-        .flex-bet {
-          padding-right: 30px;
-          font-size: 14px;
-        }
-      }
-    }
-
-  }
-}
-
-@media (width <=1500px) {
-  .page {
-    .content {
-      padding: 0 30px;
-
-      .content-left {
-        h1 {
-          font-size: 44px;
-        }
-
-        .flex-bet {
-          padding-right: 10px;
-          font-size: 14px;
-        }
-      }
-    }
-
-  }
-}
-
-@media (width <=1100px) {
-  .page {
-    .content {
-      display: flex;
-      padding: 0 30px;
       align-items: center;
-      justify-content: center;
+      width: 100%;
+      max-width: 500px;
 
-      .content-left {
-        display: none;
+      .login-form {
+        width: 100%;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
       }
     }
+  }
+}
 
+// 响应式设计
+@media (max-width: 768px) {
+  .page {
+    .content {
+      .title-section {
+        .main-title {
+          font-size: 32px;
+          letter-spacing: 1px;
+        }
+      }
+
+      .login-container {
+        max-width: 90%;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    .content {
+      .title-section {
+        .main-title {
+          font-size: 24px;
+        }
+      }
+    }
   }
 }
 </style>

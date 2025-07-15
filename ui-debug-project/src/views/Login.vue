@@ -52,7 +52,12 @@
             <div class="marquee-wrapper" ref="marqueeWrapper">
               <div class="marquee-content">
                 <!-- 现有的新闻项 -->
-                <div class="news-item" v-for="(item, index) in newsItems" :key="`news-${index}`" @click="openNewsDetail(item)">
+                <div
+                  class="news-item"
+                  v-for="(item, index) in newsItems"
+                  :key="`news-${index}`"
+                  @click="openNewsDetail(item)"
+                >
                   <div class="news-badge" :style="{ backgroundColor: item.badgeColor }">
                     {{ item.badgeText }}
                   </div>
@@ -353,7 +358,6 @@ import { useRoute, useRouter } from 'vue-router'
 import { Motion } from 'motion-v'
 import { ref, computed, onUnmounted, watch, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ElForm, ElFormItem, ElInput, ElButton, ElCard, ElIcon } from 'element-plus'
 import {
   ArrowLeft,
   Lock,
@@ -363,24 +367,29 @@ import {
   Close,
   ArrowDown as IEpArrowDown,
 } from '@element-plus/icons-vue'
-import LanguageSwitcher from '../components/LanguageSwitcher.vue';
+const { locale } = useI18n()
+import LanguageSwitcher from '../components/LanguageSwitcher.vue'
 
-
-import zhongjinLogo from '@/assets/金融合作投资机构LOGO/中金资本.png';
-import zhongxinLogo from '@/assets/金融合作投资机构LOGO/中信私募基金.png';
-import hongguiLogo from '@/assets/金融合作投资机构LOGO/宏桂汇智基金.png';
-import nanningLogo from '@/assets/金融合作投资机构LOGO/南宁金投朱槿资本.png';
-import hengbangLogo from '@/assets/金融合作投资机构LOGO/恒邦资本.png';
-import bailianLogo from '@/assets/金融合作投资机构LOGO/百联挚高.png';
-import yongyouLogo from '@/assets/金融合作投资机构LOGO/用友产投.png';
-import aijunLogo from '@/assets/金融合作投资机构LOGO/爱骏资本.png';
-import dingyuLogo from '@/assets/金融合作投资机构LOGO/厦门鼎煜基金.png';
-import xinjiapoLogo from '@/assets/金融合作投资机构LOGO/新加坡庭步苏科技创新投资.png';
+import zhongjinLogo from '@/assets/金融合作投资机构LOGO/中金资本.png'
+import zhongxinLogo from '@/assets/金融合作投资机构LOGO/中信私募基金.png'
+import hongguiLogo from '@/assets/金融合作投资机构LOGO/宏桂汇智基金.png'
+import nanningLogo from '@/assets/金融合作投资机构LOGO/南宁金投朱槿资本.png'
+import hengbangLogo from '@/assets/金融合作投资机构LOGO/恒邦资本.png'
+import bailianLogo from '@/assets/金融合作投资机构LOGO/百联挚高.png'
+import yongyouLogo from '@/assets/金融合作投资机构LOGO/用友产投.png'
+import aijunLogo from '@/assets/金融合作投资机构LOGO/爱骏资本.png'
+import dingyuLogo from '@/assets/金融合作投资机构LOGO/厦门鼎煜基金.png'
+import xinjiapoLogo from '@/assets/金融合作投资机构LOGO/新加坡庭步苏科技创新投资.png'
 
 // 创建包含所有金融机构信息的数组
 const investorPartners = ref([
   { id: 1, name: '中金资本', logo: zhongjinLogo, websiteUrl: 'https://www.cicc.com/' },
-  { id: 2, name: '中信私募基金', logo: zhongxinLogo, websiteUrl: 'https://www.cs.ecitic.com/newsite/' },
+  {
+    id: 2,
+    name: '中信私募基金',
+    logo: zhongxinLogo,
+    websiteUrl: 'https://www.cs.ecitic.com/newsite/',
+  },
   { id: 3, name: '宏桂汇智基金', logo: hongguiLogo },
   { id: 4, name: '南宁金投朱槿资本', logo: nanningLogo },
   { id: 5, name: '恒邦资本', logo: hengbangLogo, websiteUrl: 'https://evscap.com/' },
@@ -388,9 +397,13 @@ const investorPartners = ref([
   { id: 7, name: '用友产投', logo: yongyouLogo, websiteUrl: 'https://www.yonyou.com/' },
   { id: 8, name: '爱骏资本', logo: aijunLogo },
   { id: 9, name: '厦门鼎煜基金', logo: dingyuLogo },
-  { id: 10, name: '新加坡庭步苏科技创新投资', logo: xinjiapoLogo, websiteUrl: 'https://www.tembusutech.com.sg/zh' },
-]);
-
+  {
+    id: 10,
+    name: '新加坡庭步苏科技创新投资',
+    logo: xinjiapoLogo,
+    websiteUrl: 'https://www.tembusutech.com.sg/zh',
+  },
+])
 
 const { t } = useI18n()
 const router = useRouter()
@@ -454,7 +467,7 @@ const handleRegister = () => {
 const handlePractice = () => {
   // loginType.value = 'practice'
   // showLoginForm.value = true
-  window.location.href = 'http://192.168.88.57:2025/login?redirect=/index'
+  window.location.href = 'http://localhost:6002/login?redirect=/index&locale=' + locale.value
 }
 
 const handleStart = () => {
@@ -464,13 +477,13 @@ const handleStart = () => {
   }
   // loginType.value = 'start'
   // showLoginForm.value = true
-  window.location.href = 'http://192.168.88.57:2025/login?redirect=/index'
+  window.location.href = 'http://localhost:6002/login?redirect=/index&locale=' + locale.value
 }
 
 const handleJudgeLogin = () => {
   // loginType.value = 'judge'
   // showLoginForm.value = true
-  window.location.href = 'http://192.168.88.57:2025/login?redirect=/index'
+  window.location.href = 'http://localhost:6002/login?redirect=/index&locale=' + locale.value
 }
 
 const goBack = () => {
@@ -729,26 +742,26 @@ const newsItems = [
 ]
 
 // 添加新闻详情模态框相关状态
-const showNewsModal = ref(false);
-const currentNews = ref<typeof newsItems[0] | null>(null);
+const showNewsModal = ref(false)
+const currentNews = ref<(typeof newsItems)[0] | null>(null)
 
 // 打开新闻详情模态框
-const openNewsDetail = (news: typeof newsItems[0]) => {
-  currentNews.value = news;
-  showNewsModal.value = true;
-};
+const openNewsDetail = (news: (typeof newsItems)[0]) => {
+  currentNews.value = news
+  showNewsModal.value = true
+}
 
 // 关闭新闻详情模态框
 const closeNewsModal = () => {
-  showNewsModal.value = false;
-};
+  showNewsModal.value = false
+}
 
 // 监听键盘事件的函数
 const handleKeydown = (e: KeyboardEvent) => {
   if (e.key === 'Escape' && showNewsModal.value) {
-    closeNewsModal();
+    closeNewsModal()
   }
-};
+}
 // --- END: 新闻数据和弹窗逻辑 ---
 
 // --- START: 生命周期钩子 ---
@@ -790,7 +803,6 @@ const countryList = [
   { value: 'VN', label: '越南 (Vietnam)', dialCode: '+84' },
 ]
 
-
 // 选择国家代码
 const handleCountrySelect = (country) => {
   loginForm.value.countryCode = country.dialCode
@@ -808,7 +820,7 @@ const handleCountrySelect = (country) => {
   padding: 2rem;
   box-sizing: border-box;
   color: #1d1d1f;
-  gap: 3.5rem;   // 调整主标题和按钮之间的间距
+  gap: 3.5rem; // 调整主标题和按钮之间的间距
   overflow: visible;
 }
 
@@ -857,7 +869,7 @@ const handleCountrySelect = (country) => {
   margin: 2rem auto;
   padding: 0 50px;
   box-sizing: border-box;
-  margin-top: 25rem;    // 调整按钮和新闻部分之间的间距
+  margin-top: 25rem; // 调整按钮和新闻部分之间的间距
 }
 
 .marquee-wrapper {
@@ -1409,13 +1421,13 @@ const handleCountrySelect = (country) => {
   width: 90%;
   max-width: 800px;
   max-height: 85vh;
-  
+
   // 核心样式修改：
   background: linear-gradient(135deg, #ffffff 0%, #f7f8fa 100%); // 使用微妙的渐变背景
   border-radius: 20px; // 边角更圆润
   border: 1px solid rgba(255, 255, 255, 0.5); // 添加一个细微的亮边
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); // 更柔和、更深邃的阴影
-  
+
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1452,12 +1464,12 @@ const handleCountrySelect = (country) => {
   cursor: pointer;
   z-index: 10;
   transition: all 0.25s ease;
-  
+
   &:hover {
     background-color: rgba(0, 0, 0, 0.1);
     transform: scale(1.1) rotate(90deg); // 增加旋转的微交互
   }
-  
+
   .el-icon {
     font-size: 22px;
     color: #333;
@@ -1502,7 +1514,7 @@ const handleCountrySelect = (country) => {
 // 弹窗内容主体 (通过 v-html 注入)
 .news-modal-body {
   color: #333;
-  
+
   :deep(h2) {
     font-size: 2rem;
     font-weight: 700;
@@ -1510,17 +1522,17 @@ const handleCountrySelect = (country) => {
     margin-bottom: 0.5rem;
     line-height: 1.3;
   }
-  
+
   :deep(.news-date) {
     color: #666;
     font-size: 0.9rem;
     margin-bottom: 2.5rem;
   }
-  
+
   :deep(.news-content) {
     font-size: 1.05rem;
     line-height: 1.8;
-    
+
     h3 {
       font-size: 1.4rem;
       font-weight: 700;
@@ -1528,14 +1540,15 @@ const handleCountrySelect = (country) => {
       margin-bottom: 1rem;
       color: #1976d2;
     }
-    
-    p, ul {
+
+    p,
+    ul {
       margin-bottom: 1.25rem;
     }
 
     ul {
       padding-left: 1.5rem;
-      
+
       li {
         margin-bottom: 0.5rem;
       }
@@ -1645,7 +1658,6 @@ const handleCountrySelect = (country) => {
 
 /* 之前用于恢复彩色的hover效果现在不再需要，可以删除或留空 */
 /* .partner-card:hover .partner-logo { } */
-
 
 /* =================================
    响应式布局调整 (保持不变)

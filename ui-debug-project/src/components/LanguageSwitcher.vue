@@ -7,7 +7,6 @@
       :class="{ active: locale === lang.code }"
       :aria-label="lang.name"
       @click="switchLanguage(lang.code)"
-      
       :style="{ backgroundImage: 'url(' + lang.flag + ')' }"
     >
       <!-- 新增的文字区域，用于覆盖在背景图之上 -->
@@ -19,16 +18,16 @@
 </template>
 
 <script setup>
-import { useI18n } from 'vue-i18n';
+import { useI18n } from 'vue-i18n'
 
 // 从 assets 导入国旗图片
-import cnFlag from '@/assets/cn.png';
-import usFlag from '@/assets/us.png';
-import thFlag from '@/assets/th.png';
-import vnFlag from '@/assets/vn.png';
-import myFlag from '@/assets/my.png';
+import cnFlag from '@/assets/cn.png'
+import usFlag from '@/assets/us.png'
+import thFlag from '@/assets/th.png'
+import vnFlag from '@/assets/vn.png'
+import myFlag from '@/assets/my.png'
 
-const { locale } = useI18n();
+const { locale } = useI18n()
 
 // 确保语言列表中包含 nativeName 用于显示
 const availableLanguages = [
@@ -37,11 +36,11 @@ const availableLanguages = [
   { code: 'th', name: 'ภาษาไทย', flag: thFlag, nativeName: 'ไทย' },
   { code: 'vi', name: 'Tiếng Việt', flag: vnFlag, nativeName: 'Tiếng Việt' },
   { code: 'ms', name: 'Bahasa Melayu', flag: myFlag, nativeName: 'Melayu' },
-];
+]
 
 const switchLanguage = (langCode) => {
-  locale.value = langCode;
-};
+  locale.value = langCode
+}
 </script>
 
 <style scoped>
@@ -55,7 +54,7 @@ const switchLanguage = (langCode) => {
 /* --- 核心修改部分 --- */
 .lang-button {
   /* 1. 设置尺寸和基础布局 */
-  width: 84px;  /* 按钮宽度 */
+  width: 84px; /* 按钮宽度 */
   height: 62px; /* 按钮高度 */
   border-radius: 14px; /* 按钮的圆角 */
   padding: 0;
@@ -63,10 +62,10 @@ const switchLanguage = (langCode) => {
   cursor: pointer;
   outline: none;
   transition: all 0.3s ease;
-  
+
   /* 2. 关键：为背景图和覆盖层做准备 */
   position: relative; /* 让内部的 .name-section 可以绝对定位 */
-  overflow: hidden;   /* 隐藏超出圆角的部分，确保整体形状正确 */
+  overflow: hidden; /* 隐藏超出圆角的部分，确保整体形状正确 */
 
   /* 3. 背景图样式 */
   background-size: cover; /* 让背景图铺满整个按钮 */
@@ -91,13 +90,13 @@ const switchLanguage = (langCode) => {
   left: 0;
   right: 0; /* 宽度撑满整个按钮 */
   height: 26px; /* 文字区域的高度 */
-  
+
   /* 2. 外观样式 */
   background-color: #f5f5f5; /* 纯色背景，类似图片中的效果 */
   color: #333;
   font-size: 14px;
   font-weight: 600;
-  
+
   /* 3. 关键：只设置底部圆角，与父按钮的圆角匹配 */
   border-radius: 0 0 12px 12px;
 
