@@ -97,7 +97,7 @@
           <div class="partners-section">
             <div class="partners-title-container">
               <!-- 将标题更新为金融合作投资机构 -->
-              <h2 class="partners-title">金融合作投资机构</h2>
+              <h2 class="partners-title">{{ $t('home.Financial_Cooperation_Investment_Institution') }}</h2>
               <!-- 您可以保留或修改这里的副标题 -->
               <!-- <p class="partners-subtitle">一些描述文字...</p> -->
             </div>
@@ -826,11 +826,12 @@ const handleCountrySelect = (country) => {
 
 .title-container {
   text-align: center;
+  margin-top: 20px;  //主标题与顶部的间距
 
   h1 {
     margin: 0;
     font-size: 3.25rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.3;
     letter-spacing: 2px;
   }
@@ -1567,25 +1568,7 @@ const handleCountrySelect = (country) => {
 }
 
 /* --- 移动端响应式适配 --- */
-@media (max-width: 768px) {
-  .news-modal {
-    width: 100%;
-    max-height: 100%;
-    height: 100%;
-    border-radius: 0;
-    border: none;
-    box-shadow: none;
-  }
 
-  .news-modal-content {
-    padding: 40px 24px;
-  }
-
-  .news-modal-close {
-    top: 15px;
-    right: 15px;
-  }
-}
 /* --- END: 优化后的新闻详情模态框样式 --- */
 
 /* =================================
@@ -1663,9 +1646,13 @@ const handleCountrySelect = (country) => {
    响应式布局调整 (保持不变)
    ================================= */
 
-@media (max-width: 1200px) {
+@media (max-width: 1920px) {
   .partners-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .title-container h1 {
+    font-size: 2.5rem; /* 减小字体大小 */
   }
 }
 
@@ -1682,6 +1669,136 @@ const handleCountrySelect = (country) => {
   .partners-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .news-modal {
+    width: 100%;
+    max-height: 100%;
+    height: 100%;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .news-modal-content {
+    padding: 40px 24px;
+  }
+
+  .news-modal-close {
+    top: 15px;
+    right: 15px;
+  }
+}
+
+@media (max-width: 390px) {
+  .content-wrapper {
+    padding: 5rem 1rem 1rem; // 值分别代表: 上、左右、下
+    gap: 5rem;          /* 减小标题和按钮之间的间距 */
+  }
+
+  .language-switcher-container {
+    /* 
+     * 1. 调整与顶部的距离
+     * 例如，从默认的 15px 减小到 10px，让它更贴近顶部。
+     */
+    top: 15px;
+
+    /* 
+     * 2. 调整与屏幕右侧边缘的距离
+     * 例如，从默认的 100px 大幅减小到 15px，以适应窄屏幕。
+     */
+    right: 60px;
+
+    /* 
+     * 3. 调整与右侧管理员图标的距离
+     * 例如，从默认的 16px 减小到 8px，让它们更紧凑。
+     */
+    gap: 8px;
+  }
+
+  .title-container .nowrap-title {
+    /* 
+     * 将 white-space 属性重置为 normal，这是默认值。
+     * 'normal' 允许浏览器根据容器宽度自由换行。
+     */
+    white-space: normal;
+  }
+
+  .title-container h1 {
+    font-size: 1.45rem; /* 将字体大小缩小到 1.5rem */
+    line-height: 1.5;
+  }
+
+  .action-buttons {
+    flex-direction: column; /* 将横向排列改为垂直排列 */
+    gap: 1.2rem;            /* 调整按钮之间的垂直间距 */
+    width: 100%;            /* 让容器占满宽度 */
+  }
+
+  .tooltip-wrapper {
+    width: 100%; /* 让包裹容器也占100%的宽度 */
+    display: flex; /* 使用flex让内部的按钮可以撑满它 */
+    justify-content: center;
+  }
+
+  .solid-btn {
+    width: 100%;             /* 让每个按钮都差不多宽，更整齐 */
+    padding: 8px 14px;   /* 可以适当减小按钮的内边距 */
+    font-size: 1rem;        /* 减小按钮文字大小 */
+  }
+
+  /* --- 新闻轮播区域 --- */
+  .marquee-container {
+    margin-top: 5rem;     /* 大幅减小与按钮的间距 */
+    padding: 0 10px;      /* 减小左右内边距，让新闻卡片更大 */
+  }
+
+  .news-item {
+    width: 280px;         /* 减小新闻卡片的宽度，以适应屏幕 */
+    padding: 1rem;        /* 减小卡片内边距 */
+  }
+
+  .carousel-btn {
+    display: none;
+  }
+
+  .info-item {
+    /* 
+     * 覆盖父元素 .info-column 的 white-space: nowrap;
+     * 'normal' 是默认值，允许文本根据需要自由换行。
+     */
+    white-space: normal;
+  }
+
+  /* --- 底部信息栏 --- */
+  .info-container {
+    flex-direction: column; /* 将三列布局改为单列垂直布局 */
+    gap: 2rem;              /* 调整组与组之间的间距 */
+    align-items: center;    /* 让内容居中对齐 */
+    text-align: center;     /* 文本居中 */
+  }
+
+  .info-title {
+    /* 
+     * 为小屏幕设置一个更合适的字体大小。
+     * 例如，14px 或 0.9rem。
+     */
+    font-size: 20px;
+  }
+
+  /* 2. 单独为英文文本设置更小的字体 */
+  .info-item .en-text {
+    /* 
+     * 设置一个适合小屏幕的字体大小。
+     * 12px 或 0.75rem 是一个常用的值，您可以根据视觉效果微调。
+     */
+    font-size: 12px;
+  }
+
+  .info-column {
+    gap: 1.5rem;          /* 减小组内的间距 */
+  }
+
+  
 }
 </style>
 

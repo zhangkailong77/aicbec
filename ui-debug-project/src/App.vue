@@ -70,30 +70,40 @@ html {
 }
 
 .global-ui-container {
-  position: fixed;
-  top: 24px;
-  right: 24px;
-  z-index: 100;
+  // position: fixed;
+  // top: 24px;
+  // right: 24px;
+  // z-index: 100;
+  // display: flex;
+  // align-items: center;
+  // gap: 16px;
+  width: 100%; /* 让它占满父容器宽度 */
   display: flex;
+  justify-content: flex-end; /* 让内部元素靠右对齐 */
   align-items: center;
   gap: 16px;
+  padding: 0px 20px 0px 20px; /* 添加一些内边距 (上 右 下 左) */
+  margin-bottom: 0; 
+  // box-sizing: border-box; /* 确保 padding 不会增加总宽度 */
 }
 
 .admin-entry-btn {
-  position: relative;
+  position: fixed; 
   display: flex;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
+  margin-bottom: 350px; 
 
+  
   background-color: rgba(0, 0, 0, 0.8);
   color: #fff;
   border-radius: 50%;
   text-decoration: none;
 
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  // box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 
   .el-icon {
     font-size: 20px;
@@ -149,6 +159,72 @@ html {
   text-align: center;
   pointer-events: none;
 }
+
+@media (max-width: 1920px) {
+  /* 调整整个顶部UI容器的间距 */
+  .global-ui-container {
+    /* 在1920px的屏幕上，可以设置一个舒适的顶部和右侧间距 */
+    padding-top: 24px;
+    padding-right: 20px; /* 让它离右边缘远一点，显得更大气 */
+
+    // justify-content: center;
+    
+    /* 设置一个合适的图标间距 */
+    gap: 20px; 
+  }
+
+  /* 设置管理员图标本身的尺寸 */
+  .admin-entry-btn {
+    position: fixed;
+    /* 
+     * 在这个分辨率下，可以设置一个标准桌面尺寸。
+     * 44x44px 是一个常见的点击目标尺寸。
+     */
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    margin-bottom: 40px; 
+
+    /* 联动调整内部图标的大小 */
+    .el-icon {
+      font-size: 22px; 
+    }
+  }
+}
+
+/* --- START: 390px 小屏幕适配 --- */
+@media (max-width: 390px) {
+  
+  /* 调整整个顶部UI容器的位置和间距 */
+  .global-ui-container {
+    /* 保持 flex 布局和垂直居中 */
+    display: flex;
+    align-items: center;
+    
+    /* 移除 justify-content，我们将用 margin 来控制 */
+    
+    padding: 15px 10px 0 15px;
+    gap: 10px;
+  }
+
+  /* 核心：调整管理员图标的样式 */
+  .admin-entry-btn {
+    width: 30px;
+    height: 30px;
+    margin-bottom: -20px; 
+
+    /* ▼▼▼ 这是最关键的一行代码 ▼▼▼ */
+    // margin-left: auto; /* 让它自动占据所有左侧的剩余空间 */
+
+    /* 防止它被压缩 */
+    flex-shrink: 0; 
+    
+    .el-icon {
+      font-size: 18px;
+    }
+  }
+}
+/* --- END: 390px 小屏幕适配 --- */
 </style>
 
 

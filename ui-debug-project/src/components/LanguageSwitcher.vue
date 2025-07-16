@@ -31,12 +31,12 @@ const { locale } = useI18n()
 
 // 确保语言列表中包含 nativeName 用于显示
 const availableLanguages = [
-  { code: 'zh', name: '简体中文', flag: cnFlag, nativeName: '中文' },
+  { code: 'zh', name: '简体中文', flag: cnFlag, nativeName: '简体中文' },
   { code: 'en', name: 'English', flag: usFlag, nativeName: 'English' },
+  { code: 'ms', name: 'Bahasa Melayu', flag: myFlag, nativeName: 'Melayu' },
   { code: 'th', name: 'ภาษาไทย', flag: thFlag, nativeName: 'ไทย' },
   { code: 'vi', name: 'Tiếng Việt', flag: vnFlag, nativeName: 'Tiếng Việt' },
-  { code: 'ms', name: 'Bahasa Melayu', flag: myFlag, nativeName: 'Melayu' },
-]
+];
 
 const switchLanguage = (langCode) => {
   locale.value = langCode
@@ -104,5 +104,34 @@ const switchLanguage = (langCode) => {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+@media (max-width: 390px) {
+  /* 1. 减小按钮之间的间距，让整体更紧凑 */
+  .language-switcher {
+    gap: 10px; 
+  }
+
+  /* 2. 按比例缩小按钮的尺寸 */
+  .lang-button {
+    width: 48px;  /* 减小宽度 */
+    height: 36px; /* 减小高度 */
+    border-radius: 8px; /* 减小圆角以匹配新尺寸 */
+  }
+
+  /* 3. 同步调整文字区域的大小和字体 */
+  .name-section {
+    height: 10px;     /* 减小文字区域的高度 */
+    font-size: 8px;  /* 减小字体大小 */
+    
+    /* 确保底部圆角与父按钮的新圆角匹配 */
+    border-radius: 0 0 7px 7px; 
+  }
+
+  /* 4. (可选) 减弱激活时的边框和阴影效果，使其在小屏上不那么突兀 */
+  .lang-button.active {
+    border-width: 1.5px;
+    box-shadow: 0 0 10px rgba(218, 32, 11, 0.6);
+  }
 }
 </style>

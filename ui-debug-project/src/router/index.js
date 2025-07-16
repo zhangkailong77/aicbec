@@ -7,12 +7,16 @@ const routes = [
   {
     path: '/',
     name: 'Home',
-    component: Home
+    component: Home,
+    meta: {} 
   },
   {
     path: '/register',
     name: 'Register',
-    component: Register
+    component: Register,
+    meta: {
+      hideAdminIcon: true // 这个标记会告诉 App.vue 在此页面隐藏管理员图标
+    }
   }
 ]
 
