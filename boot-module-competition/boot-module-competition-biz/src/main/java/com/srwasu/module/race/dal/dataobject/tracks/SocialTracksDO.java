@@ -18,7 +18,6 @@ public class SocialTracksDO {
     private String country;
     private String phone;
     private String email;
-    private String registrationFormUrl;
     private String certificateUrl;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
