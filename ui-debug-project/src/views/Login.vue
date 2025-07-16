@@ -1,4 +1,17 @@
 <template>
+  <!-- <header class="app-header">
+    <div class="header-content">
+      <nav class="main-nav">
+        <a href="http://localhost:5173/">首页</a>
+        <a href="http://localhost:8080/" target="_blank">AI竞赛工具库</a>
+        <a href="#">商品库</a>
+      </nav>
+
+      <div class="header-right">
+        <LanguageSwitcher />
+      </div>
+    </div>
+  </header> -->
   <div class="language-switcher-container">
     <LanguageSwitcher />
   </div>
@@ -41,6 +54,82 @@
             <button class="solid-btn" @click="handleJudgeLogin">{{ $t('home.btn_judge') }}</button>
           </div>
 
+          <!-- START: 新增的三个静态信息卡片 -->
+          <div class="info-card-container">
+
+            <!-- 卡片 1: AI 跨电工具库 - 改为链接 -->
+            <a 
+              href="http://localhost:8080/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="news-item news-item--static"
+            >
+              <div class="news-text">
+                <p class="news-title">AI 跨电工具库</p>
+                <p class="news-message">
+                  大赛所提供的AI 竞赛工具
+                </p>
+              </div>
+            </a>
+
+            <!-- 卡片 2: 东盟选品库 - 改为链接 -->
+            <a 
+              href="http://localhost:8081/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="news-item news-item--static"
+            >
+              <div class="news-text">
+                <p class="news-title">东盟选品库</p>
+                <p class="news-message">
+                  东盟选品库
+                </p>
+              </div>
+            </a>
+
+            <!-- 卡片 3: AI 跨电技能培训 - 添加点击事件以打开弹窗 -->
+            <div 
+              class="news-item news-item--static" 
+              @click="openNewsDetail(logoLinkCards[2])"
+            >
+              <div class="news-text">
+                <p class="news-title">AI 跨电技能培训</p>
+                <p class="news-message">
+                  AI 跨电技能培训
+                </p>
+              </div>
+            </div>
+
+          </div>
+          <!-- END: 新增的三个静态信息卡片 -->
+
+          <!-- START: 新增的三个 Logo 链接卡片 (混合功能版) -->
+          <!-- <div class="info-card-container">
+            <template v-for="card in logoLinkCards" :key="card.id">
+              
+              <a
+                v-if="card.websiteUrl"
+                :href="card.websiteUrl"
+                class="partner-card"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img :src="card.logo" :alt="card.name" class="partner-logo" />
+              </a>
+
+              <div
+                v-else
+                class="partner-card"
+                @click="openNewsDetail(card)"
+              >
+                <img :src="card.logo" :alt="card.name" class="partner-logo" />
+              </div>
+
+            </template>
+          </div> -->
+          <!-- END: 新增的三个 Logo 链接卡片 -->
+          
+
           <!-- 新闻轮播 -->
           <div class="marquee-container">
             <button class="carousel-btn carousel-btn-left" @click="handleSlide('left')">
@@ -52,7 +141,12 @@
             <div class="marquee-wrapper" ref="marqueeWrapper">
               <div class="marquee-content">
                 <!-- 现有的新闻项 -->
-                <div class="news-item" v-for="(item, index) in newsItems" :key="`news-${index}`" @click="openNewsDetail(item)">
+                <div
+                  class="news-item"
+                  v-for="(item, index) in newsItems"
+                  :key="`news-${index}`"
+                  @click="openNewsDetail(item)"
+                >
                   <div class="news-badge" :style="{ backgroundColor: item.badgeColor }">
                     {{ item.badgeText }}
                   </div>
@@ -92,18 +186,11 @@
           <div class="partners-section">
             <div class="partners-title-container">
               <!-- 将标题更新为金融合作投资机构 -->
-              <h2 class="partners-title">金融合作投资机构</h2>
+              <h2 class="partners-title">{{ $t('home.Financial_Cooperation_Investment_Institution') }}</h2>
               <!-- 您可以保留或修改这里的副标题 -->
               <!-- <p class="partners-subtitle">一些描述文字...</p> -->
             </div>
             <div class="partners-grid">
-              <!-- 
-                【核心修改】
-                - 将 v-for 所在的元素从 div 改为 a 标签。
-                - :href 绑定到 partner.websiteUrl。
-                - target="_blank" 让链接在新标签页中打开。
-                - rel="noopener noreferrer" 是出于安全考虑。
-              -->
               <a
                 v-for="partner in investorPartners"
                 :key="partner.id"
@@ -353,7 +440,6 @@ import { useRoute, useRouter } from 'vue-router'
 import { Motion } from 'motion-v'
 import { ref, computed, onUnmounted, watch, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ElForm, ElFormItem, ElInput, ElButton, ElCard, ElIcon } from 'element-plus'
 import {
   ArrowLeft,
   Lock,
@@ -363,24 +449,29 @@ import {
   Close,
   ArrowDown as IEpArrowDown,
 } from '@element-plus/icons-vue'
-import LanguageSwitcher from '../components/LanguageSwitcher.vue';
+const { locale } = useI18n()
+import LanguageSwitcher from '../components/LanguageSwitcher.vue'
 
-
-import zhongjinLogo from '@/assets/金融合作投资机构LOGO/中金资本.png';
-import zhongxinLogo from '@/assets/金融合作投资机构LOGO/中信私募基金.png';
-import hongguiLogo from '@/assets/金融合作投资机构LOGO/宏桂汇智基金.png';
-import nanningLogo from '@/assets/金融合作投资机构LOGO/南宁金投朱槿资本.png';
-import hengbangLogo from '@/assets/金融合作投资机构LOGO/恒邦资本.png';
-import bailianLogo from '@/assets/金融合作投资机构LOGO/百联挚高.png';
-import yongyouLogo from '@/assets/金融合作投资机构LOGO/用友产投.png';
-import aijunLogo from '@/assets/金融合作投资机构LOGO/爱骏资本.png';
-import dingyuLogo from '@/assets/金融合作投资机构LOGO/厦门鼎煜基金.png';
-import xinjiapoLogo from '@/assets/金融合作投资机构LOGO/新加坡庭步苏科技创新投资.png';
+import zhongjinLogo from '@/assets/金融合作投资机构LOGO/中金资本.png'
+import zhongxinLogo from '@/assets/金融合作投资机构LOGO/中信私募基金.png'
+import hongguiLogo from '@/assets/金融合作投资机构LOGO/宏桂汇智基金.png'
+import nanningLogo from '@/assets/金融合作投资机构LOGO/南宁金投朱槿资本.png'
+import hengbangLogo from '@/assets/金融合作投资机构LOGO/恒邦资本.png'
+import bailianLogo from '@/assets/金融合作投资机构LOGO/百联挚高.png'
+import yongyouLogo from '@/assets/金融合作投资机构LOGO/用友产投.png'
+import aijunLogo from '@/assets/金融合作投资机构LOGO/爱骏资本.png'
+import dingyuLogo from '@/assets/金融合作投资机构LOGO/厦门鼎煜基金.png'
+import xinjiapoLogo from '@/assets/金融合作投资机构LOGO/新加坡庭步苏科技创新投资.png'
 
 // 创建包含所有金融机构信息的数组
 const investorPartners = ref([
   { id: 1, name: '中金资本', logo: zhongjinLogo, websiteUrl: 'https://www.cicc.com/' },
-  { id: 2, name: '中信私募基金', logo: zhongxinLogo, websiteUrl: 'https://www.cs.ecitic.com/newsite/' },
+  {
+    id: 2,
+    name: '中信私募基金',
+    logo: zhongxinLogo,
+    websiteUrl: 'https://www.cs.ecitic.com/newsite/',
+  },
   { id: 3, name: '宏桂汇智基金', logo: hongguiLogo },
   { id: 4, name: '南宁金投朱槿资本', logo: nanningLogo },
   { id: 5, name: '恒邦资本', logo: hengbangLogo, websiteUrl: 'https://evscap.com/' },
@@ -388,9 +479,67 @@ const investorPartners = ref([
   { id: 7, name: '用友产投', logo: yongyouLogo, websiteUrl: 'https://www.yonyou.com/' },
   { id: 8, name: '爱骏资本', logo: aijunLogo },
   { id: 9, name: '厦门鼎煜基金', logo: dingyuLogo },
-  { id: 10, name: '新加坡庭步苏科技创新投资', logo: xinjiapoLogo, websiteUrl: 'https://www.tembusutech.com.sg/zh' },
-]);
+  {
+    id: 10,
+    name: '新加坡庭步苏科技创新投资',
+    logo: xinjiapoLogo,
+    websiteUrl: 'https://www.tembusutech.com.sg/zh',
+  },
+])
 
+// --- START: 新增的三个 Logo 链接卡片数据 (混合版) ---
+const logoLinkCards = ref([
+  // 卡片 1: 点击跳转链接
+  { 
+    id: 'tool-library', 
+    name: 'AI竞赛工具库', 
+    logo: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=870&auto=format&fit=crop', 
+    websiteUrl: 'http://localhost:8080/'
+  },
+  // 卡片 2: 点击跳转链接
+  { 
+    id: 'expert-list', 
+    name: '评审专家名单', 
+    logo: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?q=80&w=870&auto=format&fit=crop', 
+    websiteUrl: 'http://localhost:8081/'
+  },
+  // 卡片 3: 点击打开弹窗
+{
+  id: 'partner-info',
+  name: 'AI 跨电技能培训',
+  logo: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=869&auto=format&fit=crop',
+  // --- 下面是弹窗所需的内容 ---
+  badgeText: '合作',
+  badgeColor: '#4caf50', // 绿色
+  title: 'AI 跨电技能培训',
+  fullContent: `
+    <h2>AI 跨电技能培训</h2>
+    <p class="news-date">我们与行业领先者携手共进。</p>
+    
+    <!-- [新增] 开始：按钮被移动到了这里 -->
+    <a 
+      href="https://www.your-target-website.com" 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      class="modal-action-button"
+    >
+      去学习
+    </a>
+    <!-- [新增] 结束 -->
+
+    <div class="news-content">
+      <p>我们非常荣幸能与众多行业的领导者建立战略合作关系。这些合作不仅为大赛提供了宝贵的技术和资源支持，也为参赛选手提供了与顶尖企业交流和学习的绝佳机会。</p>
+      <ul>
+        <li><strong>技术支持:</strong> 合作伙伴提供最新的AI平台和云计算资源。</li>
+        <li><strong>行业洞察:</strong> 专家分享跨境电商领域的最新趋势和挑战。</li>
+        <li><strong>就业机会:</strong> 优秀参赛者将有机会获得实习或全职工作推荐。</li>
+      </ul>
+      <p>我们相信，通过强强联合，能够共同推动AI技术在电商领域的创新和发展。</p>
+    </div>
+  `
+}
+])
+// --- END: 新增的三个 Logo 链接卡片数据 ---
 
 const { t } = useI18n()
 const router = useRouter()
@@ -454,7 +603,7 @@ const handleRegister = () => {
 const handlePractice = () => {
   // loginType.value = 'practice'
   // showLoginForm.value = true
-  window.location.href = 'http://192.168.88.57:2025/login?redirect=/index'
+  window.location.href = 'http://localhost:6002/login?redirect=/index&locale=' + locale.value
 }
 
 const handleStart = () => {
@@ -464,13 +613,13 @@ const handleStart = () => {
   }
   // loginType.value = 'start'
   // showLoginForm.value = true
-  window.location.href = 'http://192.168.88.57:2025/login?redirect=/index'
+  window.location.href = 'http://localhost:6002/login?redirect=/index&locale=' + locale.value
 }
 
 const handleJudgeLogin = () => {
   // loginType.value = 'judge'
   // showLoginForm.value = true
-  window.location.href = 'http://192.168.88.57:2025/login?redirect=/index'
+  window.location.href = 'http://localhost:6002/login?redirect=/index&locale=' + locale.value
 }
 
 const goBack = () => {
@@ -729,26 +878,26 @@ const newsItems = [
 ]
 
 // 添加新闻详情模态框相关状态
-const showNewsModal = ref(false);
-const currentNews = ref<typeof newsItems[0] | null>(null);
+const showNewsModal = ref(false)
+const currentNews = ref<(typeof newsItems)[0] | null>(null)
 
 // 打开新闻详情模态框
-const openNewsDetail = (news: typeof newsItems[0]) => {
-  currentNews.value = news;
-  showNewsModal.value = true;
-};
+const openNewsDetail = (news: (typeof newsItems)[0]) => {
+  currentNews.value = news
+  showNewsModal.value = true
+}
 
 // 关闭新闻详情模态框
 const closeNewsModal = () => {
-  showNewsModal.value = false;
-};
+  showNewsModal.value = false
+}
 
 // 监听键盘事件的函数
 const handleKeydown = (e: KeyboardEvent) => {
   if (e.key === 'Escape' && showNewsModal.value) {
-    closeNewsModal();
+    closeNewsModal()
   }
-};
+}
 // --- END: 新闻数据和弹窗逻辑 ---
 
 // --- START: 生命周期钩子 ---
@@ -790,7 +939,6 @@ const countryList = [
   { value: 'VN', label: '越南 (Vietnam)', dialCode: '+84' },
 ]
 
-
 // 选择国家代码
 const handleCountrySelect = (country) => {
   loginForm.value.countryCode = country.dialCode
@@ -808,17 +956,18 @@ const handleCountrySelect = (country) => {
   padding: 2rem;
   box-sizing: border-box;
   color: #1d1d1f;
-  gap: 3.5rem;   // 调整主标题和按钮之间的间距
+  gap: 3.5rem; // 调整主标题和按钮之间的间距
   overflow: visible;
 }
 
 .title-container {
   text-align: center;
+  margin-top: 20px;  //主标题与顶部的间距
 
   h1 {
     margin: 0;
     font-size: 3.25rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.3;
     letter-spacing: 2px;
   }
@@ -846,8 +995,52 @@ const handleCountrySelect = (country) => {
   align-items: center;
   overflow: visible;
 }
-
 /* --- END: 布局和基础样式 --- */
+
+
+/* 1. 新增信息卡片容器的样式 */
+.info-card-container {
+  display: flex;
+  justify-content: center;
+  gap: 100px; /* 与 .partners-grid 的 gap 保持一致 */
+  width: 100%;
+  /* 调整宽度以更好地适应三个卡片: (卡片宽度 + gap) * 3 */
+  /* 这里我们给一个大致的宽度，flexbox 会自动处理 */
+  max-width: 1600px; 
+  margin: 4rem auto 0;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+  margin-top: 10rem;
+}
+
+/* --- START: 调整顶部三张卡片的大小 --- */
+
+.info-card-container .partner-card {
+  /* 
+    在这里设置您想要的尺寸。
+    您可以根据需要自由修改下面的宽度和高度值。
+  */
+  width: 300px;  /* 设置卡片宽度 */
+  height: 200px; /* 设置卡片高度 */
+}
+
+/* --- END: 调整顶部三张卡片的大小 --- */
+
+/* 2. 移除静态卡片的交互效果 */
+.news-item--static {
+  cursor: default; /* 鼠标指针变为默认样式 */
+}
+
+.news-item--static:hover {
+  transform: none; /* 移除鼠标悬浮时的上移效果 */
+  /* 让盒阴影与默认状态保持一致 */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); 
+}
+
+.news-item--static:hover .news-title {
+  color: #333; /* 确保标题在悬浮时颜色不变 */
+}
+
 
 /* --- START: 新闻轮播样式 --- */
 .marquee-container {
@@ -857,7 +1050,7 @@ const handleCountrySelect = (country) => {
   margin: 2rem auto;
   padding: 0 50px;
   box-sizing: border-box;
-  margin-top: 25rem;    // 调整按钮和新闻部分之间的间距
+  margin-top: 10rem; // 调整按钮和新闻部分之间的间距
 }
 
 .marquee-wrapper {
@@ -1409,13 +1602,13 @@ const handleCountrySelect = (country) => {
   width: 90%;
   max-width: 800px;
   max-height: 85vh;
-  
+
   // 核心样式修改：
   background: linear-gradient(135deg, #ffffff 0%, #f7f8fa 100%); // 使用微妙的渐变背景
   border-radius: 20px; // 边角更圆润
   border: 1px solid rgba(255, 255, 255, 0.5); // 添加一个细微的亮边
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); // 更柔和、更深邃的阴影
-  
+
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1452,12 +1645,12 @@ const handleCountrySelect = (country) => {
   cursor: pointer;
   z-index: 10;
   transition: all 0.25s ease;
-  
+
   &:hover {
     background-color: rgba(0, 0, 0, 0.1);
     transform: scale(1.1) rotate(90deg); // 增加旋转的微交互
   }
-  
+
   .el-icon {
     font-size: 22px;
     color: #333;
@@ -1502,7 +1695,7 @@ const handleCountrySelect = (country) => {
 // 弹窗内容主体 (通过 v-html 注入)
 .news-modal-body {
   color: #333;
-  
+
   :deep(h2) {
     font-size: 2rem;
     font-weight: 700;
@@ -1510,17 +1703,41 @@ const handleCountrySelect = (country) => {
     margin-bottom: 0.5rem;
     line-height: 1.3;
   }
-  
+
   :deep(.news-date) {
     color: #666;
     font-size: 0.9rem;
     margin-bottom: 2.5rem;
   }
-  
+
+  /* [新增] 开始：为弹窗内的操作按钮添加样式 */
+  :deep(.modal-action-button) {
+    display: inline-block;
+    background-color: #1976d2; /* 沿用现有主题色 */
+    color: #fff;
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    /* [新增] 设置按钮与下方主要内容的间距 */
+    margin-bottom: 2.5rem;
+  }
+
+  :deep(.modal-action-button:hover) {
+    background-color: #1565c0; /* 鼠标悬停时加深颜色 */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+  /* [新增] 结束 */
+
   :deep(.news-content) {
     font-size: 1.05rem;
     line-height: 1.8;
-    
+
     h3 {
       font-size: 1.4rem;
       font-weight: 700;
@@ -1528,14 +1745,15 @@ const handleCountrySelect = (country) => {
       margin-bottom: 1rem;
       color: #1976d2;
     }
-    
-    p, ul {
+
+    p,
+    ul {
       margin-bottom: 1.25rem;
     }
 
     ul {
       padding-left: 1.5rem;
-      
+
       li {
         margin-bottom: 0.5rem;
       }
@@ -1554,25 +1772,7 @@ const handleCountrySelect = (country) => {
 }
 
 /* --- 移动端响应式适配 --- */
-@media (max-width: 768px) {
-  .news-modal {
-    width: 100%;
-    max-height: 100%;
-    height: 100%;
-    border-radius: 0;
-    border: none;
-    box-shadow: none;
-  }
 
-  .news-modal-content {
-    padding: 40px 24px;
-  }
-
-  .news-modal-close {
-    top: 15px;
-    right: 15px;
-  }
-}
 /* --- END: 优化后的新闻详情模态框样式 --- */
 
 /* =================================
@@ -1646,14 +1846,17 @@ const handleCountrySelect = (country) => {
 /* 之前用于恢复彩色的hover效果现在不再需要，可以删除或留空 */
 /* .partner-card:hover .partner-logo { } */
 
-
 /* =================================
    响应式布局调整 (保持不变)
    ================================= */
 
-@media (max-width: 1200px) {
+@media (max-width: 1920px) {
   .partners-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .title-container h1 {
+    font-size: 2.5rem; /* 减小字体大小 */
   }
 }
 
@@ -1670,6 +1873,136 @@ const handleCountrySelect = (country) => {
   .partners-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .news-modal {
+    width: 100%;
+    max-height: 100%;
+    height: 100%;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .news-modal-content {
+    padding: 40px 24px;
+  }
+
+  .news-modal-close {
+    top: 15px;
+    right: 15px;
+  }
+}
+
+@media (max-width: 390px) {
+  .content-wrapper {
+    padding: 5rem 1rem 1rem; // 值分别代表: 上、左右、下
+    gap: 5rem;          /* 减小标题和按钮之间的间距 */
+  }
+
+  .language-switcher-container {
+    /* 
+     * 1. 调整与顶部的距离
+     * 例如，从默认的 15px 减小到 10px，让它更贴近顶部。
+     */
+    top: 15px;
+
+    /* 
+     * 2. 调整与屏幕右侧边缘的距离
+     * 例如，从默认的 100px 大幅减小到 15px，以适应窄屏幕。
+     */
+    right: 60px;
+
+    /* 
+     * 3. 调整与右侧管理员图标的距离
+     * 例如，从默认的 16px 减小到 8px，让它们更紧凑。
+     */
+    gap: 8px;
+  }
+
+  .title-container .nowrap-title {
+    /* 
+     * 将 white-space 属性重置为 normal，这是默认值。
+     * 'normal' 允许浏览器根据容器宽度自由换行。
+     */
+    white-space: normal;
+  }
+
+  .title-container h1 {
+    font-size: 1.45rem; /* 将字体大小缩小到 1.5rem */
+    line-height: 1.5;
+  }
+
+  .action-buttons {
+    flex-direction: column; /* 将横向排列改为垂直排列 */
+    gap: 1.2rem;            /* 调整按钮之间的垂直间距 */
+    width: 100%;            /* 让容器占满宽度 */
+  }
+
+  .tooltip-wrapper {
+    width: 100%; /* 让包裹容器也占100%的宽度 */
+    display: flex; /* 使用flex让内部的按钮可以撑满它 */
+    justify-content: center;
+  }
+
+  .solid-btn {
+    width: 100%;             /* 让每个按钮都差不多宽，更整齐 */
+    padding: 8px 14px;   /* 可以适当减小按钮的内边距 */
+    font-size: 1rem;        /* 减小按钮文字大小 */
+  }
+
+  /* --- 新闻轮播区域 --- */
+  .marquee-container {
+    margin-top: 5rem;     /* 大幅减小与按钮的间距 */
+    padding: 0 10px;      /* 减小左右内边距，让新闻卡片更大 */
+  }
+
+  .news-item {
+    width: 280px;         /* 减小新闻卡片的宽度，以适应屏幕 */
+    padding: 1rem;        /* 减小卡片内边距 */
+  }
+
+  .carousel-btn {
+    display: none;
+  }
+
+  .info-item {
+    /* 
+     * 覆盖父元素 .info-column 的 white-space: nowrap;
+     * 'normal' 是默认值，允许文本根据需要自由换行。
+     */
+    white-space: normal;
+  }
+
+  /* --- 底部信息栏 --- */
+  .info-container {
+    flex-direction: column; /* 将三列布局改为单列垂直布局 */
+    gap: 2rem;              /* 调整组与组之间的间距 */
+    align-items: center;    /* 让内容居中对齐 */
+    text-align: center;     /* 文本居中 */
+  }
+
+  .info-title {
+    /* 
+     * 为小屏幕设置一个更合适的字体大小。
+     * 例如，14px 或 0.9rem。
+     */
+    font-size: 20px;
+  }
+
+  /* 2. 单独为英文文本设置更小的字体 */
+  .info-item .en-text {
+    /* 
+     * 设置一个适合小屏幕的字体大小。
+     * 12px 或 0.75rem 是一个常用的值，您可以根据视觉效果微调。
+     */
+    font-size: 12px;
+  }
+
+  .info-column {
+    gap: 1.5rem;          /* 减小组内的间距 */
+  }
+
+  
 }
 </style>
 
@@ -1698,7 +2031,7 @@ const handleCountrySelect = (country) => {
 }
 
 /* --- START: 语言切换器样式 --- */
-.language-switcher-container {
+/* .language-switcher-container {
   position: fixed;
   top: 15px;
   right: 100px;
@@ -1706,7 +2039,7 @@ const handleCountrySelect = (country) => {
   display: flex;
   align-items: center;
   gap: 16px;
-}
+} */
 /* --- END: 语言切换器样式 --- */
 
 /* --- START: 分辨率适配 --- */

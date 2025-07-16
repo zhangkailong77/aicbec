@@ -242,4 +242,50 @@ const checkDuplicatePhone = (phone) => { return phone === '13800138000'; };
 :deep(.el-upload__tip) {
   color: #6b7280;
 }
+
+/* --- START: 390px 小屏幕适配 --- */
+@media (max-width: 390px) {
+  
+  // 调整主容器的顶部间距
+  .register-container {
+    padding-top: 2rem; 
+  }
+
+  // 让白色面板全屏化，移除多余的边距和装饰
+  .panel {
+    width: 100%;
+    min-height: 100vh;
+    padding: 24px 16px; // 调整内边距
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  // 调整头部标题
+  .title {
+    font-size: 1.75rem; // 减小标题字体大小
+  }
+  .header-title {
+    font-size: 1.5rem; // 减小表单页标题字体大小
+  }
+
+  // --- 核心修改：让按钮组垂直排列 ---
+
+  .button-group {
+    flex-direction: column; // 改为垂直布局
+    gap: 16px;              // 调整垂直间距
+    margin-top: 3rem;       // 调整与标题的间距
+  }
+
+  // 让每个按钮占满宽度
+  .track-card-btn {
+    width: 100%;
+    height: 120px; // 可以适当减小高度
+  }
+  .track-card-btn .btn-title {
+    font-size: 18px; // 减小按钮内文字大小
+  }
+
+}
+/* --- END: 390px 小屏幕适配 --- */
 </style>

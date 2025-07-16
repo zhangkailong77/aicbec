@@ -4,22 +4,22 @@
     <el-form :model="form" ref="formRef" :rules="rules" class="google-style-form">
       <!-- 1. 基本信息 -->
       <div class="form-header">
-        <h2 class="form-subtitle">基本信息</h2>
+        <h2 class="form-subtitle">{{ t('formInstitution.base_info') }}</h2>
       </div>
       <div class="form-content">
         <div class="form-row">
-          <div class="row-label">院校名称</div>
+          <div class="row-label">{{ t('formInstitution.school_name') }}</div>
           <div class="row-control">
             <el-form-item prop="schoolName" class="inline-form-item">
-              <el-input v-model="form.schoolName" placeholder="请输入院校名称" />
+              <el-input v-model="form.schoolName" :placeholder="t('formInstitution.required_school_name')" />
             </el-form-item>
           </div>
         </div>
         <div class="form-row">
-          <div class="row-label">团队名称</div>
+          <div class="row-label">{{ t('formInstitution.team_name') }}</div>
           <div class="row-control">
             <el-form-item prop="teamName" class="inline-form-item">
-              <el-input v-model="form.teamName" placeholder="请输入团队名称" />
+              <el-input v-model="form.teamName" :placeholder="t('formInstitution.required_team_name')" />
             </el-form-item>
           </div>
         </div>
@@ -27,11 +27,11 @@
 
       <!-- 2. 队长信息 -->
       <div class="form-header">
-        <h2 class="form-subtitle">队长信息</h2>
+        <h2 class="form-subtitle">{{ t('formInstitution.captain_info') }}</h2>
       </div>
       <div class="form-content">
         <div class="form-row">
-          <div class="row-label">国家/地区</div>
+          <div class="row-label">{{ t('formInstitution.country') }}</div>
           <div class="row-control">
             <el-form-item prop="country" class="inline-form-item">
               <el-select-v2
@@ -44,29 +44,29 @@
           </div>
         </div>
         <div class="form-row">
-          <div class="row-label">队长姓名</div>
+          <div class="row-label">{{ t('formInstitution.captain_name') }}</div>
           <div class="row-control">
             <el-form-item prop="captainName" class="inline-form-item">
-              <el-input v-model="form.captainName" placeholder="请输入队长姓名" />
+              <el-input v-model="form.captainName" :placeholder="t('formInstitution.required_captain_name')" />
             </el-form-item>
           </div>
         </div>
         <div class="form-row">
-          <div class="row-label">队长电话</div>
+          <div class="row-label">{{ t('formInstitution.captain_contact') }}</div>
           <div class="row-control">
             <el-form-item prop="captainPhone" class="inline-form-item">
-              <el-input v-model="form.captainPhone" placeholder="请输入队长电话">
+              <el-input v-model="form.captainPhone" :placeholder="t('formInstitution.required_captain_contact')">
                 <template #prepend><span>{{ selectedCountryDialCode }}</span></template>
               </el-input>
             </el-form-item>
-            <div class="el-upload__tip" style="margin-top: 4px;">本账号作为全队登录账号</div>
+            <div class="el-upload__tip" style="margin-top: 4px;">{{ t('formInstitution.team_notice') }}</div>
           </div>
         </div>
         <div class="form-row">
-          <div class="row-label">队长邮箱</div>
+          <div class="row-label">{{ t('formInstitution.captain_email') }}</div>
           <div class="row-control">
             <el-form-item prop="captainEmail" class="inline-form-item">
-              <el-input v-model="form.captainEmail" placeholder="请输入队长邮箱" />
+              <el-input v-model="form.captainEmail" :placeholder="t('formInstitution.required_captain_email')" />
             </el-form-item>
           </div>
         </div>
@@ -74,49 +74,49 @@
 
       <!-- 3. 队员信息 -->
       <div class="form-header">
-        <h2 class="form-subtitle">队员信息</h2>
+        <h2 class="form-subtitle">{{ t('formInstitution.member_info') }}</h2>
       </div>
       <div class="form-content">
         <div class="form-row" style="background-color: #f8f9fa;">
           <div class="row-label"></div>
           <div class="row-control multi-col-row">
-            <div class="col-header">姓名</div>
-            <div class="col-header">国籍</div>
-            <div class="col-header">学校名称</div>
+            <div class="col-header">{{ t('formInstitution.member_name') }}</div>
+            <div class="col-header">{{ t('formInstitution.member_country') }}</div>
+            <div class="col-header">{{ t('formInstitution.member_school') }}</div>
           </div>
         </div>
         <template v-for="(member, index) in form.members" :key="index">
           <div class="form-row">
             <div class="row-label">
-              队员{{ index + 1 }}<span v-if="index < 2" class="required-asterisk"> *</span>
+              {{ t('formInstitution.member_order') }}{{ index + 1 }}<span v-if="index < 2" class="required-asterisk"> *</span>
             </div>
             <div class="row-control multi-col-row">
               <el-form-item :prop="'members.' + index + '.name'" :rules="rules.memberName" class="inline-form-item col">
-                <el-input v-model="member.name" placeholder="姓名" />
+                <el-input v-model="member.name" :placeholder="t('formInstitution.member_name')" />
               </el-form-item>
               <el-form-item :prop="'members.' + index + '.nationality'" class="inline-form-item col">
                 <el-select-v2
                     v-model="member.nationality"
                     :options="countryOptions"
-                    placeholder="国籍"
+                    :placeholder="t('formInstitution.member_country')"
                     filterable
                   />
               </el-form-item>
               <el-form-item :prop="'members.' + index + '.school'" :rules="rules.memberSchool" class="inline-form-item col">
-                <el-input v-model="member.school" placeholder="学校名称" />
+                <el-input v-model="member.school" :placeholder="t('formInstitution.member_school')" />
               </el-form-item>
             </div>
           </div>
         </template>
         <!-- 文件上传区域 (保留并移至此) -->
         <div class="form-row file-row-restyle">
-          <div class="row-label">佐证材料（PDF）</div>
+          <div class="row-label">{{ t('formInstitution.registration_pdf') }}</div>
           <div class="row-control">
             <el-form-item prop="registrationPdf" class="inline-form-item">
               <div v-if="!form.registrationPdfPath" class="drag-drop-area" @click="triggerFileInput('pdf')">
                 <el-icon class="upload-icon-restyle"><UploadFilled /></el-icon>
-                <p class="upload-main-text"><span class="upload-click-link">单击上传</span></p>
-                <p class="upload-sub-text">仅支持 .pdf 格式，大小不超过10MB</p>
+                <p class="upload-main-text"><span class="upload-click-link">{{ t('formSocial.upload_btn') }}</span></p>
+                <p class="upload-sub-text">{{ t('formInstitution.file_type') }}</p>
               </div>
               <div v-else class="file-info-display">
                 <el-icon class="file-icon"><Document /></el-icon>
@@ -125,32 +125,35 @@
               </div>
               <input ref="pdfFileInput" type="file" accept=".pdf" style="display: none" @change="handleFileSelect($event, 'pdf')" />
             </el-form-item>
+            <div class="el-upload__tip">
+              {{ t('formInstitution.registration_pdf_tip') }}
+            </div>
           </div>
         </div>
       </div>
       
       <!-- 4. 指导老师信息 -->
       <div class="form-header">
-        <h2 class="form-subtitle">指导老师信息</h2>
+        <h2 class="form-subtitle">{{ t('formInstitution.manager_info') }}</h2>
       </div>
       <div class="form-content">
         <template v-for="(advisor, index) in form.advisors" :key="'advisor-' + index">
             <div class="form-row">
                 <div class="row-label">
-                  指导老师{{ index + 1 }}<span v-if="index < 1" class="required-asterisk"> *</span>
+                  {{ t('formInstitution.manager_order') }}{{ index + 1 }}<span v-if="index < 1" class="required-asterisk"> *</span>
                 </div>
                 <div class="row-control multi-col-row advisor-row">
                     <el-form-item :prop="'advisors.' + index + '.name'" :rules="rules.advisorName" class="inline-form-item col">
-                        <el-input v-model="advisor.name" placeholder="姓名" />
+                        <el-input v-model="advisor.name" :placeholder="t('formInstitution.member_name')" />
                     </el-form-item>
                     <el-form-item :prop="'advisors.' + index + '.phone'" :rules="rules.advisorPhone" class="inline-form-item col">
-                        <el-input v-model="advisor.phone" placeholder="手机号" />
+                        <el-input v-model="advisor.phone" :placeholder="t('formInstitution.manager_contact')" />
                     </el-form-item>
                     <el-form-item :prop="'advisors.' + index + '.department'" :rules="rules.advisorDepartment" class="inline-form-item col">
-                        <el-input v-model="advisor.department" placeholder="学院" />
+                        <el-input v-model="advisor.department" :placeholder="t('formInstitution.manager_school')" />
                     </el-form-item>
                     <el-form-item :prop="'advisors.' + index + '.title'" :rules="rules.advisorTitle" class="inline-form-item col">
-                        <el-input v-model="advisor.title" placeholder="职务" />
+                        <el-input v-model="advisor.title" :placeholder="t('formInstitution.manager_title')" />
                     </el-form-item>
                 </div>
             </div>
@@ -168,12 +171,12 @@
     <el-dialog v-model="uploadDialogVisible" title="文件上传中" width="400px" :close-on-click-modal="false" :close-on-press-escape="false" :show-close="false">
       <div class="upload-progress"><el-progress :percentage="uploadProgress" :status="uploadProgress === 100 ? 'success' : ''" /><p class="upload-text">{{ uploadFileName }}</p></div>
     </el-dialog>
-    <el-dialog v-model="confirmDialogVisible" title="确认提交" width="400px" :close-on-click-modal="false">
-      <div class="confirm-content"><p>确认要提交此报名信息吗？</p></div>
+    <el-dialog v-model="confirmDialogVisible" :title="t('register.submit_confirm_title')" width="400px" :close-on-click-modal="false">
+      <div class="confirm-content"><p>{{ t('register.submit_confirm_content') }}</p></div>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="confirmDialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="confirmSubmit" :loading="submitting">确认提交</el-button>
+          <el-button @click="confirmDialogVisible = false">{{ t('register.submit_confirm_cancel') }}</el-button>
+          <el-button type="primary" @click="confirmSubmit" :loading="submitting">{{ t('register.submit_confirm_title') }}</el-button>
         </span>
       </template>
     </el-dialog>
@@ -238,18 +241,18 @@ const selectedCountryDialCode = computed(() => {
 const generateRequiredRule = (message) => [{ required: true, message, trigger: 'blur' }];
 
 const rules = reactive({
-  schoolName: generateRequiredRule('请输入院校名称'),
-  teamName: generateRequiredRule('请输入团队名称'),
+  schoolName: generateRequiredRule(t('formInstitution.required_school_name')),
+  teamName: generateRequiredRule(t('formInstitution.required_team_name')),
   country: [{ required: true, message: '请选择国家/地区', trigger: 'change' }],
-  captainName: generateRequiredRule('请输入队长姓名'),
-  captainPhone: generateRequiredRule('请输入队长电话'),
+  captainName: generateRequiredRule(t('formInstitution.required_captain_name')),
+  captainPhone: generateRequiredRule(t('formInstitution.required_captain_contact')),
   captainEmail: [
-    ...generateRequiredRule('请输入队长邮箱'),
-    { type: 'email', message: '请输入有效的邮箱地址', trigger: ['blur', 'change'] }
+    ...generateRequiredRule(t('formInstitution.required_captain_email')),
+    { type: 'email', message: t('formInstitution.required_right_email'), trigger: ['blur', 'change'] }
   ],
   registrationPdf: [{ 
     required: true, 
-    validator: (rule, value, callback) => form.registrationPdfPath ? callback() : callback(new Error('请上传报名表扫描件')), 
+    validator: (rule, value, callback) => form.registrationPdfPath ? callback() : callback(new Error(t('formInstitution.required_registration_pdf'))), 
     trigger: 'change' 
   }],
   // 队员和老师的规则在模板中动态应用
@@ -257,8 +260,8 @@ const rules = reactive({
     validator: (rule, value, callback) => {
       const prop = rule.field; // e.g., 'members.0.name'
       const index = parseInt(prop.split('.')[1]);
-      if (index < 3 && !value) {
-        callback(new Error(`请输入队员${index + 1}的姓名`));
+      if (index < 2 && !value) {
+        callback(new Error(t('formInstitution.required_member_name_index', { index: index + 1 })));
       } else {
         callback();
       }
@@ -269,18 +272,18 @@ const rules = reactive({
     validator: (rule, value, callback) => {
       const prop = rule.field;
       const index = parseInt(prop.split('.')[1]);
-      if (index < 3 && !value) {
-        callback(new Error(`请输入队员${index + 1}的学校`));
+      if (index < 2 && !value) {
+        callback(new Error(t('formInstitution.required_member_school_index', { index: index + 1 })));
       } else {
         callback();
       }
     },
     trigger: 'blur'
   }],
-  advisorName: [{ validator: (r, v, c) => (r.field.startsWith('advisors.0') && !v) ? c(new Error('姓名不能为空')) : c(), trigger: 'blur' }],
-  advisorPhone: [{ validator: (r, v, c) => (r.field.startsWith('advisors.0') && !v) ? c(new Error('手机号不能为空')) : c(), trigger: 'blur' }],
-  advisorDepartment: [{ validator: (r, v, c) => (r.field.startsWith('advisors.0') && !v) ? c(new Error('学院不能为空')) : c(), trigger: 'blur' }],
-  advisorTitle: [{ validator: (r, v, c) => (r.field.startsWith('advisors.0') && !v) ? c(new Error('职务不能为空')) : c(), trigger: 'blur' }],
+  advisorName: [{ validator: (r, v, c) => (r.field.startsWith('advisors.0') && !v) ? c(new Error(t('formInstitution.required_manager_name'))) : c(), trigger: 'blur' }],
+  advisorPhone: [{ validator: (r, v, c) => (r.field.startsWith('advisors.0') && !v) ? c(new Error(t('formInstitution.required_contact'))) : c(), trigger: 'blur' }],
+  advisorDepartment: [{ validator: (r, v, c) => (r.field.startsWith('advisors.0') && !v) ? c(new Error(t('formInstitution.required_manager_school'))) : c(), trigger: 'blur' }],
+  advisorTitle: [{ validator: (r, v, c) => (r.field.startsWith('advisors.0') && !v) ? c(new Error(t('formInstitution.required_manager_title'))) : c(), trigger: 'blur' }],
 });
 
 // 文件上传相关函数 (保留)
@@ -343,7 +346,7 @@ const removeFile = (type) => {
 const onFormSubmit = () => {
   formRef.value.validate((valid) => {
     if (valid) confirmDialogVisible.value = true
-    else ElMessage.error('请检查表单并填写所有必填项')
+    else ElMessage.error(t('register.required_form_notice'))
   })
 }
 
@@ -358,10 +361,10 @@ const confirmSubmit = async () => {
     await createSchoolTeam(finalForm);
     resetForm();
     confirmDialogVisible.value = false;
-    ElMessage.success('报名信息提交成功');
+    ElMessage.success(t('register.submit_success'));
   } catch (error) {
     console.error('Submit error:', error);
-    ElMessage.error('提交失败');
+    ElMessage.error(t('register.submit_fail'));
   } finally {
     submitting.value = false;
   }
@@ -609,4 +612,90 @@ const resetForm = () => {
   font-weight: bold;
   margin-left: 2px;
 }
+
+/* --- START: 390px 小屏幕适配 --- */
+@media (max-width: 390px) {
+  
+  // 调整主容器和表头
+  .google-style-container {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+  }
+  .form-header {
+    padding: 20px 16px; // 减小内边距
+  }
+  .form-header .form-subtitle {
+    font-size: 18px; // 减小标题字体
+  }
+
+  // 基础表单行改为垂直堆叠
+  .form-row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    gap: 8px;
+  }
+  .form-row .row-label {
+    width: auto;
+    padding-right: 0;
+    font-size: 13px;
+  }
+  
+  // --- 核心修改：处理多列表单 ---
+  
+  // 隐藏桌面端的多列表头
+  .multi-col-row .col-header {
+    display: none;
+  }
+
+  // 将多列容器本身也改为垂直堆叠
+  .multi-col-row {
+    flex-direction: column;
+    align-items: stretch; // 让内部项全宽
+    gap: 16px; // 增加垂直间距
+  }
+
+  // 让每个输入框都占据全部宽度
+  .multi-col-row .col {
+    flex: 1 1 100%; // 确保占满宽度
+  }
+
+  // --- 文件上传和脚部适配（与SocialForm类似） ---
+  
+  .drag-drop-area {
+    min-height: 120px;
+    padding: 15px;
+  }
+  .drag-drop-area .upload-icon-restyle {
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+  .drag-drop-area .upload-main-text,
+  .drag-drop-area .upload-sub-text {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .form-footer {
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 16px;
+  }
+  .form-footer .form-tip {
+    text-align: center;
+    font-size: 12px;
+  }
+  .submit-btn-google {
+    width: 100%;
+    padding: 18px 24px;
+    font-size: 16px;
+  }
+
+  // 弹窗适配
+  :deep(.el-dialog) {
+    width: 90vw !important;
+  }
+}
+/* --- END: 390px 小屏幕适配 --- */
 </style>

@@ -1,0 +1,139 @@
+
+main.js
+
+import './assets/main.css'
+
+import { createApp } from 'vue'
+import App from './App.vue'
+
+// 直接创建应用实例并挂载，没有中间的 app.use() 步骤
+createApp(App).mount('#app')
+
+// 或者写成更易读的格式：
+// const app = createApp(App)
+// app.mount('#app')
+
+
+
+
+
+
+
+
+
+App.vue
+
+
+<template>
+  <!-- 如果您保留了 Header，它会在这里 -->
+  <!-- <TheHeader /> -->
+
+  <main>
+    <!-- HeroSection 在页面顶部只显示一次 -->
+    <HeroSection />
+
+    <!-- 
+      使用 v-for 循环 toolGroups 数组。
+      数组中的每个 group 对象都会生成一个 ToolList 组件。
+      这里的 :title="group.title" 直接传递的是一个字符串。
+    -->
+    <ToolList v-for="group in toolGroups" :key="group.id" :title="group.title" :update-time="group.updateTime"
+      :tools="group.tools" />
+  </main>
+</template>
+
+<script setup>
+// 根据您的需要，决定是否保留 TheHeader
+// import TheHeader from './components/TheHeader.vue'; 
+import HeroSection from './components/HeroSection.vue';
+import ToolList from './components/ToolList.vue';
+
+// 导入包含多个工具组的数据
+import { toolGroups } from './data/tools.js';
+
+// 这里没有 useI18n 或其他与 i18n 相关的逻辑
+</script>
+
+<style>
+/* 引入全局样式 */
+@import './assets/main.css';
+
+/* 这里没有 language-switcher 的样式 */
+</style>
+
+
+
+
+
+
+
+Toollist
+
+
+<template>
+    <div class="tool-list-container">
+        <div class="list-header">
+            <!-- 
+        核心改动：移除了 $t() 函数，直接显示从 props 传来的 title 字符串。
+      -->
+            <h2>{{ title }}</h2>
+            <span>更新时间: {{ updateTime }}</span>
+        </div>
+        <div class="tool-grid">
+            <ToolCard v-for="tool in tools" :key="tool.id" :tool="tool" />
+        </div>
+    </div>
+</template>
+
+<script setup>
+// Script 部分不需要任何改动，它本身就和 i18n 无关
+import ToolCard from './ToolCard.vue';
+
+defineProps({
+    title: {
+        type: String,
+        required: true
+    },
+    updateTime: {
+        type: String,
+        required: true
+    },
+    tools: {
+        type: Array,
+        required: true
+    }
+});
+</script>
+
+<style scoped>
+/* 样式部分也不需要改动 */
+.tool-list-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.list-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.list-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+}
+
+.list-header span {
+    margin-left: 16px;
+    font-size: 14px;
+    color: #999;
+}
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+}
+</style>

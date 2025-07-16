@@ -88,20 +88,33 @@ $prefix-cls: #{$namespace}-layout;
     padding-right: 20px;
     box-sizing: border-box;
 
-    :deep(.custom-hover){
+    /* 临时注释掉这个规则来测试 */
+    /* :deep(.custom-hover){
       display: none;
-    }
+    } */
 
     :deep(.v-screenfull.custom-hover){
-      display: flex;
+      display: flex !important;
     }
 
     :deep(.el-dropdown.v-size-dropdown.custom-hover){
-      display: inline-flex;
+      display: inline-flex !important;
     }
 
     :deep(.v-collapse.custom-hover){
-      display: flex;
+      display: flex !important;
+    }
+
+    :deep(.v-locale-dropdown.custom-hover){
+      display: inline-flex !important;
+    }
+
+    :deep([class*="locale-dropdown"].custom-hover){
+      display: inline-flex !important;
+    }
+
+    :deep(.el-dropdown.v-locale-dropdown.custom-hover){
+      display: inline-flex !important;
     }
   }
 

@@ -99,7 +99,7 @@
               <div v-if="!form.registrationPdfPath" class="drag-drop-area" @click="triggerFileInput('pdf')">
                 <el-icon class="upload-icon-restyle"><UploadFilled /></el-icon>
                 <p class="upload-main-text"><span class="upload-click-link">{{ t('formSocial.upload_btn') }}</span></p>
-                <p class="upload-sub-text">仅支持 .pdf 格式，大小不超过10MB</p>
+                <p class="upload-sub-text">{{ t('formSocial.file_type') }}</p>
               </div>
               <div v-else class="file-info-display">
                 <el-icon class="file-icon"><Document /></el-icon>
@@ -125,12 +125,12 @@
     <el-dialog v-model="uploadDialogVisible" title="文件上传中" width="400px" :close-on-click-modal="false" :close-on-press-escape="false" :show-close="false">
       <div class="upload-progress"><el-progress :percentage="uploadProgress" :status="uploadProgress === 100 ? 'success' : ''" /><p class="upload-text">{{ uploadFileName }}</p></div>
     </el-dialog>
-    <el-dialog v-model="confirmDialogVisible" title="确认提交" width="400px" :close-on-click-modal="false">
-      <div class="confirm-content"><p>确认要提交此报名信息吗？</p></div>
+    <el-dialog v-model="confirmDialogVisible" :title="t('register.submit_confirm_title')" width="400px" :close-on-click-modal="false">
+      <div class="confirm-content"><p>{{ t('register.submit_confirm_content') }}</p></div>
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="confirmDialogVisible = false">取消</el-button>
-          <el-button type="primary" @click="confirmSubmit" :loading="submitting">确认提交</el-button>
+          <el-button @click="confirmDialogVisible = false">{{ t('register.submit_confirm_cancel') }}</el-button>
+          <el-button type="primary" @click="confirmSubmit" :loading="submitting">{{ t('register.submit_confirm_title') }}</el-button>
         </span>
       </template>
     </el-dialog>
@@ -292,7 +292,7 @@ const onFormSubmit = () => {
     if (valid) {
       confirmDialogVisible.value = true;
     } else {
-      ElMessage.error('请检查并填写所有必填项');
+      ElMessage.error(t('register.required_form_notice'));
     }
   });
 };
@@ -313,10 +313,10 @@ const confirmSubmit = async () => {
     await createSocialTeam(data);
     resetForm();
     confirmDialogVisible.value = false;
-    ElMessage.success('报名信息提交成功');
+    ElMessage.success(t('register.submit_success'));
   } catch (error) {
     console.error('Submit error:', error);
-    ElMessage.error('提交失败');
+    ElMessage.error(t('register.submit_fail'));
   } finally {
     submitting.value = false;
   }
@@ -519,4 +519,71 @@ const resetForm = () => {
 .upload-text { margin-top: 16px; color: #6b7280; font-size: 14px; }
 .confirm-content p { margin-bottom: 16px; color: #374151; font-size: 14px; text-align: center; }
 .dialog-footer { display: flex; justify-content: flex-end; gap: 12px; }
+
+/* --- START: 390px 小屏幕适配 --- */
+@media (max-width: 390px) {
+  
+  // 让主容器全宽显示，移除边框和外边距
+  .google-style-container {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+  }
+
+  // 核心：将表单的行布局从“横向”改为“纵向堆叠”
+  .form-row {
+    flex-direction: column;   // 垂直堆叠
+    align-items: flex-start;  // 元素左对齐
+    padding: 16px;            // 统一调整内边距
+    gap: 8px;                 // 在标签和输入框之间增加一点间隙
+  }
+
+  // 调整行内标签的样式
+  .form-row .row-label {
+    width: auto;              // 移除固定宽度
+    padding-right: 0;         // 移除右侧内边距
+    font-size: 13px;          // 可以适当减小字体大小
+  }
+
+  // 调整文件上传区域的大小
+  .drag-drop-area {
+    min-height: 120px;
+    padding: 15px;
+  }
+  .drag-drop-area .upload-icon-restyle {
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+  .drag-drop-area .upload-main-text,
+  .drag-drop-area .upload-sub-text {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  // 调整表单脚部布局
+  .form-footer {
+    flex-direction: column;   // 同样改为垂直堆叠
+    gap: 16px;                // 增加元素间的垂直间距
+    padding: 24px 16px;       // 调整内边距
+  }
+
+  // 让提示文本居中
+  .form-footer .form-tip {
+    text-align: center;
+    font-size: 12px;
+  }
+
+  // 让提交按钮全宽，更适合移动端点击
+  .submit-btn-google {
+    width: 100%;
+    padding: 18px 24px;
+    font-size: 16px;
+  }
+
+  // 适配弹窗宽度，防止超出屏幕
+  :deep(.el-dialog) {
+    width: 90vw !important;
+  }
+}
+/* --- END: 390px 小屏幕适配 --- */
 </style>
