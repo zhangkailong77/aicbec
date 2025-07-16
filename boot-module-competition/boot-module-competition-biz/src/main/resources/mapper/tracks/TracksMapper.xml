@@ -163,8 +163,8 @@
             #{teacherPhone2},
             #{teacherCollege2},
             #{teacherOffice2},
-            #{status},
             #{certificateUrl},
+            #{status},
             #{createTime},
             #{updateTime})
     </insert>
