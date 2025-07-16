@@ -31,8 +31,8 @@ public class TrackServiceImpl implements TrackService {
     @Resource
     private TracksMapper tracksMapper;
 
-    // @Autowired
-    // private MailService mailService;
+    @Autowired
+    private MailService mailService;
 
     // 社会赛道实现
     @Override
@@ -127,11 +127,11 @@ public class TrackServiceImpl implements TrackService {
         }
         socialTracksDO.setStatus(reviewRespVO.getStatus());
         tracksMapper.updateSocialTrack(socialTracksDO);
-        // if (reviewRespVO.getStatus() == 1) {
-        //     mailService.sendTextMailMessage(socialTracksDO.getEmail(), "社会赛道审核结果", "恭喜您！您的报名审核已通过！");
-        // } else {
-        //     mailService.sendTextMailMessage(socialTracksDO.getEmail(), "社会赛道审核结果", "很抱歉！您的报名审核未通过！");
-        // }
+        if (reviewRespVO.getStatus() == 1) {
+            mailService.sendTextMailMessage(socialTracksDO.getEmail(), "社会赛道审核结果", "恭喜您！您的报名审核已通过！");
+        } else {
+            mailService.sendTextMailMessage(socialTracksDO.getEmail(), "社会赛道审核结果", "很抱歉！您的报名审核未通过！");
+        }
         return true;
     }
 
@@ -265,11 +265,11 @@ public class TrackServiceImpl implements TrackService {
         }
         schoolTracksDO.setStatus(reviewReqVO.getStatus());
         tracksMapper.updateSchoolTrack(schoolTracksDO);
-        // if (reviewReqVO.getStatus() == 1) {
-        //     mailService.sendTextMailMessage(schoolTracksDO.getEmail(), "校园赛道审核结果", "恭喜您！您的报名审核已通过！");
-        // } else {
-        //     mailService.sendTextMailMessage(schoolTracksDO.getEmail(), "校园赛道审核结果", "很抱歉！您的报名审核未通过！");
-        // }
+        if (reviewReqVO.getStatus() == 1) {
+            mailService.sendTextMailMessage(schoolTracksDO.getLeaderEmail(), "校园赛道审核结果", "恭喜您！您的报名审核已通过！");
+        } else {
+            mailService.sendTextMailMessage(schoolTracksDO.getLeaderEmail(), "校园赛道审核结果", "很抱歉！您的报名审核未通过！");
+        }
         return true;
     }
 

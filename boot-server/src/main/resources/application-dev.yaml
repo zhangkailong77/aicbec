@@ -8,6 +8,10 @@ spring:
   autoconfigure:
     exclude:
       - com.alibaba.druid.spring.boot.autoconfigure.DruidDataSourceAutoConfigure # 排除 Druid 的自动配置，使用 dynamic-datasource-spring-boot-starter 配置多数据源
+      - org.springframework.boot.autoconfigure.quartz.QuartzAutoConfiguration # 默认 local 环境，不开启 Quartz 的自动配置
+#      - de.codecentric.boot.admin.server.config.AdminServerAutoConfiguration # 禁用 Spring Boot Admin 的 Server 的自动配置
+      - de.codecentric.boot.admin.server.ui.config.AdminServerUiAutoConfiguration # 禁用 Spring Boot Admin 的 Server UI 的自动配置
+      - de.codecentric.boot.admin.client.config.SpringBootAdminClientAutoConfiguration # 禁用 Spring Boot Admin 的 Client 的自动配置-
   datasource:
     druid: # Druid 【监控】相关的全局配置
       web-stat-filter:
@@ -44,16 +48,18 @@ spring:
       datasource:
         master:
           name: cbec_data
-          url: jdbc:mysql://47.108.203.195:13306/${spring.datasource.dynamic.datasource.master.name}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+#          url: jdbc:mysql://47.108.203.195:13306/${spring.datasource.dynamic.datasource.master.name}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+          url: jdbc:mysql://localhost:3306/${spring.datasource.dynamic.datasource.master.name}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
           driver-class-name: com.mysql.cj.jdbc.Driver
-          username: cbec_data
-          password: Yanzhi123.
+          username: root
+          password: root
         slave: # 模拟从库，可根据自己需要修改 # 模拟从库，可根据自己需要修改
           name: cbec_data
-          url: jdbc:mysql://47.108.203.195:13306/${spring.datasource.dynamic.datasource.slave.name}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+#          url: jdbc:mysql://47.108.203.195:13306/${spring.datasource.dynamic.datasource.slave.name}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+          url: jdbc:mysql://localhost:3306/${spring.datasource.dynamic.datasource.slave.name}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
           driver-class-name: com.mysql.cj.jdbc.Driver
-          username: cbec_data
-          password: Yanzhi123.
+          username: root
+          password: root
 
   # Redis 配置。Redisson 默认的配置足够使用，一般不需要进行调优
   redis:
@@ -61,6 +67,7 @@ spring:
     port: 6379 # 端口
     database: 1 # 数据库索引
     password: ruoyi123 # 密码，建议生产环境开启
+#    password: cbec.redis@@2025 # 密码，建议生产环境开启
 
 --- #################### 定时任务相关配置 ####################
 
@@ -280,11 +287,14 @@ spring:
 spring:
   mail:
     # 指定邮件服务器地址
-    host: smtp.163.com
+#    host: smtp.163.com
+    host: smtp.feishu.cn
     # 登录账户
-    username: loading_happiness@163.com
+#    username: loading_happiness@163.com
+    username: contact@aicbec.cn
     # 登录密码
-    password: QPYXgae3xLYrwa99
+#    password: QPYXgae3xLYrwa99
+    password: 8SIJFr54SW3jB8XI
     # 端口
     port: 465
     # 默认编码
