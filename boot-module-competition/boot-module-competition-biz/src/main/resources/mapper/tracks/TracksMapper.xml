@@ -3,8 +3,8 @@
 <mapper namespace="com.srwasu.module.race.dal.mysql.tracks.TracksMapper">
     <!-- 社会通道 -->
     <insert id="insertSocialTrack">
-        INSERT INTO race_tracks_social (company_name, project_name, country, project_leader, phone, email, registration_form_url, certificate_url, create_time, update_time, status)
-        VALUES (#{companyName}, #{projectName}, #{country}, #{projectLeader}, #{phone}, #{email}, #{registrationFormUrl}, #{certificateUrl}, #{createTime}, #{updateTime}, #{status})
+        INSERT INTO race_tracks_social (company_name, project_name, country, project_leader, phone, email, certificate_url, create_time, update_time, status)
+        VALUES (#{companyName}, #{projectName}, #{country}, #{projectLeader}, #{phone}, #{email}, #{certificateUrl}, #{createTime}, #{updateTime}, #{status})
     </insert>
 
     <delete id="deleteSocialTrackById">
@@ -26,7 +26,6 @@
             project_leader   = #{projectLeader},
             phone            = #{phone},
             email            = #{email},
-            registration_form_url = #{registrationFormUrl},
             certificate_url  = #{certificateUrl},
             update_time      = #{updateTime},
             status           = #{status}
@@ -106,8 +105,68 @@
 
     <!--院校通道-->
     <insert id="insertSchoolTrack">
-        INSERT INTO race_tracks_school (school_name, school_leader_name, school_leader_office, phone, email, registration_form_url, certificate_url, update_time, status, country, create_time)
-        VALUES (#{schoolName}, #{schoolLeaderName}, #{schoolLeaderOffice}, #{phone}, #{email}, #{registrationFormUrl}, #{certificateUrl}, #{updateTime}, #{status}, #{country}, #{createTime})
+        INSERT INTO race_tracks_school (
+            school_name,
+            team_name,
+            leader_name,
+            leader_country,
+            leader_phone,
+            leader_email,
+            member_name_1,
+            member_country_1,
+            member_school_1,
+            member_name_2,
+            member_country_2,
+            member_school_2,
+            member_name_3,
+            member_country_3,
+            member_school_3,
+            member_name_4,
+            member_country_4,
+            member_school_4,
+            teacher_name_1,
+            teacher_phone_1,
+            teacher_college_1,
+            teacher_office_1,
+            teacher_name_2,
+            teacher_phone_2,
+            teacher_college_2,
+            teacher_office_2,
+            certificate_url,
+            status,
+            create_time,
+            update_time)
+        VALUES (
+            #{schoolName},
+            #{teamName},
+            #{leaderName},
+            #{leaderCountry},
+            #{leaderPhone},
+            #{leaderEmail},
+            #{memberName1},
+            #{memberCountry1},
+            #{memberSchool1},
+            #{memberName2},
+            #{memberCountry2},
+            #{memberSchool2},
+            #{memberName3},
+            #{memberCountry3},
+            #{memberSchool3},
+            #{memberName4},
+            #{memberCountry4},
+            #{memberSchool4},
+            #{teacherName1},
+            #{teacherPhone1},
+            #{teacherCollege1},
+            #{teacherOffice1},
+            #{teacherName2},
+            #{teacherPhone2},
+            #{teacherCollege2},
+            #{teacherOffice2},
+            #{status},
+            #{certificateUrl},
+            #{createTime},
+            #{updateTime})
     </insert>
 
     <delete id="deleteSchoolTrackById">
@@ -124,15 +183,34 @@
     <update id="updateSchoolTrack">
         UPDATE race_tracks_school
         SET school_name          = #{schoolName},
-            school_leader_name   = #{schoolLeaderName},
-            school_leader_office = #{schoolLeaderOffice},
-            phone                = #{phone},
-            email               = #{email},
-            registration_form_url = #{registrationFormUrl},
+            team_name            = #{teamName},
+            leader_name          = #{leaderName},
+            leader_country       = #{leaderCountry},
+            leader_phone         = #{leaderPhone},
+            leader_email         = #{leaderEmail},
+            member_name_1         = #{memberName1},
+            member_country_1      = #{memberCountry1},
+            member_school_1       = #{memberSchool1},
+            member_name_2         = #{memberName2},
+            member_country_2      = #{memberCountry2},
+            member_school_2       = #{memberSchool2},
+            member_name_3         = #{memberName3},
+            member_country_3      = #{memberCountry3},
+            member_school_3       = #{memberSchool3},
+            member_name_4         = #{memberName4},
+            member_country_4      = #{memberCountry4},
+            member_school_4       = #{memberSchool4},
+            teacher_name_1        = #{teacherName1},
+            teacher_phone_1       = #{teacherPhone1},
+            teacher_college_1     = #{teacherCollege1},
+            teacher_office_1      = #{teacherOffice1},
+            teacher_name_2        = #{teacherName2},
+            teacher_phone_2       = #{teacherPhone2},
+            teacher_college_2     = #{teacherCollege2},
+            teacher_office_2      = #{teacherOffice2},
             certificate_url      = #{certificateUrl},
-            update_time          = #{updateTime},
             status               = #{status},
-            country              = #{country}
+            update_time          = #{updateTime}
         WHERE id = #{id}
     </update>
 
@@ -142,20 +220,23 @@
             <if test="schoolName != null and schoolName != ''">
                 AND school_name LIKE CONCAT('%', #{schoolName}, '%')
             </if>
-            <if test="schoolLeaderName != null and schoolLeaderName != ''">
-                AND school_leader_name LIKE CONCAT('%', #{schoolLeaderName}, '%')
+            <if test="teamName != null and teamName != ''">
+                AND team_name LIKE CONCAT('%', #{teamName}, '%')
             </if>
-            <if test="schoolLeaderOffice != null and schoolLeaderOffice != ''">
-                AND schoolLeaderOffice LIKE CONCAT('%', #{schoolLeaderOffice}, '%')
+            <if test="leaderName != null and leaderName != ''">
+                AND leader_name LIKE CONCAT('%', #{leaderName}, '%')
             </if>
-            <if test="country != null and country != ''">
-                AND country LIKE CONCAT('%', #{country}, '%')
+            <if test="leaderCountry != null and leaderCountry != ''">
+                AND leader_country LIKE CONCAT('%', #{leaderCountry}, '%')
+            </if>
+            <if test="leaderPhone != null and leaderPhone != ''">
+                AND leader_phone LIKE CONCAT('%', #{leaderPhone}, '%')
+            </if>
+            <if test="leaderEmail != null and leaderEmail != ''">
+                AND leader_email LIKE CONCAT('%', #{leaderEmail}, '%')
             </if>
             <if test="status != null">
                 AND status = #{status}
-            </if>
-            <if test="phone != null and phone != ''">
-                AND phone LIKE CONCAT('%', #{phone}, '%')
             </if>
             <if test="startTime != null and endTime != null">
                 AND create_time BETWEEN DATE_FORMAT(#{startTime}, '%Y-%m-%d %H:%i:%s') AND DATE_FORMAT(#{endTime}, '%Y-%m-%d %H:%i:%s')
@@ -166,7 +247,7 @@
     <select id="selectSchoolByPhone" resultType="com.srwasu.module.race.dal.dataobject.tracks.SchoolTracksDO">
         SELECT *
         FROM race_tracks_school
-        WHERE phone = #{phone}
+        WHERE leader_phone = #{leaderPhone}
             LIMIT 1
     </select>
 
@@ -180,20 +261,23 @@
             <if test="schoolName != null and schoolName != ''">
                 AND school_name LIKE CONCAT('%', #{schoolName}, '%')
             </if>
-            <if test="schoolLeaderName != null and schoolLeaderName != ''">
-                AND school_leader_name LIKE CONCAT('%', #{schoolLeaderName}, '%')
+            <if test="teamName != null and teamName != ''">
+                AND team_name LIKE CONCAT('%', #{teamName}, '%')
             </if>
-            <if test="schoolLeaderOffice != null and schoolLeaderOffice != ''">
-                AND schoolLeaderOffice LIKE CONCAT('%', #{schoolLeaderOffice}, '%')
+            <if test="leaderName != null and leaderName != ''">
+                AND leader_name LIKE CONCAT('%', #{leaderName}, '%')
             </if>
-            <if test="country != null and country != ''">
-                AND country LIKE CONCAT('%', #{country}, '%')
+            <if test="leaderCountry != null and leaderCountry != ''">
+                AND leader_country LIKE CONCAT('%', #{leaderCountry}, '%')
+            </if>
+            <if test="leaderPhone != null and leaderPhone != ''">
+                AND leader_phone LIKE CONCAT('%', #{leaderPhone}, '%')
+            </if>
+            <if test="leaderEmail != null and leaderEmail != ''">
+                AND leader_email LIKE CONCAT('%', #{leaderEmail}, '%')
             </if>
             <if test="status != null">
                 AND status = #{status}
-            </if>
-            <if test="phone != null and phone != ''">
-                AND phone LIKE CONCAT('%', #{phone}, '%')
             </if>
             <if test="startTime != null and endTime != null">
                 AND create_time BETWEEN DATE_FORMAT(#{startTime}, '%Y-%m-%d %H:%i:%s') AND DATE_FORMAT(#{endTime}, '%Y-%m-%d %H:%i:%s')

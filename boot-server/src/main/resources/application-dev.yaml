@@ -44,16 +44,16 @@ spring:
       datasource:
         master:
           name: cbec_data
-          url: jdbc:mysql://localhost:3306/${spring.datasource.dynamic.datasource.master.name}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+          url: jdbc:mysql://47.108.203.195:13306/${spring.datasource.dynamic.datasource.master.name}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
           driver-class-name: com.mysql.cj.jdbc.Driver
-          username: root
-          password: root
+          username: cbec_data
+          password: Yanzhi123.
         slave: # 模拟从库，可根据自己需要修改 # 模拟从库，可根据自己需要修改
           name: cbec_data
-          url: jdbc:mysql://localhost:3306/${spring.datasource.dynamic.datasource.slave.name}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+          url: jdbc:mysql://47.108.203.195:13306/${spring.datasource.dynamic.datasource.slave.name}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
           driver-class-name: com.mysql.cj.jdbc.Driver
-          username: root
-          password: root
+          username: cbec_data
+          password: Yanzhi123.
 
   # Redis 配置。Redisson 默认的配置足够使用，一般不需要进行调优
   redis:
@@ -275,3 +275,27 @@ spring:
   jackson:
     date-format: yyyy-MM-dd HH:mm:ss  # 全局日期格式
     time-zone: GMT+8                  # 时区
+
+--- #################### 邮件相关配置 ####################
+spring:
+  mail:
+    # 指定邮件服务器地址
+    host: smtp.163.com
+    # 登录账户
+    username: loading_happiness@163.com
+    # 登录密码
+    password: QPYXgae3xLYrwa99
+    # 端口
+    port: 465
+    # 默认编码
+    default-encoding: UTF-8
+    # 使用的协议
+    protocol: smtps
+    # 其他的属性
+    properties:
+      "mail.smtp.connectiontimeout": 5000
+      "mail.smtp.timeout": 3000
+      "mail.smtp.writetimeout": 5000
+      "mail.smtp.auth": true
+      "mail.smtp.starttls.enable": true
+      "mail.smtp.starttls.required": true

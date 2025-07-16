@@ -5,6 +5,8 @@ import com.srwasu.module.race.controller.admin.tracks.vo.*;
 import com.srwasu.module.race.dal.dataobject.tracks.SchoolTracksDO;
 import com.srwasu.module.race.dal.dataobject.tracks.SocialTracksDO;
 import com.srwasu.module.race.dal.mysql.tracks.TracksMapper;
+import com.srwasu.module.race.service.mail.MailService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -28,6 +30,9 @@ public class TrackServiceImpl implements TrackService {
 
     @Resource
     private TracksMapper tracksMapper;
+
+    // @Autowired
+    // private MailService mailService;
 
     // 社会赛道实现
     @Override
@@ -53,7 +58,6 @@ public class TrackServiceImpl implements TrackService {
         socialTracksDO.setProjectLeader(createReqVO.getProjectLeader());
         socialTracksDO.setPhone(createReqVO.getPhone());
         socialTracksDO.setEmail(createReqVO.getEmail());
-        socialTracksDO.setRegistrationFormUrl(createReqVO.getRegistrationFormUrl());
         socialTracksDO.setCertificateUrl(createReqVO.getCertificateUrl());
         socialTracksDO.setStatus(0);
         socialTracksDO.setCreateTime(LocalDateTime.now());
@@ -65,7 +69,14 @@ public class TrackServiceImpl implements TrackService {
     public void updateSocialTrack(SocialTrackSaveReqVO updateReqVO) {
         SocialTracksDO socialTracksDO = tracksMapper.selectSocialTrackById(updateReqVO.getId());
         if (socialTracksDO == null) {
-            throw new RuntimeException("社会赛道队伍不存在");
+            throw exception(TEAMS_NOT_EXISTS);
+        }
+        if (!isValidPhoneNumber(updateReqVO.getPhone())) {
+            throw exception(PHONE_CAN_NOT); // 手机号无效
+        }
+
+        if (!isValidEmail(updateReqVO.getEmail())) {
+            throw exception(EMAIL_CAN_NOT); // 邮箱无效
         }
         socialTracksDO.setCompanyName(updateReqVO.getCompanyName());
         socialTracksDO.setProjectName(updateReqVO.getProjectName());
@@ -73,7 +84,6 @@ public class TrackServiceImpl implements TrackService {
         socialTracksDO.setProjectLeader(updateReqVO.getProjectLeader());
         socialTracksDO.setPhone(updateReqVO.getPhone());
         socialTracksDO.setEmail(updateReqVO.getEmail());
-        socialTracksDO.setRegistrationFormUrl(updateReqVO.getRegistrationFormUrl());
         socialTracksDO.setCertificateUrl(updateReqVO.getCertificateUrl());
         socialTracksDO.setStatus(updateReqVO.getStatus());
         socialTracksDO.setUpdateTime(LocalDateTime.now());
@@ -117,32 +127,56 @@ public class TrackServiceImpl implements TrackService {
         }
         socialTracksDO.setStatus(reviewRespVO.getStatus());
         tracksMapper.updateSocialTrack(socialTracksDO);
+        // if (reviewRespVO.getStatus() == 1) {
+        //     mailService.sendTextMailMessage(socialTracksDO.getEmail(), "社会赛道审核结果", "恭喜您！您的报名审核已通过！");
+        // } else {
+        //     mailService.sendTextMailMessage(socialTracksDO.getEmail(), "社会赛道审核结果", "很抱歉！您的报名审核未通过！");
+        // }
         return true;
     }
 
     // 校园赛道实现
     @Override
     public Integer createSchoolTrack(SchoolTrackSaveReqVO createReqVO) {
-        if (!isValidPhoneNumber(createReqVO.getPhone())) {
+        if (!isValidPhoneNumber(createReqVO.getLeaderPhone())) {
             throw exception(PHONE_CAN_NOT); // 手机号无效
         }
 
-        if (!isValidEmail(createReqVO.getEmail())) {
+        if (!isValidEmail(createReqVO.getLeaderEmail())) {
             throw exception(EMAIL_CAN_NOT); // 邮箱无效
         }
 
-        SchoolTracksDO existing = tracksMapper.selectSchoolByPhone(createReqVO.getPhone());
+        SchoolTracksDO existing = tracksMapper.selectSchoolByPhone(createReqVO.getLeaderPhone());
         if (existing != null) {
             throw exception(PHONE_IS_EXISTS);
         }
         SchoolTracksDO schoolTracksDO = new SchoolTracksDO();
         schoolTracksDO.setSchoolName(createReqVO.getSchoolName());
-        schoolTracksDO.setSchoolLeaderName(createReqVO.getSchoolLeaderName());
-        schoolTracksDO.setSchoolLeaderOffice(createReqVO.getSchoolLeaderOffice());
-        schoolTracksDO.setCountry(createReqVO.getCountry());
-        schoolTracksDO.setPhone(createReqVO.getPhone());
-        schoolTracksDO.setEmail(createReqVO.getEmail());
-        schoolTracksDO.setRegistrationFormUrl(createReqVO.getRegistrationFormUrl());
+        schoolTracksDO.setTeamName(createReqVO.getTeamName());
+        schoolTracksDO.setLeaderName(createReqVO.getLeaderName());
+        schoolTracksDO.setLeaderCountry(createReqVO.getLeaderCountry());
+        schoolTracksDO.setLeaderPhone(createReqVO.getLeaderPhone());
+        schoolTracksDO.setLeaderEmail(createReqVO.getLeaderEmail());
+        schoolTracksDO.setMemberName1(createReqVO.getMemberName1());
+        schoolTracksDO.setMemberCountry1(createReqVO.getMemberCountry1());
+        schoolTracksDO.setMemberSchool1(createReqVO.getMemberSchool1());
+        schoolTracksDO.setMemberName2(createReqVO.getMemberName2());
+        schoolTracksDO.setMemberCountry2(createReqVO.getMemberCountry2());
+        schoolTracksDO.setMemberSchool2(createReqVO.getMemberSchool2());
+        schoolTracksDO.setMemberName3(createReqVO.getMemberName3());
+        schoolTracksDO.setMemberCountry3(createReqVO.getMemberCountry3());
+        schoolTracksDO.setMemberSchool3(createReqVO.getMemberSchool3());
+        schoolTracksDO.setMemberName4(createReqVO.getMemberName4());
+        schoolTracksDO.setMemberCountry4(createReqVO.getMemberCountry4());
+        schoolTracksDO.setMemberSchool4(createReqVO.getMemberSchool4());
+        schoolTracksDO.setTeacherName1(createReqVO.getTeacherName1());
+        schoolTracksDO.setTeacherPhone1(createReqVO.getTeacherPhone1());
+        schoolTracksDO.setTeacherCollege1(createReqVO.getTeacherCollege1());
+        schoolTracksDO.setTeacherOffice1(createReqVO.getTeacherOffice1());
+        schoolTracksDO.setTeacherName2(createReqVO.getTeacherName2());
+        schoolTracksDO.setTeacherPhone2(createReqVO.getTeacherPhone2());
+        schoolTracksDO.setTeacherCollege2(createReqVO.getTeacherCollege2());
+        schoolTracksDO.setTeacherOffice2(createReqVO.getTeacherOffice2());
         schoolTracksDO.setCertificateUrl(createReqVO.getCertificateUrl());
         schoolTracksDO.setStatus(0);
         schoolTracksDO.setCreateTime(LocalDateTime.now());
@@ -156,13 +190,39 @@ public class TrackServiceImpl implements TrackService {
         if (schoolTracksDO == null) {
             throw exception(TEAMS_NOT_EXISTS);
         }
+        if (!isValidPhoneNumber(updateReqVO.getLeaderPhone())) {
+            throw exception(PHONE_CAN_NOT); // 手机号无效
+        }
+
+        if (!isValidEmail(updateReqVO.getLeaderEmail())) {
+            throw exception(EMAIL_CAN_NOT); // 邮箱无效
+        }
         schoolTracksDO.setSchoolName(updateReqVO.getSchoolName());
-        schoolTracksDO.setSchoolLeaderName(updateReqVO.getSchoolLeaderName());
-        schoolTracksDO.setSchoolLeaderOffice(updateReqVO.getSchoolLeaderOffice());
-        schoolTracksDO.setCountry(updateReqVO.getCountry());
-        schoolTracksDO.setPhone(updateReqVO.getPhone());
-        schoolTracksDO.setEmail(updateReqVO.getEmail());
-        schoolTracksDO.setRegistrationFormUrl(updateReqVO.getRegistrationFormUrl());
+        schoolTracksDO.setTeamName(updateReqVO.getTeamName());
+        schoolTracksDO.setLeaderName(updateReqVO.getLeaderName());
+        schoolTracksDO.setLeaderCountry(updateReqVO.getLeaderCountry());
+        schoolTracksDO.setLeaderPhone(updateReqVO.getLeaderPhone());
+        schoolTracksDO.setLeaderEmail(updateReqVO.getLeaderEmail());
+        schoolTracksDO.setMemberName1(updateReqVO.getMemberName1());
+        schoolTracksDO.setMemberCountry1(updateReqVO.getMemberCountry1());
+        schoolTracksDO.setMemberSchool1(updateReqVO.getMemberSchool1());
+        schoolTracksDO.setMemberName2(updateReqVO.getMemberName2());
+        schoolTracksDO.setMemberCountry2(updateReqVO.getMemberCountry2());
+        schoolTracksDO.setMemberSchool2(updateReqVO.getMemberSchool2());
+        schoolTracksDO.setMemberName3(updateReqVO.getMemberName3());
+        schoolTracksDO.setMemberCountry3(updateReqVO.getMemberCountry3());
+        schoolTracksDO.setMemberSchool3(updateReqVO.getMemberSchool3());
+        schoolTracksDO.setMemberName4(updateReqVO.getMemberName4());
+        schoolTracksDO.setMemberCountry4(updateReqVO.getMemberCountry4());
+        schoolTracksDO.setMemberSchool4(updateReqVO.getMemberSchool4());
+        schoolTracksDO.setTeacherName1(updateReqVO.getTeacherName1());
+        schoolTracksDO.setTeacherPhone1(updateReqVO.getTeacherPhone1());
+        schoolTracksDO.setTeacherCollege1(updateReqVO.getTeacherCollege1());
+        schoolTracksDO.setTeacherOffice1(updateReqVO.getTeacherOffice1());
+        schoolTracksDO.setTeacherName2(updateReqVO.getTeacherName2());
+        schoolTracksDO.setTeacherPhone2(updateReqVO.getTeacherPhone2());
+        schoolTracksDO.setTeacherCollege2(updateReqVO.getTeacherCollege2());
+        schoolTracksDO.setTeacherOffice2(updateReqVO.getTeacherOffice2());
         schoolTracksDO.setCertificateUrl(updateReqVO.getCertificateUrl());
         schoolTracksDO.setStatus(updateReqVO.getStatus());
         schoolTracksDO.setUpdateTime(LocalDateTime.now());
@@ -205,6 +265,11 @@ public class TrackServiceImpl implements TrackService {
         }
         schoolTracksDO.setStatus(reviewReqVO.getStatus());
         tracksMapper.updateSchoolTrack(schoolTracksDO);
+        // if (reviewReqVO.getStatus() == 1) {
+        //     mailService.sendTextMailMessage(schoolTracksDO.getEmail(), "校园赛道审核结果", "恭喜您！您的报名审核已通过！");
+        // } else {
+        //     mailService.sendTextMailMessage(schoolTracksDO.getEmail(), "校园赛道审核结果", "很抱歉！您的报名审核未通过！");
+        // }
         return true;
     }
 
@@ -221,7 +286,6 @@ public class TrackServiceImpl implements TrackService {
         respVO.setProjectLeader(socialTracksDO.getProjectLeader());
         respVO.setPhone(socialTracksDO.getPhone());
         respVO.setEmail(socialTracksDO.getEmail());
-        respVO.setRegistrationFormUrl(socialTracksDO.getRegistrationFormUrl());
         respVO.setCertificateUrl(socialTracksDO.getCertificateUrl());
         respVO.setUpdateTime(socialTracksDO.getUpdateTime());
         respVO.setStatus(socialTracksDO.getStatus());
@@ -235,12 +299,31 @@ public class TrackServiceImpl implements TrackService {
         SchoolTrackRespVO respVO = new SchoolTrackRespVO();
         respVO.setId(schoolTracksDO.getId());
         respVO.setSchoolName(schoolTracksDO.getSchoolName());
-        respVO.setSchoolLeaderName(schoolTracksDO.getSchoolLeaderName());
-        respVO.setSchoolLeaderOffice(schoolTracksDO.getSchoolLeaderOffice());
-        respVO.setCountry(schoolTracksDO.getCountry());
-        respVO.setPhone(schoolTracksDO.getPhone());
-        respVO.setEmail(schoolTracksDO.getEmail());
-        respVO.setRegistrationFormUrl(schoolTracksDO.getRegistrationFormUrl());
+        respVO.setTeamName(schoolTracksDO.getTeamName());
+        respVO.setLeaderName(schoolTracksDO.getLeaderName());
+        respVO.setLeaderCountry(schoolTracksDO.getLeaderCountry());
+        respVO.setLeaderPhone(schoolTracksDO.getLeaderPhone());
+        respVO.setLeaderEmail(schoolTracksDO.getLeaderEmail());
+        respVO.setMemberName1(schoolTracksDO.getMemberName1());
+        respVO.setMemberCountry1(schoolTracksDO.getMemberCountry1());
+        respVO.setMemberSchool1(schoolTracksDO.getMemberSchool1());
+        respVO.setMemberName2(schoolTracksDO.getMemberName2());
+        respVO.setMemberCountry2(schoolTracksDO.getMemberCountry2());
+        respVO.setMemberSchool2(schoolTracksDO.getMemberSchool2());
+        respVO.setMemberName3(schoolTracksDO.getMemberName3());
+        respVO.setMemberCountry3(schoolTracksDO.getMemberCountry3());
+        respVO.setMemberSchool3(schoolTracksDO.getMemberSchool3());
+        respVO.setMemberName4(schoolTracksDO.getMemberName4());
+        respVO.setMemberCountry4(schoolTracksDO.getMemberCountry4());
+        respVO.setMemberSchool4(schoolTracksDO.getMemberSchool4());
+        respVO.setTeacherName1(schoolTracksDO.getTeacherName1());
+        respVO.setTeacherPhone1(schoolTracksDO.getTeacherPhone1());
+        respVO.setTeacherCollege1(schoolTracksDO.getTeacherCollege1());
+        respVO.setTeacherOffice1(schoolTracksDO.getTeacherOffice1());
+        respVO.setTeacherName2(schoolTracksDO.getTeacherName2());
+        respVO.setTeacherPhone2(schoolTracksDO.getTeacherPhone2());
+        respVO.setTeacherCollege2(schoolTracksDO.getTeacherCollege2());
+        respVO.setTeacherOffice2(schoolTracksDO.getTeacherOffice2());
         respVO.setCertificateUrl(schoolTracksDO.getCertificateUrl());
         respVO.setUpdateTime(schoolTracksDO.getUpdateTime());
         respVO.setStatus(schoolTracksDO.getStatus());
