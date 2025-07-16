@@ -1,4 +1,17 @@
 <template>
+  <!-- <header class="app-header">
+    <div class="header-content">
+      <nav class="main-nav">
+        <a href="http://localhost:5173/">首页</a>
+        <a href="http://localhost:8080/" target="_blank">AI竞赛工具库</a>
+        <a href="#">商品库</a>
+      </nav>
+
+      <div class="header-right">
+        <LanguageSwitcher />
+      </div>
+    </div>
+  </header> -->
   <div class="language-switcher-container">
     <LanguageSwitcher />
   </div>
@@ -40,6 +53,82 @@
             </div>
             <button class="solid-btn" @click="handleJudgeLogin">{{ $t('home.btn_judge') }}</button>
           </div>
+
+          <!-- START: 新增的三个静态信息卡片 -->
+          <div class="info-card-container">
+
+            <!-- 卡片 1: AI 跨电工具库 - 改为链接 -->
+            <a 
+              href="http://localhost:8080/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="news-item news-item--static"
+            >
+              <div class="news-text">
+                <p class="news-title">AI 跨电工具库</p>
+                <p class="news-message">
+                  大赛所提供的AI 竞赛工具
+                </p>
+              </div>
+            </a>
+
+            <!-- 卡片 2: 东盟选品库 - 改为链接 -->
+            <a 
+              href="http://localhost:8081/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="news-item news-item--static"
+            >
+              <div class="news-text">
+                <p class="news-title">东盟选品库</p>
+                <p class="news-message">
+                  东盟选品库
+                </p>
+              </div>
+            </a>
+
+            <!-- 卡片 3: AI 跨电技能培训 - 添加点击事件以打开弹窗 -->
+            <div 
+              class="news-item news-item--static" 
+              @click="openNewsDetail(logoLinkCards[2])"
+            >
+              <div class="news-text">
+                <p class="news-title">AI 跨电技能培训</p>
+                <p class="news-message">
+                  AI 跨电技能培训
+                </p>
+              </div>
+            </div>
+
+          </div>
+          <!-- END: 新增的三个静态信息卡片 -->
+
+          <!-- START: 新增的三个 Logo 链接卡片 (混合功能版) -->
+          <!-- <div class="info-card-container">
+            <template v-for="card in logoLinkCards" :key="card.id">
+              
+              <a
+                v-if="card.websiteUrl"
+                :href="card.websiteUrl"
+                class="partner-card"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img :src="card.logo" :alt="card.name" class="partner-logo" />
+              </a>
+
+              <div
+                v-else
+                class="partner-card"
+                @click="openNewsDetail(card)"
+              >
+                <img :src="card.logo" :alt="card.name" class="partner-logo" />
+              </div>
+
+            </template>
+          </div> -->
+          <!-- END: 新增的三个 Logo 链接卡片 -->
+          
 
           <!-- 新闻轮播 -->
           <div class="marquee-container">
@@ -102,13 +191,6 @@
               <!-- <p class="partners-subtitle">一些描述文字...</p> -->
             </div>
             <div class="partners-grid">
-              <!-- 
-                【核心修改】
-                - 将 v-for 所在的元素从 div 改为 a 标签。
-                - :href 绑定到 partner.websiteUrl。
-                - target="_blank" 让链接在新标签页中打开。
-                - rel="noopener noreferrer" 是出于安全考虑。
-              -->
               <a
                 v-for="partner in investorPartners"
                 :key="partner.id"
@@ -404,6 +486,60 @@ const investorPartners = ref([
     websiteUrl: 'https://www.tembusutech.com.sg/zh',
   },
 ])
+
+// --- START: 新增的三个 Logo 链接卡片数据 (混合版) ---
+const logoLinkCards = ref([
+  // 卡片 1: 点击跳转链接
+  { 
+    id: 'tool-library', 
+    name: 'AI竞赛工具库', 
+    logo: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=870&auto=format&fit=crop', 
+    websiteUrl: 'http://localhost:8080/'
+  },
+  // 卡片 2: 点击跳转链接
+  { 
+    id: 'expert-list', 
+    name: '评审专家名单', 
+    logo: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?q=80&w=870&auto=format&fit=crop', 
+    websiteUrl: 'http://localhost:8081/'
+  },
+  // 卡片 3: 点击打开弹窗
+{
+  id: 'partner-info',
+  name: 'AI 跨电技能培训',
+  logo: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=869&auto=format&fit=crop',
+  // --- 下面是弹窗所需的内容 ---
+  badgeText: '合作',
+  badgeColor: '#4caf50', // 绿色
+  title: 'AI 跨电技能培训',
+  fullContent: `
+    <h2>AI 跨电技能培训</h2>
+    <p class="news-date">我们与行业领先者携手共进。</p>
+    
+    <!-- [新增] 开始：按钮被移动到了这里 -->
+    <a 
+      href="https://www.your-target-website.com" 
+      target="_blank" 
+      rel="noopener noreferrer" 
+      class="modal-action-button"
+    >
+      去学习
+    </a>
+    <!-- [新增] 结束 -->
+
+    <div class="news-content">
+      <p>我们非常荣幸能与众多行业的领导者建立战略合作关系。这些合作不仅为大赛提供了宝贵的技术和资源支持，也为参赛选手提供了与顶尖企业交流和学习的绝佳机会。</p>
+      <ul>
+        <li><strong>技术支持:</strong> 合作伙伴提供最新的AI平台和云计算资源。</li>
+        <li><strong>行业洞察:</strong> 专家分享跨境电商领域的最新趋势和挑战。</li>
+        <li><strong>就业机会:</strong> 优秀参赛者将有机会获得实习或全职工作推荐。</li>
+      </ul>
+      <p>我们相信，通过强强联合，能够共同推动AI技术在电商领域的创新和发展。</p>
+    </div>
+  `
+}
+])
+// --- END: 新增的三个 Logo 链接卡片数据 ---
 
 const { t } = useI18n()
 const router = useRouter()
@@ -859,8 +995,52 @@ const handleCountrySelect = (country) => {
   align-items: center;
   overflow: visible;
 }
-
 /* --- END: 布局和基础样式 --- */
+
+
+/* 1. 新增信息卡片容器的样式 */
+.info-card-container {
+  display: flex;
+  justify-content: center;
+  gap: 100px; /* 与 .partners-grid 的 gap 保持一致 */
+  width: 100%;
+  /* 调整宽度以更好地适应三个卡片: (卡片宽度 + gap) * 3 */
+  /* 这里我们给一个大致的宽度，flexbox 会自动处理 */
+  max-width: 1600px; 
+  margin: 4rem auto 0;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+  margin-top: 10rem;
+}
+
+/* --- START: 调整顶部三张卡片的大小 --- */
+
+.info-card-container .partner-card {
+  /* 
+    在这里设置您想要的尺寸。
+    您可以根据需要自由修改下面的宽度和高度值。
+  */
+  width: 300px;  /* 设置卡片宽度 */
+  height: 200px; /* 设置卡片高度 */
+}
+
+/* --- END: 调整顶部三张卡片的大小 --- */
+
+/* 2. 移除静态卡片的交互效果 */
+.news-item--static {
+  cursor: default; /* 鼠标指针变为默认样式 */
+}
+
+.news-item--static:hover {
+  transform: none; /* 移除鼠标悬浮时的上移效果 */
+  /* 让盒阴影与默认状态保持一致 */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); 
+}
+
+.news-item--static:hover .news-title {
+  color: #333; /* 确保标题在悬浮时颜色不变 */
+}
+
 
 /* --- START: 新闻轮播样式 --- */
 .marquee-container {
@@ -870,7 +1050,7 @@ const handleCountrySelect = (country) => {
   margin: 2rem auto;
   padding: 0 50px;
   box-sizing: border-box;
-  margin-top: 25rem; // 调整按钮和新闻部分之间的间距
+  margin-top: 10rem; // 调整按钮和新闻部分之间的间距
 }
 
 .marquee-wrapper {
@@ -1530,6 +1710,30 @@ const handleCountrySelect = (country) => {
     margin-bottom: 2.5rem;
   }
 
+  /* [新增] 开始：为弹窗内的操作按钮添加样式 */
+  :deep(.modal-action-button) {
+    display: inline-block;
+    background-color: #1976d2; /* 沿用现有主题色 */
+    color: #fff;
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    /* [新增] 设置按钮与下方主要内容的间距 */
+    margin-bottom: 2.5rem;
+  }
+
+  :deep(.modal-action-button:hover) {
+    background-color: #1565c0; /* 鼠标悬停时加深颜色 */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+  /* [新增] 结束 */
+
   :deep(.news-content) {
     font-size: 1.05rem;
     line-height: 1.8;
@@ -1827,7 +2031,7 @@ const handleCountrySelect = (country) => {
 }
 
 /* --- START: 语言切换器样式 --- */
-.language-switcher-container {
+/* .language-switcher-container {
   position: fixed;
   top: 15px;
   right: 100px;
@@ -1835,7 +2039,7 @@ const handleCountrySelect = (country) => {
   display: flex;
   align-items: center;
   gap: 16px;
-}
+} */
 /* --- END: 语言切换器样式 --- */
 
 /* --- START: 分辨率适配 --- */

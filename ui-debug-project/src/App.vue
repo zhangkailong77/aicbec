@@ -1,9 +1,9 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { RouterView } from 'vue-router' // 移除 RouterLink 导入
+import { RouterView, RouterLink } from 'vue-router' // 移除 RouterLink 导入
 import AuroraBackground from './components/AuroraBackground.vue'
-// import LanguageSwitcher from './components/LanguageSwitcher.vue';
+import LanguageSwitcher from './components/LanguageSwitcher.vue';
 import { User } from '@element-plus/icons-vue'
 
 const { t } = useI18n()
@@ -19,18 +19,12 @@ const handleAdminRedirect = () => {
 <template>
   <AuroraBackground :radialGradient="true">
     <div class="global-ui-container">
-      <!-- 语言切换器 -->
-      <!-- <LanguageSwitcher /> -->
-
-      <!-- MODIFIED: Changed to button with click handler for redirect -->
-      <button @click="handleAdminRedirect" class="admin-entry-btn" :data-tooltip="adminTooltipText">
+      <!-- <button @click="handleAdminRedirect" class="admin-entry-btn" :data-tooltip="adminTooltipText">
         <el-icon><User /></el-icon>
-      </button>
+      </button> -->
     </div>
-
     <router-view />
   </AuroraBackground>
-
   <!-- <div class="bottom">闽ICP备2023022185号 版权所有@颜值立方</div> -->
 </template>
 
@@ -94,7 +88,8 @@ html {
   justify-content: center;
   width: 40px;
   height: 40px;
-  margin-bottom: 350px; 
+  margin-bottom: 320px; 
+  // z-index: 901;
 
   
   background-color: rgba(0, 0, 0, 0.8);
@@ -165,7 +160,7 @@ html {
   .global-ui-container {
     /* 在1920px的屏幕上，可以设置一个舒适的顶部和右侧间距 */
     padding-top: 24px;
-    padding-right: 20px; /* 让它离右边缘远一点，显得更大气 */
+    padding-right: 15px; /* 让它离右边缘远一点，显得更大气 */
 
     // justify-content: center;
     
@@ -183,7 +178,7 @@ html {
     width: 44px;
     height: 44px;
     margin: 0;
-    margin-bottom: 40px; 
+    margin-bottom: 15px; 
 
     /* 联动调整内部图标的大小 */
     .el-icon {
