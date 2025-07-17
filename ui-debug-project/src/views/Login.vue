@@ -499,22 +499,22 @@ const logoLinkCards = ref([
   // 卡片 2: 点击跳转链接
   { 
     id: 'expert-list', 
-    name: '评审专家名单', 
+    name: '东盟选品库', 
     logo: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?q=80&w=870&auto=format&fit=crop', 
     websiteUrl: 'http://localhost:8081/'
   },
   // 卡片 3: 点击打开弹窗
 {
   id: 'partner-info',
-  name: 'AI 跨电技能培训',
+  name: '“AI+跨境电商”创新应用大赛培训方案',
   logo: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=869&auto=format&fit=crop',
   // --- 下面是弹窗所需的内容 ---
-  badgeText: '合作',
-  badgeColor: '#4caf50', // 绿色
-  title: 'AI 跨电技能培训',
+  // badgeText: '合作',
+  // badgeColor: '#4caf50', // 绿色
+  title: '“AI+跨境电商”创新应用大赛培训方案',
   fullContent: `
-    <h2>AI 跨电技能培训</h2>
-    <p class="news-date">我们与行业领先者携手共进。</p>
+    <h2>“AI+跨境电商”创新应用大赛培训方案</h2>
+    <p class="news-date"></p>
     
     <!-- [新增] 开始：按钮被移动到了这里 -->
     <a 
@@ -528,13 +528,232 @@ const logoLinkCards = ref([
     <!-- [新增] 结束 -->
 
     <div class="news-content">
-      <p>我们非常荣幸能与众多行业的领导者建立战略合作关系。这些合作不仅为大赛提供了宝贵的技术和资源支持，也为参赛选手提供了与顶尖企业交流和学习的绝佳机会。</p>
-      <ul>
-        <li><strong>技术支持:</strong> 合作伙伴提供最新的AI平台和云计算资源。</li>
-        <li><strong>行业洞察:</strong> 专家分享跨境电商领域的最新趋势和挑战。</li>
-        <li><strong>就业机会:</strong> 优秀参赛者将有机会获得实习或全职工作推荐。</li>
-      </ul>
-      <p>我们相信，通过强强联合，能够共同推动AI技术在电商领域的创新和发展。</p>
+      <strong>A培训方案（适用于中国选手，中文版，一共18门课程，每门1小时）</strong>
+      <table style="width: 100%; border-collapse: collapse; border: 1px solid #ccc;">
+        <thead>
+          <tr>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: center;"><b>序列</b></th>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: center;"><b>主题</b></th>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: left;"><b>内容</b></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">1</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电商生态基础与团队建设</b><br>授课专家：卢传胜</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.跨境电商发展现状与核心特征<br>2.跨境电商与传统外贸对比<br>3.跨境电商业务流程揭秘<br>4.跨境电商团队架构与角色分工<br>5.跨境电商团队协作与管理<br>6.跨境电商文化融合与跨文化管理</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">2</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电商品类规划</b><br>授课专家：卢传胜</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.品类选择逻辑与市场趋势<br>2.选品策略与数据分析<br>3.供应链与成本控制<br>4.品类生命周期管理<br>5.案例分析与工具应用</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">3</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电商市场调研与选品</b><br>授课专家：卢传胜</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.市场调研方法论与工具<br>2.区域市场深度解析<br>3.选品全流程实操<br>4.供应链与合规验证<br>5.案例分析与实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">4</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电商摄影美工与视觉传达</b><br>授课专家：龙登科</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.视觉营销基础理论<br>2.商品拍摄与后期处理<br>3.主图与详情页设计<br>4.店铺装修与品牌调性<br>5.视频与动态视觉设计<br>6.案例分析与实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">5</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电商商品定价</b><br>授课专家：龙登科</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.定价模型与成本核算<br>2.竞争导向定价策略<br>3.市场进入与动态定价<br>4.心理定价与促销设计<br>5.案例分析与工具应用</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">6</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电商商品发布与管理</b><br>授课专家：龙登科</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.平台规则与发布流程<br>2.Listing 优化与 A/B 测试<br>3.库存与订单管理<br>4.商品生命周期管理<br>5.数据监控与迭代</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">7</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电商营销推广</b><br>授课专家：卢传胜</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.站内流量获取策略<br>2.站外引流与社媒营销<br>3.内容营销与用户运营<br>4.数据分析与效果优化<br>5.案例分析与实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">8</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电商客户服务与跨文化交际</b><br>授课专家：卢传胜</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.客户服务体系搭建<br>2.跨文化沟通技巧<br>3.纠纷处理与客户留存<br>4.数据驱动的服务优化<br>5.案例分析与实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">9</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>AI辅助跨境电商运营管理</b><br>授课专家：卢传胜</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.AI 工具认知与基础操作<br>2.市场分析与选品决策<br>3.内容生产与优化<br>4.智能客服与用户运营<br>5.数据分析与风险控制<br>6.案例分析与实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">10</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电子商务出口海关监管</b><br>授课专家：冯冠</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.跨境电子商务监管服务事项<br>2.跨境电商零售出口海关监管<br>3.跨境电商零售出口监管系统操作指引<br>4.跨境电商零售出口典型案例分析<br>5.出口跨境电商食品农产品检疫要求</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">11</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电子商务进口海关与检验检疫</b><br>授课专家：冯冠</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.中国海关监管与检验检疫<br>2.跨境电商零售进口海关监管<br>3.跨境电商零售进口监管系统操作指引<br>4.跨境电商零售进口典型案例分析</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">12</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电商进口食品农产品检验检疫与案例</b><br>授课专家：冯冠</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.进口跨境电商海关检验检疫<br>2.进口食品农产品产品准入<br>3.进口食品农产品企业注册与备案<br>4.跨境电商海关与检验检疫典型案例分析</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">13</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>直播电商全球生态与商业逻辑</b><br>授课专家：吕鹏</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.直播电商的发展现状及核心特征<br>2.直播电商与传统电商的业态差异及消费逻辑迭代<br>3.直播电商主流商业模式解析<br>4.全球主流直播平台对比<br>5.直播电商行业趋势与合规风险规避<br>6.案例分析与实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">14</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境直播账号体系搭建与平台规则通识</b><br>授课专家：吕鹏</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.多平台账号矩阵规划<br>2.账号定位公式：人设×受众×场景<br>3.全球主流直播平台入驻通用要求与流程框架<br>4.直播账号注册、认证、基础设置与权限配置<br>5.直播内容安全与版权通用规范</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">15</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境直播间基础搭建</b><br>授课专家：黄燕</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.如何搭建直播间0-1基建<br>2.直播流量提升相关攻略<br>3.直播账号运营进阶<br>4.直播带货选品与品控技巧<br>5.主播间营销活动与玩法</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">16</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>AI辅助跨境直播及内容生产</b><br>授课专家：黄燕</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.主流AI工具介绍<br>2.对话与写作类AI辅助<br>3.图像生成与设计类内容提效<br>4.优质AI视频批量生产技巧<br>5.直播短视频内容提示语及脚本优化<br>6.案例分析与AI生成素材实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">17</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>爆款短视频运营及营销全攻略</b><br>授课专家：黄燕</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.短视频创作平台简介及选择<br>2.优质短视频展现及爆发机制<br>3.种草视频与带货视频的区别及需求<br>4.爆款短视频的打造的流程及方法论<br>5.爆款短视频数据化分析及案例拆解<br>6.案例分析与带货短视频内容创作实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">18</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>TikTok短视频高质内容生产实践</b><br>授课专家：黄燕</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.TikTok短视频创作选题及热点引爆<br>2.如何通过数据分析优化短视频<br>3.优质短视频创作及拍剪实操技巧<br>4.AI应用工具结合下的内容创作提升<br>5.短视频+直播营销变现实战策略<br>6.案例分析与TikTok短视频策划及生产实战演练</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top: 30px; margin-bottom: 15px;">
+        <strong>B培训方案（适用于东盟选手，英文版，待翻译，一共18门课程，每门1小时）</strong>
+      </p>
+
+      <table style="width: 100%; border-collapse: collapse; border: 1px solid #ccc;">
+        <thead>
+          <tr>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: center;"><b>序列</b></th>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: center;"><b>主题</b></th>
+            <th style="border: 1px solid #ccc; padding: 8px; text-align: left;"><b>内容</b></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">1</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>中国电子商务风云二十年：历程、经验与启示</b><br>授课专家：卢传胜</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.中国电子商务二十年光辉历程回顾<br>2.中国电子商务二十年经验与教训<br>3.中国电子商务二十年启示与展望</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">2</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>电子商务生态系统演化路径（信息流）</b><br>授课专家：卢传胜</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.中国电子商务生态系统构成要素图谱<br>2.中国电子商务生态系统形成与发展路线图<br>3.中国电子商务生态系统良性发展对策及经验思考</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">3</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>电子支付发展（资金流）</b><br>授课专家：卢传胜</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.中国电子支付兴起与发展<br>2.案例分析：微信支付，不止支付<br>3.案例分析：支付宝，知托付<br>4.东盟本土电子支付行业发展之中国方案</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">4</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>电子商务物流仓储发展（物流）</b><br>授课专家：龙登科</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.中国电子商务物流仓储兴起与发展<br>2.案例分析：顺丰速运——懂你所需，不负所托<br>3.案例分析：京东物流——有速度更有温度<br>4.案例分析：四通一达与极兔<br>5.东盟本土电子商务物流仓储建设之中国方案</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">5</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>东盟商品进入中国的市场洞察与商品定位</b><br>授课专家：龙登科</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.东盟商品进入中国的渠道<br>2.中国跨境电商进口政策解析<br>3.中国消费者画像与消费趋势解析<br>4.东盟商品竞争力分析<br>5.东盟商品入华标准化流程</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">6</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>电商新蓝海：走进跨境电子商务</b><br>授课专家：龙登科</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.全球电子商务发展现状与趋势<br>2.跨境电商定义、起源与核心特征<br>3.跨境电商与传统外贸对比<br>4.跨境电商业务流程揭秘<br>5.跨境电商行业趋势<br>6.案例：跨境电商助力品牌增长实践</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">7</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电商市场调研与选品</b><br>(重点以中国市场为例)<br>授课专家：龙登科</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.市场调研方法论与工具<br>2.区域市场深度解析<br>3.选品全流程实操<br>4.供应链与合规验证<br>5.案例分析与实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">8</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电商销售渠道建立</b><br>(重点以中国市场为例)<br>授课专家：龙登科</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.主流平台选择与策略<br>2.独立站建设与运营<br>3.社交电商与私域流量<br>4.线下渠道与本土化合作<br>5.全渠道整合与数据协同<br>6.案例分析与风险控制</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">9</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电商物流与供应链</b><br>(重点以中国市场为例)<br>授课专家：龙登科</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.物流模式选择与成本分析<br>2.仓储管理与库存控制<br>3.包装设计与运输安全<br>4.物流与供应链协同<br>5.案例分析与实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">10</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电商营销推广</b><br>(重点以中国市场为例)<br>授课专家：王冠辰</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.站内流量获取策略<br>2.站外引流与社媒营销<br>3.内容营销与用户运营<br>4.数据分析与效果优化<br>5.案例分析与实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">11</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境电商客户服务</b><br>(重点以中国市场为例)<br>授课专家：王冠辰</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.客户服务体系搭建<br>2.跨文化沟通技巧<br>3.纠纷处理与客户留存<br>4.数据驱动的服务优化<br>5.案例分析与实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">12</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>AI 辅助跨境电商运营管理</b><br>(重点以中国市场为例)<br>授课专家：王冠辰</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.AI 工具认知与基础操作<br>2.市场分析与选品决策<br>3.内容生产与优化<br>4.智能客服与用户运营<br>5.数据分析与风险控制<br>6.案例分析与实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">13</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>直播电商全球生态与商业逻辑</b><br>授课专家：莫川川</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.直播电商的发展现状及核心特征<br>2.直播电商与传统电商的业态差异及消费逻辑迭代<br>3.直播电商主流商业模式解析<br>4.全球主流直播平台对比<br>5.直播电商行业趋势与合规风险规避<br>6.案例分析与实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">14</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境直播账号体系搭建与平台规则通识</b><br>授课专家：莫川川</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.多平台账号矩阵规划<br>2.账号定位公式：人设×受众×场景<br>3.全球主流直播平台入驻通用要求与流程框架<br>4.直播账号注册、认证、基础设置与权限配置<br>5.直播内容安全与版权通用规范<br>6.直播内容安全与版权通用规范<br>7.直播内容安全与版权通用规范</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">15</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>跨境直播间基础搭建</b><br>授课专家：莫川川</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.如何搭建直播间0-1基建<br>2.直播流量提升相关攻略<br>3.直播账号运营进阶<br>4.直播带货选品与品控技巧</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">16</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>AI 辅助跨境直播及内容生产</b><br>授课专家：莫川川</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.主流AI工具介绍<br>2.对话与写作类 AI 辅助<br>3.图像生成与设计类内容提效<br>4.优质 AI 视频批量生产技巧<br>5.直播短视频内容提示语及脚本优化<br>6.案例分析与 AI 生成素材实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">17</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>爆款短视频运营及营销全攻略</b><br>授课专家：莫川川</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.短视频创作平台简介及选择<br>2.优质短视频展现及爆发机制<br>3.种草视频与带货视频的区别及需求<br>4.爆款短视频的打造的流程及方法论<br>5.爆款短视频数据化分析及案例拆解<br>6.案例分析与带货短视频内容创作实战演练</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid #ccc; padding: 8px; text-align: center;">18</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><b>TikTok 短视频高质内容生产实践</b><br>授课专家：莫川川</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">1.TikTok 短视频创作选题及热点引爆<br>2.如何通过数据分析优化短视频<br>3.优质短视频创作及拍剪实操技巧<br>4.AI 应用工具结合下的内容创作提升<br>5.短视频+直播营销变现实战策略<br>6.案例分析与 TikTok 短视频策划及生产实战演练</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top: 30px; margin-bottom: 15px;">
+        <strong>授课专家简介：</strong>
+      </p>
+      <strong>卢传胜</strong>
+      <p>深圳市跨境电子商务协会教育研究院院长，中国国际电子商务中心特聘专家，商务部“丝路电商”能力建设云上大讲堂授课专家，阿里巴巴集团官方讲师，浙江大学国际商务硕士生课程主讲人，泰国清迈大学客座教授，中国国际大学生创新大赛产业命题赛道等多项全国性赛事命题兼评审专家，阿里巴巴集团等企业培训课程资源设计与开发负责人。主编跨境电子商务畅销书6部，其中《跨境电子商务英语》（第2版）入选首批“十四五”职业教育国家级规划教材。近年来，专注于人工智能与教育技术融合的研究与实践，擅长借助AI工具开发各类教学资源，承担“职教出海”国际化鲁班工坊教学资源开发项目、跨境电商客户服务多语言智慧客服系统等项目开发工作。</p>
+      <strong>莫川川</strong>
+      <p>广州番禺职业技术学院副教授，中国国际电子商务中心-国家专业技术人员继续教育基地特聘专家。理论和实操经验丰富，授课精彩引人入胜。通过商务部“丝路电商”云上大讲堂课程为38个国家9000名商务人士培训电商。培养超过5000名熟悉跨境电商运营与实践操作本科及中高职教师。多次参与各级地方政府组织举办的跨境电商专题分享，解决跨境电商企业面临问题。编写中国连锁经营协会CCFA组织直播指南。获得广东省教学成果奖二等奖和广东省职业院校教学能力比赛一等奖。主编十四五规划教材《跨境电商基础与实务》销量超过10万册。</p>
+      <strong>冯冠</strong>
+      <p>优合集团优顶特研究院副院长，检验检疫与食品安全领域专家，商务部“丝路电商”云上大讲堂特邀授课专家，中国出入境检验检疫协会进出口食品标准化技术委员会专家，美国食品安全预防性控制联盟（FSPCA）人类食品预防性控制法规官方培训讲师，亚洲开发银行跨境贸易领域注册专家，亚洲食品工业协会（新加坡）高级顾问。曾在原检验检疫系统和海关工作16年，先后赴蒙古、智利、丹麦、墨西哥等国家开展食品安全监管体系评估，担任美国、欧盟、日本、韩国等官方动物源性食品监管审核迎检专家。先后参与《食品安全法实施条例》《进出口食品安全管理办法》等法律法规制修订工作，已出版《美国<FDA食品安全现代化法>及配套法规汇编》《丹麦鸡蛋生产业务准则》《非传统食品安全及应对策略》《撬动食品安全管理—ISO 22000：2018运用指南》等食品专业著作，参与制定网购保税模式跨境电子商务进口食品安全官方监管有关制度并形成诸多研究成果。</p>
+      <strong>黄燕</strong>
+      <p>博学行易(杭州)教育科技有限公司CEO，中国国际电子商务中心特聘专家，上海交通大学、扬州大学、中山大学特聘电商讲师，小红书“种草训练营”官方讲师，阿里数字乡村电商学院认证讲师，美团“乡村振兴电商带头人培训计划”特聘讲师，快手乡村振兴新媒体职业技能培训特聘讲师。2023年开始深入研究“AI+BI助力数智化运营与转型”相关内容，重点深耕AI在全域领域的应用，品牌搭建与电商赋能。现已利用AIGA工具、Deep sick、BI系统等落地用户搭建、选品、供应链优化等动作，实现精准营销与全面提效。在抖音、小红书、今日头条、微博等渠道，目前旗下IP全网累计粉丝数超过1亿，累计视频总播放量超过80亿，覆盖美食，旅游，时尚，美妆，生活等多个垂直领域；孵化千万级别百万级别主播数十个，十万粉丝网红260余个。策划落地包括爱敬、晨光、海天、老凤祥等20余家TOP品牌的内容种草和爆款打造。服务品牌包括伊利、蒙牛、斯凯奇、可口可乐、皮尔法伯、银泰百货、金刚传媒等。擅长领域为内容全域策划；AI+BI数智化转型；直播、短视频智能营销；品牌生活服务电商运营；AI爆款内容生产；达人实训孵化等。</p>
+      <strong>龙登科</strong>
+      <p>欧达家居(ODA HOME)深圳副总经理，深圳市跨境电子商务协会教育研究院副院长，深圳职业技术大学跨境电子商务专业特聘导师，获颁PMP美国项目管理专业人员资格证书。2010年涉足跨境电商行业，2012年敦煌网安防行业TOP5，2015年Wish单店月最高80万美元，2017年亚马逊团队单月最高百万美元，2023年Tiktok全店实现千万美元销售额。熟悉跨境电商平台亚马逊、美客多、Lazada、Wish等主流平台运营，深入洞察南美、北非、东南亚等细分市场。先后负责企业人力、运营、培训等板块，业务团队分布武汉、深圳、郑州等地。近年来布局中山灯具供应链，2024年企业全年销售额超2亿元人民币。</p>
+      <strong>吕鹏</strong>
+      <p>广东省跨境电子商务协会副秘书长，8年跨境电商行业经验，AI跨境电商应用专家，国际劳工组织SIYB创业培训讲师，国家三级创业咨询师，香港尚凯斯科技有限公司跨境运营总监，广州大洋教育股份有限公司课程总监，中国国际电子商务中心特邀专家，广东省多家公司跨境电商公司产品开发顾问，灯饰行业大卖家，已连续多年受邀为广东省国培省培授课。在运用人工智能辅助商务数据分析跨境电商运营决策、课题申报、论文发表、教材写作方面有丰富的实战经验。曾操盘欧洲美国家居类目多个爆款年销售额6000万美金。</p>
+      <strong>王冠辰</strong>
+      <p>广州番禺职业技术学院跨境电商专业教师，具备7年讲授跨境电商专业课程经验，主要课程讲授方向为跨境电商B2C、B2B运营，跨境电商客户开发与维护，跨境电商全网营销、品牌出海、跨境电商短视频直播等。主要研究方向为品牌出海、跨境电商校企合作人才培养，并发表若干研究论文。曾为非洲留学生进行跨境电商平台运营的双语教学，为马来西亚亚视学员进行品牌营销培训。个人运营公众号、短视频与直播账号，用于人才心智培养与心理疗愈。常年负责全国跨境电子商务技能竞赛校赛组织、选拔，以及决赛的指导工作，指导队伍连续两年获得特等奖。第四届全国高校混合式教学设计创新大赛荣获设计之星奖等多项赛事荣誉。</p>
     </div>
   `
 }

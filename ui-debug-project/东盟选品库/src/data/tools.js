@@ -7,27 +7,28 @@ export const toolGroups = [
     tools: [
       {
         id: 1,
-        name: '目睹',
-        description:
-          '目睹是一家专注于企业活动市场的人工智能应用公司，包括企业数字化活动平台、直播运营及执行服务、创新AI影像工具等，提升企业活动效率和效果',
-        image: '../assets/images/目睹.png',
-        tags: ['AI影像工具', '数字化活动平台'],
+        name: '颜值蓝音（YANZ SHOKZ）OpenRun Pro S810骨传导开放式蓝牙耳机',
+        description: '骨传导开放式蓝牙耳机',
+        image: '../assets/images/03牛仔蓝.png',
+        tags: ['数码产品', '耳机'],
         details: {
-          title: '2025面向RCEP"AI+跨境电商"创新应用大赛赛前培训安排',
-          date: '2025年6月1日',
-          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <--- 换成你自己的真实链接
+          title: 'OpenRun Pro S810：革命性听音体验，为运动而声',
+          date: '产品亮点更新于 2025年7月1日',
+          downloadLink: 'https://example.com/downloads/OpenRun_Pro_S810_Manual.pdf', // <-- 替换为产品说明书的真实链接
           mainText:
-            '为帮助参赛选手更好地准备比赛，大赛组委会将于下周举办一系列线上培训活动。具体安排如下：',
-          trainingTime: '2025年6月8日至6月12日，每天晚上19:00-21:00',
-          image: '../assets/images/modals/cat-image.png', // 这是弹窗内部显示的图片，请确保路径正确
+            '探索OpenRun Pro S810，这款旗舰级骨传导运动耳机专为追求极致音质与舒适佩戴的你而设计。采用创新的开放式聆听方案，它在保证高品质音乐享受的同时，让你能时刻感知周围环境音，无论是户外跑步、骑行还是日常通勤，都能确保安全。',
+          // 原 trainingTime 字段已修改为 featuresTitle 以适应产品描述
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/modals/headphone-details.png', // 这是弹窗内部显示的图片，请确保路径正确
+          // 原 trainingItems 数组已修改为产品特性列表
           trainingItems: [
-            '6月8日: AI技术在跨境电商中的应用概述',
-            '6月9日: 自然语言处理在跨境电商中的应用',
-            '6月10日: 计算机视觉在跨境电商中的应用',
-            '6月11日: 推荐系统在跨境电商中的应用',
-            '6月12日: 项目展示与答疑技巧',
+            'Shokz TurboPitch™ 技术：搭载第九代骨传导技术，带来清澈中高音与深沉有力的低音。',
+            '开放式设计：不入耳，不堵塞耳道，佩戴舒适，同时保障运动安全。',
+            '10小时续航与快充：支持长达10小时的音乐与通话，充电5分钟即可使用1.5小时。',
+            'IP55级防水防汗：无惧汗水和雨水侵袭，让您在各种天气下都能尽情运动。',
+            '双重降噪通话：配备双硅麦克风，即使在嘈杂环境也能保持通话清晰。',
           ],
-        },
+        }
       },
       {
         id: 2,

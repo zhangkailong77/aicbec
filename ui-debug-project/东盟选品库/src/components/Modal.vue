@@ -24,12 +24,12 @@
         <p>{{ content.mainText }}</p>
         <!-- 训练时间 -->
         <div class="training-section">
-          <h3>培训时间</h3>
+          <h3></h3>
           <p>{{ content.trainingTime }}</p>
         </div>
         <!-- 训练内容 -->
         <div class="training-section">
-          <h3>培训内容</h3>
+          <h3>商品简介</h3>
           <img
             v-if="content.image"
             :src="getImageUrl(content.image)"
@@ -67,7 +67,7 @@ const close = () => {
 
 const getImageUrl = (path) => {
   // 同样，请根据你的实际项目结构调整路径
-  return new URL(`../assets/images/modals/${path}`, import.meta.url).href
+  return new URL(`../assets/images/03牛仔蓝.png`, import.meta.url).href
 }
 </script>
 
