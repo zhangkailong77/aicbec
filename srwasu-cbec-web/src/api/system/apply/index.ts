@@ -7,8 +7,8 @@ export interface getSocialContestVO {
   projectName: string //项目名称
   projectLeader: string //项目负责人
   phone: string //联系方式
-  registrationFormUrl: string //报名表，是一个文件路径，表格中提供下载按钮，点击下载
-  certificateUrl: string //企业授权证明书，是一个 图片文件展示缩略图，点击弹出预览
+  email: string //邮箱
+  certificateUrl: string //佐证材料链接
   updateTime: string //申请时间
   status: number //0未审核，1审核通过，2拒绝
 }
@@ -18,12 +18,32 @@ export interface getSocialContestVO {
 export interface getSchoolContestVO {
   id: number
   schoolName: string //学校名称
-  country: string //国家
-  schoolLeaderName: string //学校负责人姓名
-  schoolLeaderOffice: string //学校负责人职务
-  phone: string //联系方式
-  registrationFormUrl: string //报名表，是一个文件路径，表格中提供下载按钮，点击下载
-  certificateUrl: string //参赛知情证明书，是一个 图片文件展示缩略图，点击弹出预览
+  teamName: string //团队名称
+  leaderName: string //队长姓名
+  leaderCountry: string //队长国家
+  leaderPhone: string //队长手机号码
+  leaderEmail: string //队长邮箱
+  memberName1: string //队员1姓名
+  memberCountry1: string //队员1国家
+  memberSchool1: string //队员1
+  memberName2: string //队员2姓名
+  memberCountry2: string //队员2国家
+  memberSchool2: string //队员2
+  memberName3: string //队员3姓名
+  memberCountry3: string //队员3国家
+  memberSchool3: string //队员3
+  memberName4: string //队员4姓名
+  memberCountry4: string //队员4国家
+  memberSchool4: string //队员4学校
+  teacherName1: string //指导老师1姓名
+  teacherPhone1: string //指导老师1电话
+  teacherCollege1: string //指导老师1学院
+  teacherOffice1: string //指导老师1职务
+  teacherName2: string //指导老师2姓名
+  teacherPhone2: string //指导老师2电话
+  teacherCollege2: string //指导老师2学院
+  teacherOffice2: string //指导老师2职务
+  certificateUrl: string //佐证材料链接
   updateTime: string //申请时间
   status: number //0未审核，1审核通过，2拒绝
 }
