@@ -7,7 +7,7 @@
       <div class="modal-header">
         <!-- <span class="activity-tag">活动</span> -->
         <h2>{{ content.title }}</h2>
-        <p class="publish-date">发布日期: {{ content.date }}</p>
+        <!-- <p class="publish-date">发布日期: {{ content.date }}</p> -->
         <a
           v-if="content.downloadLink"
           :href="content.downloadLink"
@@ -29,16 +29,16 @@
         </div>
         <!-- 训练内容 -->
         <div class="training-section">
-          <h3>商品简介</h3>
+          <h3>产品特点</h3>
+          <ul>
+            <li v-for="item in content.trainingItems" :key="item">{{ item }}</li>
+          </ul>
           <img
             v-if="content.image"
             :src="getImageUrl(content.image)"
             alt="详情图片"
             class="modal-image"
           />
-          <ul>
-            <li v-for="item in content.trainingItems" :key="item">{{ item }}</li>
-          </ul>
         </div>
       </div>
     </div>
@@ -66,8 +66,14 @@ const close = () => {
 }
 
 const getImageUrl = (path) => {
-  // 同样，请根据你的实际项目结构调整路径
-  return new URL(`../assets/images/03牛仔蓝.png`, import.meta.url).href
+  // 添加一个安全检查，如果路径不存在，就返回空字符串，避免报错
+  if (!path) {
+    return '';
+  }
+
+  // 使用传入的 'path' 变量来动态构建图片的URL，
+  // 而不是使用一个写死的字符串（比如'../assets/images/p2.png'）
+  return new URL(path, import.meta.url).href;
 }
 </script>
 
