@@ -284,14 +284,14 @@ const uploadFile = async (file, type) => {
   uploadFileName.value = file.name
 
   try {
-    // const res = await axios.post(uploadUrl, formData, {
-    //   headers: { 'Content-Type': 'multipart/form-data' },
-    //   onUploadProgress: (e) => {
-    //     if (e.total > 0) uploadProgress.value = Math.round((e.loaded * 100) / e.total)
-    //   },
-    // })
-    // const filePath = res.data.data || res.data.filePath || res.data.url
-    const filePath = 'https://www.baidu.com'
+    const res = await axios.post(uploadUrl, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      onUploadProgress: (e) => {
+        if (e.total > 0) uploadProgress.value = Math.round((e.loaded * 100) / e.total)
+      },
+    })
+    const filePath = res.data.data || res.data.filePath || res.data.url
+    // const filePath = 'https://www.baidu.com'
     if (type === 'pdf') {
       form.registrationPdfPath = filePath
       form.registrationPdfName = file.name

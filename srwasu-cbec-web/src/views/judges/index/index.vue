@@ -91,7 +91,7 @@
               <div class="flex items-center justify-between video" @click="toVideo">
                 <div class="flex items-center">
                   <img width="32" height="32" src="@/assets/imgs/contestant/video_icon.png" />
-                  <span style="padding-left: 10px;">AI跨境短视频评分</span>
+                  <span style="padding-left: 10px;">视频评分</span>
                 </div>
                 <div class="flex items-center video-right">
                   <span>去评分</span>

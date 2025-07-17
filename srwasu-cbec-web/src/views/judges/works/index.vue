@@ -12,7 +12,7 @@
 
     <el-breadcrumb :separator-icon="ArrowRight">
       <el-breadcrumb-item :to="{ path: '/judges/index' }">首页</el-breadcrumb-item>
-      <el-breadcrumb-item>方案作品列表</el-breadcrumb-item>
+      <el-breadcrumb-item>作品列表</el-breadcrumb-item>
     </el-breadcrumb>
 
     <div class="page-item title-time" v-if="!noSchedules">
@@ -87,6 +87,7 @@ const page = ref<PageFace>({
   pageSize: 10,
   scheduleId: 0,
   juryId: 0,
+  type: 0
 })
 
 const worksList = ref<FormFace[]>([])
