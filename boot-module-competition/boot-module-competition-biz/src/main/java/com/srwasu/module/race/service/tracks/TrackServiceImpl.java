@@ -128,10 +128,26 @@ public class TrackServiceImpl implements TrackService {
         socialTracksDO.setStatus(reviewRespVO.getStatus());
         tracksMapper.updateSocialTrack(socialTracksDO);
         if (reviewRespVO.getStatus() == 1) {
-            mailService.sendTextMailMessage(socialTracksDO.getEmail(), "社会赛道审核结果", "恭喜您！您的报名审核已通过！");
-        } else {
-            mailService.sendTextMailMessage(socialTracksDO.getEmail(), "社会赛道审核结果", "很抱歉！您的报名审核未通过！");
+            String projectLeader = socialTracksDO.getProjectLeader();
+            String leaderEmail = socialTracksDO.getEmail();
+            String projectName = socialTracksDO.getProjectName();
+            String content = "尊敬的" + projectLeader + "：\n" +
+                    "\n" +
+                    "恭喜您的项目" + projectName + "已成功报名2025面向东盟“AI+跨境电商”创新应用大赛，感谢您对本次大赛的支持，祝您在本次大赛中取得优异成绩！ \n" +
+                    "\n" +
+                    "请登录大赛官方网站https://aicbec.cn/ 查看更多信息，加入竞赛官方QQ群：\n" +
+                    "社会赛道：946010645\n" +
+                    "\n" +
+                    "竞赛过程中有任何疑问，可直接回复本邮件进行询问，感谢您的理解与支持！\n" +
+                    "\n" +
+                    "\n" +
+                    "\n" +
+                    "2025面向东盟“AI+跨境电商”创新应用大赛组委会";
+            mailService.sendTextMailMessage(leaderEmail, "社会赛道审核结果", content);
         }
+        // else {
+        //     mailService.sendTextMailMessage(socialTracksDO.getEmail(), "社会赛道审核结果", "很抱歉！您的报名审核未通过！");
+        // }
         return true;
     }
 
@@ -266,10 +282,26 @@ public class TrackServiceImpl implements TrackService {
         schoolTracksDO.setStatus(reviewReqVO.getStatus());
         tracksMapper.updateSchoolTrack(schoolTracksDO);
         if (reviewReqVO.getStatus() == 1) {
-            mailService.sendTextMailMessage(schoolTracksDO.getLeaderEmail(), "校园赛道审核结果", "恭喜您！您的报名审核已通过！");
-        } else {
-            mailService.sendTextMailMessage(schoolTracksDO.getLeaderEmail(), "校园赛道审核结果", "很抱歉！您的报名审核未通过！");
+            String leaderName = schoolTracksDO.getLeaderName();
+            String leaderEmail = schoolTracksDO.getLeaderEmail();
+            String teamName = schoolTracksDO.getTeamName();
+            String content = "尊敬的" + leaderName + "：\n" +
+                    "\n" +
+                    "恭喜您的团队" + teamName + "已成功报名2025面向东盟“AI+跨境电商”创新应用大赛，感谢您对本次大赛的支持，祝您在本次大赛中取得优异成绩！ \n" +
+                    "\n" +
+                    "请登录大赛官方网站https://aicbec.cn/ 查看更多信息，加入竞赛官方QQ群：\n" +
+                    "院校赛道：1036717366\n" +
+                    "\n" +
+                    "竞赛过程中有任何疑问，可直接回复本邮件进行询问，感谢您的理解与支持！\n" +
+                    "\n" +
+                    "\n" +
+                    "\n" +
+                    "2025面向东盟“AI+跨境电商”创新应用大赛组委会";
+            mailService.sendTextMailMessage(leaderEmail, "校园赛道审核结果", content);
         }
+        // else {
+        //     mailService.sendTextMailMessage(schoolTracksDO.getLeaderEmail(), "校园赛道审核结果", "很抱歉！您的报名审核未通过！");
+        // }
         return true;
     }
 
