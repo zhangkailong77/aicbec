@@ -190,13 +190,13 @@ public class FileConfigServiceImpl implements FileConfigService {
 
     @Override
     public FileClient getMasterFileClient() {
-        return new WebDavFileClient();
+        // return new WebDavFileClient();
 ////        switch (storageType) {
 ////            case "sftp":   return new RemoteSftpFileClient();
 ////            case "local": return new LocalFileClient();
 ////            default: throw new RuntimeException("未知文件存储类型");
 ////        }
-//        return clientCache.getUnchecked(CACHE_MASTER_ID);
+       return clientCache.getUnchecked(CACHE_MASTER_ID);
     }
 
 }
