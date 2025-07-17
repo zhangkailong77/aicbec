@@ -1,13 +1,13 @@
 {
   "hero": {
     "title": "ASEAN Product Selection Library",
-    "subtitle": "Guangxi Zhuang Autonomous Region Service Hall"
+    "subtitle": "Department of Commerce of Guangxi Zhuang Autonomous Region"
   },
   "groups": {
-    "group0": "Competition Support",
-    "group1": "Image & Video Creation",
-    "group2": "Large Language Models",
-    "group3": "Comprehensive Tools"
+    "group0": "Malaysia",
+    "group1": "Thailand",
+    "group2": "Vietnam",
+    "group3": "Category 1"
   },
-  "updateTime": "Update Time"
+  "updateTime": "Last Updated"
 }

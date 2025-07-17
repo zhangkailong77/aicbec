@@ -7,14 +7,31 @@
 v-model="queryParams.schoolName" class="!w-240px" clearable placeholder="请输入学校名称"
           @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="学校负责人" prop="schoolLeaderName">
+      <el-form-item label="团队名称" prop="teamName">
         <el-input
-v-model="queryParams.schoolLeaderName" class="!w-240px" clearable placeholder="请输入学校负责人"
+v-model="queryParams.teamName" class="!w-240px" clearable placeholder="请输入团队名称"
           @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item label="联系方式" prop="phone">
+      <el-form-item label="队长姓名" prop="leaderName">
         <el-input
-v-model="queryParams.phone" class="!w-240px" clearable placeholder="请输入联系方式"
+v-model="queryParams.leaderName" class="!w-240px" clearable placeholder="请输入队长姓名"
+          @keyup.enter="handleQuery" />
+      </el-form-item>
+      <el-form-item label="队长国家" prop="leaderCountry">
+        <el-select v-model="queryParams.leaderCountry" class="!w-240px" clearable placeholder="请选择国家">
+          <el-option
+v-for="item in countryList" :key="item.countryCode" :label="item.countryNameZh"
+            :value="item.countryCode" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="队长手机" prop="leaderPhone">
+        <el-input
+v-model="queryParams.leaderPhone" class="!w-240px" clearable placeholder="请输入队长手机"
+          @keyup.enter="handleQuery" />
+      </el-form-item>
+      <el-form-item label="队长邮箱" prop="leaderEmail">
+        <el-input
+v-model="queryParams.leaderEmail" class="!w-240px" clearable placeholder="请输入队长邮箱"
           @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item label="状态" prop="status">
@@ -45,25 +62,20 @@ v-model="dateRange" type="datetimerange" range-separator="至" start-placeholder
   <ContentWrap>
     <el-table v-loading="loading" :data="list" stripe>
       <el-table-column align="center" label="ID" prop="id" width="80" />
-      <el-table-column align="center" label="国家" prop="country">
+      <el-table-column align="center" label="国家" prop="leaderCountry">
         <template #default="{ row }">
-          {{ row.country ? countryCodeToNameZh(row.country) : '' }}
+          {{ row.leaderCountry ? countryCodeToNameZh(row.leaderCountry) : '' }}
         </template>
       </el-table-column>
       <el-table-column align="center" label="学校名称" prop="schoolName" />
-      <el-table-column align="center" label="学校负责人" prop="schoolLeaderName" />
-      <el-table-column align="center" label="联系方式" prop="phone" />
-      <el-table-column align="center" label="报名表">
+      <el-table-column align="center" label="团队名称" prop="teamName" />
+      <el-table-column align="center" label="队长姓名" prop="leaderName" />
+      <el-table-column align="center" label="队长联系方式" prop="leaderPhone" />
+      <el-table-column align="center" label="队长邮箱" prop="leaderEmail" />
+      <el-table-column align="center" label="佐证材料（PDF）">
         <template #default="{ row }">
           <el-button
-v-if="row.registrationFormUrl" type="primary" link
-            @click="downloadFile(row.registrationFormUrl)">下载</el-button>
-        </template>
-      </el-table-column>
-      <el-table-column align="center" label="参赛知情证明书">
-        <template #default="{ row }">
-          <el-button
-            v-if="row.certificateUrl" type="primary" link
+v-if="row.certificateUrl" type="primary" link
             @click="downloadFile(row.certificateUrl)">下载</el-button>
         </template>
       </el-table-column>
@@ -92,87 +104,202 @@ v-model:limit="queryParams.pageSize" v-model:page="queryParams.pageNo" :total="t
   </ContentWrap>
 
   <!-- 详情弹窗 -->
-  <el-dialog v-model="detailVisible" title="报名详情" width="500px">
-    <el-form :model="detailForm" :rules="detailRules" ref="detailFormRef" label-width="150px" label-position="left">
-      <el-form-item label="ID" prop="id">
-        <el-input v-model="detailForm.id" disabled />
+  <el-dialog v-model="detailVisible" title="报名详情" width="1000px">
+    <el-form :model="detailForm" ref="detailFormRef" label-width="150px" label-position="left">
+      <!-- 基本信息 -->
+      <el-divider content-position="left">基本信息</el-divider>
+      <el-row :gutter="20">
+        <el-col :span="12">
+          <el-form-item label="ID">
+            <el-input v-model="detailForm.id" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="申请时间">
+            <el-input v-model="detailForm.updateTime" disabled />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="20">
+        <el-col :span="12">
+          <el-form-item label="学校名称">
+            <el-input v-model="detailForm.schoolName" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="团队名称">
+            <el-input v-model="detailForm.teamName" disabled />
+          </el-form-item>
+        </el-col>
+      </el-row>
+
+      <!-- 队长信息 -->
+      <el-divider content-position="left">队长信息</el-divider>
+      <el-row :gutter="20">
+        <el-col :span="8">
+          <el-form-item label="队长姓名">
+            <el-input v-model="detailForm.leaderName" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="队长国家">
+            <el-input :value="countryCodeToNameZh(detailForm.leaderCountry)" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="队长手机">
+            <el-input v-model="detailForm.leaderPhone" disabled />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="20">
+        <el-col :span="12">
+          <el-form-item label="队长邮箱">
+            <el-input v-model="detailForm.leaderEmail" disabled />
+          </el-form-item>
+        </el-col>
+      </el-row>
+
+      <!-- 队员信息 -->
+      <el-divider content-position="left">队员信息</el-divider>
+      <el-row :gutter="20">
+        <el-col :span="8">
+          <el-form-item label="队员1姓名">
+            <el-input v-model="detailForm.memberName1" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="队员1国家">
+            <el-input :value="countryCodeToNameZh(detailForm.memberCountry1)" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="队员1学校">
+            <el-input v-model="detailForm.memberSchool1" disabled />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="20">
+        <el-col :span="8">
+          <el-form-item label="队员2姓名">
+            <el-input v-model="detailForm.memberName2" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="队员2国家">
+            <el-input :value="countryCodeToNameZh(detailForm.memberCountry2)" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="队员2学校">
+            <el-input v-model="detailForm.memberSchool2" disabled />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="20">
+        <el-col :span="8">
+          <el-form-item label="队员3姓名">
+            <el-input v-model="detailForm.memberName3" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="队员3国家">
+            <el-input :value="countryCodeToNameZh(detailForm.memberCountry3)" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="队员3学校">
+            <el-input v-model="detailForm.memberSchool3" disabled />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="20">
+        <el-col :span="8">
+          <el-form-item label="队员4姓名">
+            <el-input v-model="detailForm.memberName4" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="队员4国家">
+            <el-input :value="countryCodeToNameZh(detailForm.memberCountry4)" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="8">
+          <el-form-item label="队员4学校">
+            <el-input v-model="detailForm.memberSchool4" disabled />
+          </el-form-item>
+        </el-col>
+      </el-row>
+
+      <!-- 指导老师信息 -->
+      <el-divider content-position="left">指导老师信息</el-divider>
+      <el-row :gutter="20">
+        <el-col :span="6">
+          <el-form-item label="指导老师1姓名">
+            <el-input v-model="detailForm.teacherName1" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="指导老师1手机">
+            <el-input v-model="detailForm.teacherPhone1" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="指导老师1学院">
+            <el-input v-model="detailForm.teacherCollege1" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="指导老师1职务">
+            <el-input v-model="detailForm.teacherOffice1" disabled />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="20">
+        <el-col :span="6">
+          <el-form-item label="指导老师2姓名">
+            <el-input v-model="detailForm.teacherName2" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="指导老师2手机">
+            <el-input v-model="detailForm.teacherPhone2" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="指导老师2学院">
+            <el-input v-model="detailForm.teacherCollege2" disabled />
+          </el-form-item>
+        </el-col>
+        <el-col :span="6">
+          <el-form-item label="指导老师2职务">
+            <el-input v-model="detailForm.teacherOffice2" disabled />
+          </el-form-item>
+        </el-col>
+      </el-row>
+
+      <!-- 佐证材料 -->
+      <el-divider content-position="left">佐证材料</el-divider>
+      <el-form-item label="佐证材料（PDF）">
+        <el-button
+v-if="detailForm.certificateUrl" type="success"
+          @click="downloadFile(detailForm.certificateUrl)">下载</el-button>
+        <span v-else>暂无材料</span>
       </el-form-item>
-      <el-form-item label="国家" prop="country" required>
-        <template v-if="editMode">
-          <el-select v-model="detailForm.country" placeholder="请选择国家" style="width: 100%">
-            <el-option
-v-for="item in countryList" :key="item.countryCode" :label="item.countryNameZh"
-              :value="item.countryCode" />
-          </el-select>
-        </template>
-        <template v-else>
-          <span>{{ countryCodeToNameZh(detailForm.country) }}</span>
-        </template>
-      </el-form-item>
-      <el-form-item label="学校名称" prop="schoolName" required>
-        <el-input v-model="detailForm.schoolName" :disabled="!editMode" />
-      </el-form-item>
-      <el-form-item label="学校负责人" prop="schoolLeaderName" required>
-        <el-input v-model="detailForm.schoolLeaderName" :disabled="!editMode" />
-      </el-form-item>
-      <el-form-item label="联系方式" prop="phone" required>
-        <el-input v-model="detailForm.phone" :disabled="!editMode" maxlength="11" />
-      </el-form-item>
-      <el-form-item label="报名表" prop="registrationFormUrl" required>
-        <template v-if="editMode">
-          <el-upload
-:show-file-list="false" :auto-upload="false" :limit="1" :on-change="handleFileChange"
-            :before-remove="() => false" :disabled="!editMode">
-            <el-button v-if="!detailForm.registrationFormUrl" type="primary">上传文件</el-button>
-          </el-upload>
-          <template v-if="detailForm.registrationFormUrl">
-            <el-button type="success" @click="downloadFile(detailForm.registrationFormUrl)">下载</el-button>
-          </template>
-        </template>
-        <template v-else>
-          <el-button
-v-if="detailForm.registrationFormUrl" type="success"
-            @click="downloadFile(detailForm.registrationFormUrl)">下载</el-button>
-        </template>
-      </el-form-item>
-      <el-form-item label="参赛知情证明书" prop="certificateUrl" required>
-        <template v-if="editMode">
-          <el-upload
-            :show-file-list="false" 
-            :auto-upload="false" 
-            :limit="1" 
-            :on-change="handleFileChange"
-            :before-remove="() => false" 
-            :disabled="!editMode" 
-            accept=".pdf">
-            <el-button v-if="!detailForm.certificateUrl" type="primary">上传PDF文件</el-button>
-          </el-upload>
-          <template v-if="detailForm.certificateUrl">
-            <el-button type="success" @click="downloadFile(detailForm.certificateUrl)">下载</el-button>
-          </template>
-        </template>
-        <template v-else>
-          <el-button
-            v-if="detailForm.certificateUrl" type="success"
-            @click="downloadFile(detailForm.certificateUrl)">下载</el-button>
-        </template>
-      </el-form-item>
+
+      <!-- 状态信息 -->
+      <el-divider content-position="left">状态信息</el-divider>
+      <el-row :gutter="20">
+        <el-col :span="12">
+          <el-form-item label="审核状态">
+            <el-tag :type="statusTagType(detailForm.status)">{{ statusText(detailForm.status) }}</el-tag>
+          </el-form-item>
+        </el-col>
+      </el-row>
     </el-form>
     <template #footer>
-      <el-button v-if="editMode" type="primary" @click="submitEdit">保存</el-button>
       <el-button @click="detailVisible = false">关闭</el-button>
-      <el-button v-if="!editMode" @click="editMode = true">编辑</el-button>
     </template>
-  </el-dialog>
-
-  <!-- 上传进度弹窗 -->
-  <el-dialog v-model="uploadDialogVisible" title="文件上传" width="400px" :close-on-click-modal="false" :show-close="false">
-    <el-progress
-:percentage="uploadProgress"
-      :status="uploadStatus === 'error' ? 'exception' : (uploadStatus === 'success' ? 'success' : '')" />
-    <div v-if="uploadStatus === 'uploading'">正在上传...</div>
-    <div v-else-if="uploadStatus === 'success'">上传成功</div>
-    <div v-else-if="uploadStatus === 'error'">上传失败</div>
   </el-dialog>
 </template>
 
@@ -209,8 +336,11 @@ const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
   schoolName: '',
-  schoolLeaderName: '',
-  phone: '',
+  teamName: '',
+  leaderName: '',
+  leaderCountry: '',
+  leaderPhone: '',
+  leaderEmail: '',
   status: '',
   startTime: '',
   endTime: ''
@@ -219,37 +349,39 @@ const queryFormRef = ref()
 
 // 详情弹窗相关
 const detailVisible = ref(false)
-const editMode = ref(false)
 const detailForm = reactive<getSchoolContestVO>({
   id: 0,
-  country: '',
-  schoolName: '',
-  schoolLeaderName: '',
-  schoolLeaderOffice: '',
-  phone: '',
-  registrationFormUrl: '',
-  certificateUrl: '',
-  updateTime: '',
-  status: 0
+  schoolName: '', //学校名称
+  teamName: '', //团队名称
+  leaderName: '', //队长姓名
+  leaderCountry: '', //队长国家
+  leaderPhone: '', //队长手机号码
+  leaderEmail: '', //队长邮箱
+  memberName1: '', //队员1姓名
+  memberCountry1: '', //队员1国家
+  memberSchool1: '', //队员1  
+  memberName2: '', //队员2姓名
+  memberCountry2: '', //队员2国家
+  memberSchool2: '', //队员2  
+  memberName3: '', //队员3姓名
+  memberCountry3: '', //队员3国家
+  memberSchool3: '', //队员3  
+  memberName4: '', //队员4姓名
+  memberCountry4: '', //队员4国家
+  memberSchool4: '', //队员4学校
+  teacherName1: '', //指导老师1姓名
+  teacherPhone1: '', //指导老师1电话
+  teacherCollege1: '', //指导老师1学院
+  teacherOffice1: '', //指导老师1职务
+  teacherName2: '', //指导老师2姓名
+  teacherPhone2: '', //指导老师2电话
+  teacherCollege2: '', //指导老师2学院
+  teacherOffice2: '', //指导老师2职务
+  certificateUrl: '', //佐证材料链接
+  updateTime: '', //申请时间
+  status: 0 //0未审核，1审核通过，2拒绝
 })
 const detailFormRef = ref()
-const detailRules = {
-  schoolName: [{ required: true, message: '学校名称不能为空', trigger: 'blur' }],
-  schoolLeaderName: [{ required: true, message: '学校负责人不能为空', trigger: 'blur' }],
-  phone: [
-    { required: true, message: '联系方式不能为空', trigger: 'blur' },
-    { pattern: /^1[3-9]\d{9}$/, message: '请输入正确的手机号', trigger: 'blur' }
-  ],
-  registrationFormUrl: [{ required: true, message: '请上传报名表', trigger: 'change' }],
-  certificateUrl: [{ required: true, message: '请上传企业授权证明书', trigger: 'change' }],
-  status: [{ required: true, message: '请选择状态', trigger: 'change' }],
-  country: [{ required: true, message: '请选择国家', trigger: 'change' }],
-}
-
-// 上传进度相关状态
-const uploadProgress = ref(0)
-const uploadStatus = ref<'idle' | 'uploading' | 'success' | 'error'>('idle')
-const uploadDialogVisible = ref(false)
 
 const countryList = ref<any[]>([])
 // 国家code转中文名
@@ -295,22 +427,17 @@ const resetQuery = () => {
 const openDetail = (row: getSchoolContestVO) => {
   Object.assign(detailForm, row)
   detailVisible.value = true
-  editMode.value = false
-}
-
-// 提交编辑保存
-const submitEdit = async () => {
-  await updateSchoolContest(detailForm)
-  ElMessage.success('保存成功')
-  detailVisible.value = false
-  getList()
 }
 
 // 审核操作（通过/拒绝）
 const handleReview = async (id: number, status: number) => {
   await ElMessageBox.confirm(`确定要${status === 1 ? '通过' : '拒绝'}该报名吗？`, '提示', { type: status === 1 ? 'success' : 'warning' })
   await reviewSchoolContest({ id, status })
-  ElMessage.success('操作成功')
+  if (status === 1) {
+    ElMessage.success('操作成功，已发送邮件通知')
+  } else {
+    ElMessage.success('操作成功')
+  }
   getList()
 }
 
@@ -325,48 +452,6 @@ const handleDelete = async (id: number) => {
 // 文件下载
 const downloadFile = (url: string) => {
   window.open(url, '_blank')
-}
-
-// 文件上传/删除
-const handleFileChange = async (file: any) => {
-  const formData = new FormData()
-  formData.append('file', file.raw)
-  uploadProgress.value = 0
-  uploadStatus.value = 'uploading'
-  uploadDialogVisible.value = true
-  try {
-    await new Promise<void>((resolve, reject) => {
-      const xhr = new XMLHttpRequest()
-      xhr.open('POST', uploadUrl)
-      xhr.upload.onprogress = (event) => {
-        if (event.lengthComputable) {
-          uploadProgress.value = Math.round((event.loaded / event.total) * 100)
-        }
-      }
-      xhr.onload = () => {
-        if (xhr.status === 200) {
-          const res = JSON.parse(xhr.responseText)
-          detailForm.registrationFormUrl = res.url
-          uploadStatus.value = 'success'
-          ElMessage.success('上传成功')
-          setTimeout(() => uploadDialogVisible.value = false, 800)
-          resolve()
-        } else {
-          uploadStatus.value = 'error'
-          ElMessage.error('上传失败')
-          setTimeout(() => uploadDialogVisible.value = false, 800)
-          reject()
-        }
-      }
-      xhr.onerror = () => {
-        uploadStatus.value = 'error'
-        ElMessage.error('上传失败')
-        setTimeout(() => uploadDialogVisible.value = false, 800)
-        reject()
-      }
-      xhr.send(formData)
-    })
-  } catch { }
 }
 
 onMounted(async () => {

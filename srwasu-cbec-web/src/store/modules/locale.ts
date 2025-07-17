@@ -32,6 +32,18 @@ export const useLocaleStore = defineStore('locales', {
         {
           lang: 'en',
           name: 'English'
+        },
+        {
+          lang: 'th',
+          name: 'ภาษาไทย'
+        },
+        {
+          lang: 'vi',
+          name: 'Tiếng Việt'
+        },
+        {
+          lang: 'ms',
+          name: 'Bahasa Melayu'
         }
       ]
     }

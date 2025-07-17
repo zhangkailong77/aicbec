@@ -11,8 +11,8 @@
   <div class="page">
     <el-breadcrumb :separator-icon="ArrowRight">
       <el-breadcrumb-item :to="{ path: '/judges/index' }">首页</el-breadcrumb-item>
-      <el-breadcrumb-item :to="{ path: '/judges/competition' }">方案作品列表</el-breadcrumb-item>
-      <el-breadcrumb-item>方案作品详情</el-breadcrumb-item>
+      <el-breadcrumb-item :to="{ path: '/judges/competition' }">作品列表</el-breadcrumb-item>
+      <el-breadcrumb-item>作品详情</el-breadcrumb-item>
     </el-breadcrumb>
 
     <div class="page-item title-time">

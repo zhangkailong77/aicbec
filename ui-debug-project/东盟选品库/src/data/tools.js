@@ -2,301 +2,228 @@
 export const toolGroups = [
   {
     id: 'group0',
-    title: '大赛支持',
+    title: '马来西亚',
     updateTime: '2025-07-07 20:40:36',
     tools: [
       {
         id: 1,
-        name: '目睹',
-        description:
-          '目睹是一家专注于企业活动市场的人工智能应用公司，包括企业数字化活动平台、直播运营及执行服务、创新AI影像工具等，提升企业活动效率和效果',
-        image: '../assets/images/目睹.png',
-        tags: ['AI影像工具', '数字化活动平台'],
+        name: '白咖啡（White Coffee）',
+        description: '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+        image: '../assets/images/马来-白咖啡.png', //卡片显示的图片
+        tags: ['早餐', '下午茶', '办公休闲'],
         details: {
-          title: '2025面向RCEP"AI+跨境电商"创新应用大赛赛前培训安排',
-          date: '2025年6月1日',
-          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <--- 换成你自己的真实链接
+          title: '白咖啡（White Coffee）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
           mainText:
-            '为帮助参赛选手更好地准备比赛，大赛组委会将于下周举办一系列线上培训活动。具体安排如下：',
-          trainingTime: '2025年6月8日至6月12日，每天晚上19:00-21:00',
-          image: '../assets/images/modals/cat-image.png', // 这是弹窗内部显示的图片，请确保路径正确
+            '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-白咖啡.png', // 这是弹窗内部显示的图片，请确保路径正确
           trainingItems: [
-            '6月8日: AI技术在跨境电商中的应用概述',
-            '6月9日: 自然语言处理在跨境电商中的应用',
-            '6月10日: 计算机视觉在跨境电商中的应用',
-            '6月11日: 推荐系统在跨境电商中的应用',
-            '6月12日: 项目展示与答疑技巧',
+            '选用优质咖啡豆，香浓顺口',
+            '低温烘焙，保留天然风味',
+            '即溶速溶，冲泡方便',
+            '经典马来风味，办公居家必备',
           ],
-        },
+        }
       },
       {
         id: 2,
-        name: '极睿科技',
+        name: '椰子油（Virgin Coconut Oil）',
         description:
-          '北京极睿科技有限责任公司成立于2017年，致力于打造中国领先的全链路电商内容生成引擎',
-        image: '../assets/images/极睿科技.png',
-        tags: ['AI绘图', 'AI短视频'],
+          '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+        image: '../assets/images/马来-椰子油.png',
+        tags: ['烹饪用油', '美容护理', '护肤按摩'],
         details: {
-          title: '2025面向RCEP"AI+跨境电商"创新应用大赛赛前培训安排',
-          date: '2025年6月1日',
+          title: '椰子油（Virgin Coconut Oil）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
           mainText:
-            '为帮助参赛选手更好地准备比赛，大赛组委会将于下周举办一系列线上培训活动。具体安排如下：',
-          trainingTime: '2025年6月8日至6月12日，每天晚上19:00-21:00',
-          image: '../assets/images/modals/cat-image.png', // 这是弹窗内部显示的图片，请确保路径正确
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-椰子油.png', // 这是弹窗内部显示的图片，请确保路径正确
           trainingItems: [
-            '6月8日: AI技术在跨境电商中的应用概述',
-            '6月9日: 自然语言处理在跨境电商中的应用',
-            '6月10日: 计算机视觉在跨境电商中的应用',
-            '6月11日: 推荐系统在跨境电商中的应用',
-            '6月12日: 项目展示与答疑技巧',
+            '冷压工艺，保留天然营养',
+            '食用&美容双用途',
+            '轻盈不腻，适合日常护理',
+            '含天然抗氧化成分，支持健康饮食',
           ],
-        },
+        }
       },
       {
         id: 3,
-        name: '容智信息',
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
         description:
-          '容智信息致力于为企业提供人工智能数字生产力（AI Workforce）和具备国际标准的数智化行业解决方案',
-        image: '../assets/images/容智信息.png',
-        tags: ['Agent', '数字人'],
-        link: 'https://www.infodator.com/',
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
       },
     ],
   },
   {
     id: 'group1',
-    title: '图片视频创作',
+    title: '泰国',
     updateTime: '2025-07-07 13:40:36',
     tools: [
       {
         id: 1,
-        name: '即梦AI',
+        name: '泰国香薰精油（Thai Aroma Essential Oil）',
         description:
-          '即梦AI 是一款支持文字转视频、图像生成的视频创作工具，基于最新的Veo或Sora类技术，适合短视频、AI广告、创意展示等场景',
-        image: '../assets/images/即梦AI.png',
-        tags: ['图像生成', '视频生成'],
-        link: 'https://jimeng.jianying.com/',
+          '泰国原装进口精油，萃取天然植物精华，香气纯正持久。广泛用于SPA、按摩、香薰机，舒缓压力、提升睡眠质量，让您在家也能享受泰式放松体验。',
+        image: '../assets/images/泰国-香薰精油.png',
+        tags: ['家庭卧室', '酒店', '送礼佳品'],
+        details: {
+          title: '泰国香薰精油（Thai Aroma Essential Oil）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '泰国原装进口精油，萃取天然植物精华，香气纯正持久。广泛用于SPA、按摩、香薰机，舒缓压力、提升睡眠质量，让您在家也能享受泰式放松体验。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/泰国-香薰精油.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '100%天然乳胶，安全环保',
+            '回弹性好，支撑颈椎',
+            '抗螨抗菌，透气舒适',
+            '多尺寸可选，满足不同需求',
+          ],
+        }
       },
       {
         id: 2,
-        name: '通义万相',
+        name: '芒果干（Dried Mango）',
         description:
-          '阿里出品的图像生成平台，支持文生图、图生图、商品图优化等功能，广泛应用于电商设计、营销图生成',
-        image: '../assets/images/通义万相.png',
-        tags: ['AI绘图', '图像编辑'],
-        link: 'https://www.tongyi.com/qianwen/',
+          '泰国优质芒果制作，果肉厚实，酸甜适口，保留原始果香，健康无添加，是出行零食与休闲小吃的理想选择。',
+        image: '../assets/images/泰国-芒果干.png',
+        tags: ['旅行零食', '下午茶', '送礼'],
+        details: {
+          title: '芒果干（Dried Mango）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '泰国优质芒果制作，果肉厚实，酸甜适口，保留原始果香，健康无添加，是出行零食与休闲小吃的理想选择。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/泰国-芒果干.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '选用新鲜成熟芒果，自然晒干或低温烘干',
+            '不含人工色素与防腐剂',
+            '富含维生素，健康美味',
+            '小包装便携，随时随地享用',
+          ],
+        }
       },
       {
         id: 3,
-        name: '可灵AI',
+        name: '天然乳胶枕（Natural Latex Pillow）',
         description:
-          '可灵AI 是快手推出的新一代AI创意生产力平台，基于快手自研大模型可灵和可图，提供高质量视频及图像生成能力',
-        image: '../assets/images/可灵AI.png',
-        tags: ['图像编辑', '商品图设计'],
-        link: 'https://app.klingai.com/cn/',
-      },
-      {
-        id: 4,
-        name: '文心一格',
-        description:
-          '百度旗下的AI绘画平台，依托文心大模型支持多种绘画风格的图像生成，适合创意插画、视觉设计等领域。',
-        image: '../assets/images/文心一格.png',
-        tags: ['文生图', '多风格绘画'],
-        link: 'https://yige.baidu.com/',
-      },
-      {
-        id: 5,
-        name: 'DALL·E',
-        description:
-          '由 OpenAI 推出的强大图像生成模型，支持文字生成图像、局部涂抹重绘、图像扩展等功能，现已整合入 ChatGPT',
-        image: '../assets/images/DALL·E.png',
-        tags: ['图像生成', '图像编辑'],
-        link: 'https://openai.com/index/dall-e-3/',
-      },
-      {
-        id: 6,
-        name: 'Midjourney',
-        description:
-          '专注高品质美术插画生成的AI工具，广受设计师与创意人欢迎，生成风格丰富，适合封面设计、角色概念等',
-        image: '../assets/images/Midjourney.png',
-        tags: ['高质量图像', '艺术风格'],
-        link: 'https://www.midjourney.com/imagine',
-      },
-      {
-        id: 7,
-        name: '美图AI',
-        description:
-          '美图公司推出的AI能力平台，提供美颜、图像识别、背景处理等API，广泛应用于美图秀秀、美拍等产品与B端合作场景',
-        image: '../assets/images/美图AI.png',
-        tags: ['图像智能', '美颜修图'],
-        link: 'https://www.designkit.com/',
-      },
-      {
-        id: 8,
-        name: 'Comfyui',
-        description:
-          '一款基于 Stable Diffusion 的开源图像生成工具，界面采用节点式流程设计，适合深度定制图像生成流程，广泛用于 AI 插画和模型调试',
-        image: '../assets/images/Comfyui.png',
-        tags: ['可视化工作流', '图像生成'],
-        link: 'https://www.comfy.org/zh-cn/',
+          '精选泰国天然乳胶，柔软回弹、贴合颈部曲线，透气性强，有效缓解颈肩压力，带来舒适睡眠体验。无异味、抗螨抑菌，适合敏感肌人群，健康环保。',
+        image: '../assets/images/泰国-乳胶枕.png',
+        tags: ['家庭卧室', '酒店', '送礼佳品'],
+        details: {
+          title: '天然乳胶枕（Natural Latex Pillow）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '精选泰国天然乳胶，柔软回弹、贴合颈部曲线，透气性强，有效缓解颈肩压力，带来舒适睡眠体验。无异味、抗螨抑菌，适合敏感肌人群，健康环保。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/泰国-乳胶枕.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '100%天然乳胶，安全环保',
+            '回弹性好，支撑颈椎',
+            '抗螨抗菌，透气舒适',
+            '多尺寸可选，满足不同需求',
+          ],
+        }
       },
     ],
   },
   {
     id: 'group2',
-    title: '大语言模型',
+    title: '越南',
     updateTime: '2025-07-06 18:00:00',
     tools: [
       {
         id: 9,
-        name: 'deepseek',
+        name: '越南腰果（Vietnamese Cashew Nuts）',
         description:
-          'DeepSeek是一款专注于代码生成与智能问答的国产大模型工具，强化中英文代码生成、复杂推理、多轮对话，支持API调用与模型开源部署',
-        image: '../assets/images/deepseek.png',
-        tags: ['推理增强', '开源模型'],
-        link: 'https://www.deepseek.com/',
+          '越南甄选大颗腰果，颗粒饱满，口感香脆，采用低温烘焙，锁住坚果营养与自然香气，不添加防腐剂。健康零食，补充蛋白质与不饱和脂肪酸，轻松享受健康美味。',
+        image: '../assets/images/越南-腰果.png',
+        tags: ['办公室零食', '运动补给', '送礼佳品'],
+        details: {
+          title: '越南腰果（Vietnamese Cashew Nuts）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '越南甄选大颗腰果，颗粒饱满，口感香脆，采用低温烘焙，锁住坚果营养与自然香气，不添加防腐剂。健康零食，补充蛋白质与不饱和脂肪酸，轻松享受健康美味。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/越南-腰果.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '颗粒大、饱满酥脆',
+            '低温烘焙，保留营养',
+            '无添加防腐剂，安全健康',
+            '高蛋白，适合健身与日常零食',
+          ],
+        }
       },
       {
         id: 10,
-        name: '通义千问',
+        name: '越南滴漏咖啡（Vietnamese Drip Coffee）',
         description:
-          '由阿里云推出的通用大语言模型，支持文本创作、代码生成、逻辑问答、知识总结等能力，兼容企业级API接入',
-        image: '../assets/images/通义千问.png',
-        tags: ['阿里出品', '效率提升'],
-        link: 'https://www.tongyi.com/qianwen/',
+          '越南经典滴漏咖啡，选用优质阿拉比卡与罗布斯塔咖啡豆混合烘焙，口感浓郁，伴随焦糖与巧克力香气。搭配炼乳冲泡，轻松享受正宗越南风味。附赠滴漏壶，让冲泡更具仪式感。',
+        image: '../assets/images/越南-滴漏咖啡.png',
+        tags: ['早餐咖啡', '下午茶', '咖啡爱好者收藏'],
+        details: {
+          title: '越南滴漏咖啡（Vietnamese Drip Coffee）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '越南经典滴漏咖啡，选用优质阿拉比卡与罗布斯塔咖啡豆混合烘焙，口感浓郁，伴随焦糖与巧克力香气。搭配炼乳冲泡，轻松享受正宗越南风味。附赠滴漏壶，让冲泡更具仪式感。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/越南-滴漏咖啡.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '正宗越南风味，浓郁顺滑',
+            '附赠滴漏冲泡器，操作简单',
+            '适合冷热饮，多种搭配',
+            '精品烘焙，香气持久',
+          ],
+        }
       },
       {
         id: 11,
-        name: '文心一言',
+        name: '越南手工藤编篮（Vietnamese Rattan Basket）',
         description:
-          '百度推出的多模态大模型，支持写作、逻辑问答、图文生成，已广泛用于搜索、办公、教育等场景，擅长中文语义理解',
-        image: '../assets/images/文心一言.png',
-        tags: ['AI创作', '中文优化'],
-        link: 'https://yiyan.baidu.com/',
-      },
-      {
-        id: 12,
-        name: '豆包',
-        description:
-          '字节跳动推出的大模型助手，定位简洁高效，具备文案生成、PPT制作、语义识别等功能，适合日常工作与AI内容创作',
-        image: '../assets/images/豆包.png',
-        tags: ['轻量对话', '效率办公'],
-        link: 'https://www.doubao.com/chat/',
-      },
-      {
-        id: 13,
-        name: '讯飞星火',
-        description:
-          '讯飞星火是科大讯飞推出的大模型平台，具备优秀的语音识别、语义理解和内容生成能力，广泛应用于教学辅导、办公助理、智能客服等场景',
-        image: '../assets/images/讯飞星火.png',
-        tags: ['语音识别强', '教育优势'],
-        link: 'https://xinghuo.xfyun.cn/',
-      },
-      {
-        id: 14,
-        name: '智谱清言',
-        description:
-          '由智谱AI与清华大学联合研发，基于GLM架构，支持多轮对话、代码生成、文案撰写，中文理解力强，适合教育科研与行业部署',
-        image: '../assets/images/智谱清言.png',
-        tags: ['清华智谱', '知识问答'],
-        link: 'https://chatglm.cn/main/alltoolsdetail?lang=zh',
-      },
-      {
-        id: 15,
-        name: 'ChatGPT',
-        description:
-          '由OpenAI推出的ChatGPT基于GPT-4模型，支持强大的文本生成、语言理解、代码能力及插件扩展，广泛应用于教育、办公、开发等领域',
-        image: '../assets/images/ChatGPT.png',
-        tags: ['OpenAI', '英文强'],
-        link: 'https://chatgpt.com/',
-      },
-      {
-        id: 16,
-        name: 'Gemini',
-        description:
-          'Gemini是谷歌推出的多模态大模型，结合搜索引擎能力与图文理解优势，适用于内容生成、信息检索、逻辑问答和网页处理等任务',
-        image: '../assets/images/Gemini.png',
-        tags: ['多模态理解', '搜索整合'],
-        link: 'https://gemini.google.com/app',
-      },
-    ],
-  },
-  {
-    id: 'group3',
-    title: '综合分类',
-    updateTime: '2025-07-05 09:12:00',
-    tools: [
-      {
-        id: 17,
-        name: '蝉妈妈',
-        description:
-          '蝉妈妈是一站式短视频与直播电商数据分析平台，支持抖音、小红书、快手等平台达人、商品、直播数据追踪，广泛用于选品决策与营销投放分析',
-        image: '../assets/images/蝉妈妈ai.png',
-        tags: ['数据分析', '短视频电商'],
-        link: 'https://tools.chanmama.com/',
-      },
-      {
-        id: 18,
-        name: '火山引擎',
-        description:
-          '火山引擎是字节跳动推出的云计算与AI一体化服务平台，提供智能语音、图像识别、大模型能力等产品，广泛应用于智能客服、内容审核、推荐系统等场景',
-        image: '../assets/images/火山引擎.png',
-        tags: ['企业级AI平台', '智能服务'],
-        link: 'https://www.volcengine.com/',
-      },
-      {
-        id: 19,
-        name: '魔音工坊',
-        description:
-          '魔音工坊是一款支持多语言、多角色的AI语音合成平台，提供高质量音频生成服务，广泛应用于短视频配音、教育内容朗读、智能播报等场景',
-        image: '../assets/images/魔音工坊.png',
-        tags: ['AI配音', '多语种语音合成'],
-        link: 'https://www.moyin.com/',
-      },
-      {
-        id: 20,
-        name: '天工Skywork',
-        description:
-          '天工Skywork由昆仑万维推出，具备文本生成、对话问答、逻辑推理等通用能力，已在搜索引擎、浏览器、办公等多个场景中落地应用',
-        image: '../assets/images/天工Skywork.png',
-        tags: ['通用能力', '多场景应用'],
-        link: 'https://www.tiangong.cn/',
-      },
-      {
-        id: 21,
-        name: 'Minimax',
-        description:
-          'MiniMax是一家专注于多模态生成式AI的企业，推出ABAB大模型，支持文本、语音、图像等多种输入输出形式，具备出色的中文语义理解与生成能力',
-        image: '../assets/images/Minimax.png',
-        tags: ['生成式AI', '多模态支持'],
-        link: 'https://www.minimaxi.com/',
-      },
-      {
-        id: 22,
-        name: 'Runway',
-        description:
-          'Runway是面向创意工作者的AI视频生成平台，支持文本转视频、图像动画生成、视频编辑等功能，常用于影视制作、广告创意与AI视觉创作',
-        image: '../assets/images/Runway.png',
-        tags: ['AI视频生成', '创意制作'],
-        link: 'https://runwayml.com/',
-      },
-      {
-        id: 23,
-        name: 'latent sync',
-        description:
-          'LatentSync是一款AI口型同步工具，可将任意语言配音与原视频人物口型匹配，支持多语言同步输出，适用于短视频出海、本地化翻译与AI生成内容',
-        image: '../assets/images/latent sync.png',
-        tags: ['AI口型同步', '多语言视频'],
-        link: 'https://www.latentsync.org/',
-      },
-      {
-        id: 24,
-        name: 'Heygen',
-        description:
-          'HeyGen是一款全球领先的AI数字人视频生成平台，用户可通过文本快速生成带语音和数字人的视频内容，广泛应用于电商介绍、培训、企业宣传等领域',
-        image: '../assets/images/Heygen.png',
-        tags: ['数字人生成', '视频播报'],
-        link: 'https://www.heygen.com/',
+          '越南传统手工藤编工艺，精选天然藤材，轻盈耐用，环保无异味。简约复古设计，适合作为收纳篮、家居装饰或野餐篮，为生活增添自然气息。',
+        image: '../assets/images/越南-藤编.png',
+        tags: ['家居收纳', '摄影摆拍', '户外野餐'],
+        details: {
+          title: '越南手工藤编篮（Vietnamese Rattan Basket）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '越南传统手工藤编工艺，精选天然藤材，轻盈耐用，环保无异味。简约复古设计，适合作为收纳篮、家居装饰或野餐篮，为生活增添自然气息。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/越南-藤编.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '纯手工制作，环保天然',
+            '轻巧坚固，耐用易清洁',
+            '多用途收纳，家居美观',
+            '传统工艺与现代美学结合',
+          ],
+        }
       },
     ],
   },

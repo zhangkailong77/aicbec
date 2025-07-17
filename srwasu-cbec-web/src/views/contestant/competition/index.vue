@@ -137,6 +137,7 @@ import {
   update as uploadWorks,
   create as createWorks,
 } from "@/api/race/works/index";
+import { uploadImgs } from "@/api/B2B/attestation/index";
 import {
   page as pagePlatformScore,
   PageFace as PlatformScorePageFace,
@@ -165,7 +166,7 @@ import ai_video_1 from '@/assets/imgs/contestant/ai_video_1.png'
 
 import { ref } from "vue";
 import { ElMessage, UploadProps, ElLoading } from "element-plus";
-import {  sellerInfoGet } from "@/api/B2B/attestation/index";
+import { sellerInfoGet } from "@/api/B2B/attestation/index";
 const submitted = ref(false);
 const scheduleOver = ref(true);
 
@@ -436,23 +437,23 @@ const handleChange: UploadProps["onChange"] = async (uploadFile, item: any) => {
 
   item.loading = true;
   try {
-    // const res = await uploadImgs(
-    //   {
-    //     file: uploadFile.raw,
-    //   },
-    //   (e) => {
-    //     let progessNum = parseInt((e.loaded / e.total) * 100) || 0;
-    //     if (progessNum >= 98) {
-    //       item.progress = 98;
-    //     } else {
-    //       item.progress = progessNum;
-    //     }
-    //   }
-    // );
+    const res = await uploadImgs(
+      {
+        file: uploadFile.raw,
+      },
+      (e) => {
+        let progessNum = Math.floor((e.loaded / e.total) * 100) || 0;
+        if (progessNum >= 98) {
+          item.progress = 98;
+        } else {
+          item.progress = progessNum;
+        }
+      }
+    );
 
-    const res = {
-      data: "https://www.baidu.com"
-    }
+    // const res = {
+    //   data: "https://www.baidu.com"
+    // }
     await createWorks({
       type: item.type,
       name: fName,
@@ -501,17 +502,17 @@ const handleChangeUpdate: UploadProps["onChange"] = async (uploadFile, item: any
   }, 300); // 每300毫秒更新一次进度条
 
   try {
-    // const res = await uploadImgs(
-    //   {
-    //     file: uploadFile.raw,
-    //   },
-    //   (e) => {
-    //     // 实际上传进度回调，这里用模拟进度条处理
-    //   }
-    // );
-    const res = {
-      data: "https://www.baidu.com"
-    }
+    const res = await uploadImgs(
+      {
+        file: uploadFile.raw,
+      },
+      (e) => {
+        // 实际上传进度回调，这里用模拟进度条处理
+      }
+    );
+    // const res = {
+    //   data: "https://www.baidu.com"
+    // }
     clearInterval(interval); // 上传完成后清除定时器
     item.progress = 100;
     await uploadWorks({
@@ -603,7 +604,7 @@ const navTo = async (item) => {
 
   let data = await sellerInfoGet();
   if (data.list.length > 0 && item?.url == "/shopeeLogin") {
-    return "/shopee" && router.push("/shopee");
+    return "/shopee"
   }
   return item?.url && router.push(item?.url);
   // return null;
@@ -638,7 +639,7 @@ const navToUpdate = async (item) => {
 
   let data = await sellerInfoGet();
   if (data.list.length > 0 && item?.url == "/shopeeLogin") {
-    return "/shopee" && router.push("/shopee");
+    return "/shopee" 
   }
   return item?.url && router.push(item?.url);
 };
@@ -930,7 +931,7 @@ onMounted(() => {
 }
 </style>
 
-<style>
+<style lang="scss">
 .submit-dialog {
   overflow: hidden;
   border-radius: 6px;

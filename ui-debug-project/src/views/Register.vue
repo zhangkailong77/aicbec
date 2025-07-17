@@ -17,7 +17,9 @@
             <!-- 阶段一：选择赛道 -->
             <div v-if="!selectedTrack" class="track-selection">
               <div class="selection-header">
-                <button class="back-btn" @click="goBackToHome">‹ {{ $t('register.back_to_home') }}</button>
+                <button class="back-btn" @click="goBackToHome">
+                  ‹ {{ $t('register.back_to_home') }}
+                </button>
                 <h1 class="title">{{ $t('register.select_track_title') }}</h1>
               </div>
               <div class="button-group">
@@ -35,18 +37,23 @@
             <!-- 阶段二：填写表单 -->
             <div v-else class="form-section">
               <div class="custom-page-header">
-                <button class="back-btn" @click="goBack">‹ {{ $t('register.back_to_select') }}</button>
+                <button class="back-btn" @click="goBack">
+                  ‹ {{ $t('register.back_to_select') }}
+                </button>
                 <h2 class="header-title">
-                  {{ selectedTrack === 'social' ? $t('register.social_form_title') : $t('register.institution_form_title') }}
+                  {{
+                    selectedTrack === 'social'
+                      ? $t('register.social_form_title')
+                      : $t('register.institution_form_title')
+                  }}
                 </h2>
               </div>
-              
+
               <SocialForm v-if="selectedTrack === 'social'" @submit="handleSubmit" />
               <InstitutionForm v-if="selectedTrack === 'institution'" @submit="handleSubmit" />
             </div>
           </div>
         </transition>
-
       </div>
     </Motion>
   </div>
@@ -54,47 +61,61 @@
 
 <script setup>
 // --- Script 部分与您提供的完全相同，无需修改 ---
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
-import { ElMessageBox, ElMessage } from 'element-plus';
-import SocialForm from '../components/SocialForm.vue';
-import InstitutionForm from '../components/InstitutionForm.vue';
-import { Motion } from "motion-v";
-import { useI18n } from 'vue-i18n'; // 1. 引入 useI18n
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElMessageBox, ElMessage } from 'element-plus'
+import SocialForm from '../components/SocialForm.vue'
+import InstitutionForm from '../components/InstitutionForm.vue'
+import { Motion } from 'motion-v'
+import { useI18n } from 'vue-i18n' // 1. 引入 useI18n
 
-const { t } = useI18n(); // 2. 获取 t 函数
-const router = useRouter();
-const selectedTrack = ref(null);
-const selectTrack = (track) => { selectedTrack.value = track; };
-const goBack = () => { selectedTrack.value = null; };
-const goBackToHome = () => { router.push('/'); };
+const { t } = useI18n() // 2. 获取 t 函数
+const router = useRouter()
+const selectedTrack = ref(null)
+const selectTrack = (track) => {
+  selectedTrack.value = track
+}
+const goBack = () => {
+  selectedTrack.value = null
+}
+const goBackToHome = () => {
+  router.push('/')
+}
 const handleSubmit = (formData) => {
   ElMessageBox.confirm(
     t('register.submit_confirm_content'), // 内容
-    t('register.submit_confirm_title'),  // 标题
+    t('register.submit_confirm_title'), // 标题
     {
       confirmButtonText: t('register.submit_confirm_ok'),
       cancelButtonText: t('register.submit_confirm_cancel'),
       type: 'warning',
       appendTo: document.body,
     }
-  ).then(() => {
-    const isDuplicate = checkDuplicatePhone(formData.contact);
-    if (isDuplicate) { 
-      ElMessage.error(t('register.duplicate_phone'));
-    } else { 
-      ElMessage.success(t('register.submit_success'));
-      goBack(); 
-    }
-  }).catch(() => { 
-    ElMessage.info(t('register.submit_cancel'));
-  });
-};
-const checkDuplicatePhone = (phone) => { return phone === '13800138000'; };
+  )
+    .then(() => {
+      const isDuplicate = checkDuplicatePhone(formData.contact)
+      if (isDuplicate) {
+        ElMessage.error(t('register.duplicate_phone'))
+      } else {
+        ElMessage.success(t('register.submit_success'))
+        goBack()
+      }
+    })
+    .catch(() => {
+      ElMessage.info(t('register.submit_cancel'))
+    })
+}
+const checkDuplicatePhone = (phone) => {
+  return phone === '13800138000'
+}
 </script>
 
 <style scoped lang="scss">
 /* --- 核心修改：所有样式全面重写为浅色实体风格 --- */
+
+.el-dialog {
+  margin: 100% auto 50px !important;
+}
 
 .fade-enter-active,
 .fade-leave-active {
@@ -131,11 +152,13 @@ const checkDuplicatePhone = (phone) => { return phone === '13800138000'; };
   box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 }
 
-.track-selection, .form-section {
+.track-selection,
+.form-section {
   color: #111827; /* 文字颜色改为深灰色 */
 }
 
-.selection-header, .custom-page-header {
+.selection-header,
+.custom-page-header {
   display: flex;
   align-items: center;
   position: relative;
@@ -178,8 +201,15 @@ const checkDuplicatePhone = (phone) => { return phone === '13800138000'; };
   color: #111827;
   box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 
-  .btn-title { font-size: 22px; font-weight: 600; }
-  .btn-desc { font-size: 14px; margin-top: 8px; color: #6b7280; }
+  .btn-title {
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .btn-desc {
+    font-size: 14px;
+    margin-top: 8px;
+    color: #6b7280;
+  }
 
   &:hover {
     transform: translateY(-5px);
@@ -245,10 +275,9 @@ const checkDuplicatePhone = (phone) => { return phone === '13800138000'; };
 
 /* --- START: 390px 小屏幕适配 --- */
 @media (max-width: 390px) {
-  
   // 调整主容器的顶部间距
   .register-container {
-    padding-top: 2rem; 
+    padding-top: 2rem;
   }
 
   // 让白色面板全屏化，移除多余的边距和装饰
@@ -273,8 +302,8 @@ const checkDuplicatePhone = (phone) => { return phone === '13800138000'; };
 
   .button-group {
     flex-direction: column; // 改为垂直布局
-    gap: 16px;              // 调整垂直间距
-    margin-top: 3rem;       // 调整与标题的间距
+    gap: 16px; // 调整垂直间距
+    margin-top: 3rem; // 调整与标题的间距
   }
 
   // 让每个按钮占满宽度
@@ -285,7 +314,6 @@ const checkDuplicatePhone = (phone) => { return phone === '13800138000'; };
   .track-card-btn .btn-title {
     font-size: 18px; // 减小按钮内文字大小
   }
-
 }
 /* --- END: 390px 小屏幕适配 --- */
 </style>

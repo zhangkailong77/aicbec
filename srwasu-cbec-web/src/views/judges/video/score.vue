@@ -12,9 +12,9 @@
     <el-breadcrumb :separator-icon="ArrowRight">
       <el-breadcrumb-item :to="{ path: '/judges/index' }">首页</el-breadcrumb-item>
       <el-breadcrumb-item :to="{ path: '/judges/practice' }"
-        >直播作品列表</el-breadcrumb-item
+        >视频列表</el-breadcrumb-item
       >
-      <el-breadcrumb-item>直播作品详情</el-breadcrumb-item>
+      <el-breadcrumb-item>视频详情</el-breadcrumb-item>
     </el-breadcrumb>
 
     <div class="page-item title-time">
