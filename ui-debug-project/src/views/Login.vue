@@ -12,6 +12,7 @@
       </div>
     </div>
   </header> -->
+  <img src="../assets/bg.png" alt="" class="bg-image" />
   <div class="language-switcher-container">
     <LanguageSwitcher />
   </div>
@@ -56,50 +57,39 @@
 
           <!-- START: 新增的三个静态信息卡片 -->
           <div class="info-card-container">
-
             <!-- 卡片 1: AI 跨电工具库 - 改为链接 -->
-            <a 
-              href="http://localhost:8080/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
+            <a
+              href="http://192.168.88.57:2027/"
+              target="_blank"
+              rel="noopener noreferrer"
               class="news-item news-item--static"
             >
               <div class="news-text">
                 <p class="news-title">AI 跨电工具库</p>
-                <p class="news-message">
-                  大赛所提供的AI 竞赛工具
-                </p>
+                <p class="news-message">大赛所提供的AI 竞赛工具</p>
               </div>
             </a>
 
             <!-- 卡片 2: 东盟选品库 - 改为链接 -->
-            <a 
-              href="http://localhost:8081/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
+            <a
+              href="http://192.168.88.57:2028/"
+              target="_blank"
+              rel="noopener noreferrer"
               class="news-item news-item--static"
             >
               <div class="news-text">
                 <p class="news-title">东盟选品库</p>
-                <p class="news-message">
-                  东盟选品库
-                </p>
+                <p class="news-message">东盟选品库</p>
               </div>
             </a>
 
             <!-- 卡片 3: AI 跨电技能培训 - 添加点击事件以打开弹窗 -->
-            <div 
-              class="news-item news-item--static" 
-              @click="openNewsDetail(logoLinkCards[2])"
-            >
+            <div class="news-item news-item--static" @click="openNewsDetail(logoLinkCards[2])">
               <div class="news-text">
                 <p class="news-title">AI 跨电技能培训</p>
-                <p class="news-message">
-                  AI 跨电技能培训
-                </p>
+                <p class="news-message">AI 跨电技能培训</p>
               </div>
             </div>
-
           </div>
           <!-- END: 新增的三个静态信息卡片 -->
 
@@ -128,7 +118,6 @@
             </template>
           </div> -->
           <!-- END: 新增的三个 Logo 链接卡片 -->
-          
 
           <!-- 新闻轮播 -->
           <div class="marquee-container">
@@ -186,7 +175,9 @@
           <div class="partners-section">
             <div class="partners-title-container">
               <!-- 将标题更新为金融合作投资机构 -->
-              <h2 class="partners-title">{{ $t('home.Financial_Cooperation_Investment_Institution') }}</h2>
+              <h2 class="partners-title">
+                {{ $t('home.Financial_Cooperation_Investment_Institution') }}
+              </h2>
               <!-- 您可以保留或修改这里的副标题 -->
               <!-- <p class="partners-subtitle">一些描述文字...</p> -->
             </div>
@@ -490,30 +481,30 @@ const investorPartners = ref([
 // --- START: 新增的三个 Logo 链接卡片数据 (混合版) ---
 const logoLinkCards = ref([
   // 卡片 1: 点击跳转链接
-  { 
-    id: 'tool-library', 
-    name: 'AI竞赛工具库', 
-    logo: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=870&auto=format&fit=crop', 
-    websiteUrl: 'http://localhost:8080/'
+  {
+    id: 'tool-library',
+    name: 'AI竞赛工具库',
+    logo: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=870&auto=format&fit=crop',
+    websiteUrl: 'http://localhost:8080/',
   },
   // 卡片 2: 点击跳转链接
-  { 
-    id: 'expert-list', 
-    name: '东盟选品库', 
-    logo: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?q=80&w=870&auto=format&fit=crop', 
-    websiteUrl: 'http://localhost:8081/'
+  {
+    id: 'expert-list',
+    name: '东盟选品库',
+    logo: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?q=80&w=870&auto=format&fit=crop',
+    websiteUrl: 'http://localhost:8081/',
   },
   // 卡片 3: 点击打开弹窗
-{
-  id: 'partner-info',
-  name: '“AI+跨境电商”创新应用大赛培训方案',
-  logo: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=869&auto=format&fit=crop',
-  // --- 下面是弹窗所需的内容 ---
-  // badgeText: '合作',
-  // badgeColor: '#4caf50', // 绿色
-  title: '“AI+跨境电商”创新应用大赛培训方案',
-  fullContent: `
-    <h2>“AI+跨境电商”创新应用大赛培训方案</h2>
+  {
+    id: 'partner-info',
+    name: '"AI+跨境电商"创新应用大赛培训方案',
+    logo: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=869&auto=format&fit=crop',
+    // --- 下面是弹窗所需的内容 ---
+    // badgeText: '合作',
+    // badgeColor: '#4caf50', // 绿色
+    title: '"AI+跨境电商"创新应用大赛培训方案',
+    fullContent: `
+    <h2>"AI+跨境电商"创新应用大赛培训方案</h2>
     <p class="news-date"></p>
     
     <!-- [新增] 开始：按钮被移动到了这里 -->
@@ -741,13 +732,13 @@ const logoLinkCards = ref([
         <strong>授课专家简介：</strong>
       </p>
       <strong>卢传胜</strong>
-      <p>深圳市跨境电子商务协会教育研究院院长，中国国际电子商务中心特聘专家，商务部“丝路电商”能力建设云上大讲堂授课专家，阿里巴巴集团官方讲师，浙江大学国际商务硕士生课程主讲人，泰国清迈大学客座教授，中国国际大学生创新大赛产业命题赛道等多项全国性赛事命题兼评审专家，阿里巴巴集团等企业培训课程资源设计与开发负责人。主编跨境电子商务畅销书6部，其中《跨境电子商务英语》（第2版）入选首批“十四五”职业教育国家级规划教材。近年来，专注于人工智能与教育技术融合的研究与实践，擅长借助AI工具开发各类教学资源，承担“职教出海”国际化鲁班工坊教学资源开发项目、跨境电商客户服务多语言智慧客服系统等项目开发工作。</p>
+      <p>深圳市跨境电子商务协会教育研究院院长，中国国际电子商务中心特聘专家，商务部"丝路电商"能力建设云上大讲堂授课专家，阿里巴巴集团官方讲师，浙江大学国际商务硕士生课程主讲人，泰国清迈大学客座教授，中国国际大学生创新大赛产业命题赛道等多项全国性赛事命题兼评审专家，阿里巴巴集团等企业培训课程资源设计与开发负责人。主编跨境电子商务畅销书6部，其中《跨境电子商务英语》（第2版）入选首批"十四五"职业教育国家级规划教材。近年来，专注于人工智能与教育技术融合的研究与实践，擅长借助AI工具开发各类教学资源，承担"职教出海"国际化鲁班工坊教学资源开发项目、跨境电商客户服务多语言智慧客服系统等项目开发工作。</p>
       <strong>莫川川</strong>
-      <p>广州番禺职业技术学院副教授，中国国际电子商务中心-国家专业技术人员继续教育基地特聘专家。理论和实操经验丰富，授课精彩引人入胜。通过商务部“丝路电商”云上大讲堂课程为38个国家9000名商务人士培训电商。培养超过5000名熟悉跨境电商运营与实践操作本科及中高职教师。多次参与各级地方政府组织举办的跨境电商专题分享，解决跨境电商企业面临问题。编写中国连锁经营协会CCFA组织直播指南。获得广东省教学成果奖二等奖和广东省职业院校教学能力比赛一等奖。主编十四五规划教材《跨境电商基础与实务》销量超过10万册。</p>
+      <p>广州番禺职业技术学院副教授，中国国际电子商务中心-国家专业技术人员继续教育基地特聘专家。理论和实操经验丰富，授课精彩引人入胜。通过商务部"丝路电商"云上大讲堂课程为38个国家9000名商务人士培训电商。培养超过5000名熟悉跨境电商运营与实践操作本科及中高职教师。多次参与各级地方政府组织举办的跨境电商专题分享，解决跨境电商企业面临问题。编写中国连锁经营协会CCFA组织直播指南。获得广东省教学成果奖二等奖和广东省职业院校教学能力比赛一等奖。主编十四五规划教材《跨境电商基础与实务》销量超过10万册。</p>
       <strong>冯冠</strong>
-      <p>优合集团优顶特研究院副院长，检验检疫与食品安全领域专家，商务部“丝路电商”云上大讲堂特邀授课专家，中国出入境检验检疫协会进出口食品标准化技术委员会专家，美国食品安全预防性控制联盟（FSPCA）人类食品预防性控制法规官方培训讲师，亚洲开发银行跨境贸易领域注册专家，亚洲食品工业协会（新加坡）高级顾问。曾在原检验检疫系统和海关工作16年，先后赴蒙古、智利、丹麦、墨西哥等国家开展食品安全监管体系评估，担任美国、欧盟、日本、韩国等官方动物源性食品监管审核迎检专家。先后参与《食品安全法实施条例》《进出口食品安全管理办法》等法律法规制修订工作，已出版《美国<FDA食品安全现代化法>及配套法规汇编》《丹麦鸡蛋生产业务准则》《非传统食品安全及应对策略》《撬动食品安全管理—ISO 22000：2018运用指南》等食品专业著作，参与制定网购保税模式跨境电子商务进口食品安全官方监管有关制度并形成诸多研究成果。</p>
+      <p>优合集团优顶特研究院副院长，检验检疫与食品安全领域专家，商务部"丝路电商"云上大讲堂特邀授课专家，中国出入境检验检疫协会进出口食品标准化技术委员会专家，美国食品安全预防性控制联盟（FSPCA）人类食品预防性控制法规官方培训讲师，亚洲开发银行跨境贸易领域注册专家，亚洲食品工业协会（新加坡）高级顾问。曾在原检验检疫系统和海关工作16年，先后赴蒙古、智利、丹麦、墨西哥等国家开展食品安全监管体系评估，担任美国、欧盟、日本、韩国等官方动物源性食品监管审核迎检专家。先后参与《食品安全法实施条例》《进出口食品安全管理办法》等法律法规制修订工作，已出版《美国<FDA食品安全现代化法>及配套法规汇编》《丹麦鸡蛋生产业务准则》《非传统食品安全及应对策略》《撬动食品安全管理—ISO 22000：2018运用指南》等食品专业著作，参与制定网购保税模式跨境电子商务进口食品安全官方监管有关制度并形成诸多研究成果。</p>
       <strong>黄燕</strong>
-      <p>博学行易(杭州)教育科技有限公司CEO，中国国际电子商务中心特聘专家，上海交通大学、扬州大学、中山大学特聘电商讲师，小红书“种草训练营”官方讲师，阿里数字乡村电商学院认证讲师，美团“乡村振兴电商带头人培训计划”特聘讲师，快手乡村振兴新媒体职业技能培训特聘讲师。2023年开始深入研究“AI+BI助力数智化运营与转型”相关内容，重点深耕AI在全域领域的应用，品牌搭建与电商赋能。现已利用AIGA工具、Deep sick、BI系统等落地用户搭建、选品、供应链优化等动作，实现精准营销与全面提效。在抖音、小红书、今日头条、微博等渠道，目前旗下IP全网累计粉丝数超过1亿，累计视频总播放量超过80亿，覆盖美食，旅游，时尚，美妆，生活等多个垂直领域；孵化千万级别百万级别主播数十个，十万粉丝网红260余个。策划落地包括爱敬、晨光、海天、老凤祥等20余家TOP品牌的内容种草和爆款打造。服务品牌包括伊利、蒙牛、斯凯奇、可口可乐、皮尔法伯、银泰百货、金刚传媒等。擅长领域为内容全域策划；AI+BI数智化转型；直播、短视频智能营销；品牌生活服务电商运营；AI爆款内容生产；达人实训孵化等。</p>
+      <p>博学行易(杭州)教育科技有限公司CEO，中国国际电子商务中心特聘专家，上海交通大学、扬州大学、中山大学特聘电商讲师，小红书"种草训练营"官方讲师，阿里数字乡村电商学院认证讲师，美团"乡村振兴电商带头人培训计划"特聘讲师，快手乡村振兴新媒体职业技能培训特聘讲师。2023年开始深入研究"AI+BI助力数智化运营与转型"相关内容，重点深耕AI在全域领域的应用，品牌搭建与电商赋能。现已利用AIGA工具、Deep sick、BI系统等落地用户搭建、选品、供应链优化等动作，实现精准营销与全面提效。在抖音、小红书、今日头条、微博等渠道，目前旗下IP全网累计粉丝数超过1亿，累计视频总播放量超过80亿，覆盖美食，旅游，时尚，美妆，生活等多个垂直领域；孵化千万级别百万级别主播数十个，十万粉丝网红260余个。策划落地包括爱敬、晨光、海天、老凤祥等20余家TOP品牌的内容种草和爆款打造。服务品牌包括伊利、蒙牛、斯凯奇、可口可乐、皮尔法伯、银泰百货、金刚传媒等。擅长领域为内容全域策划；AI+BI数智化转型；直播、短视频智能营销；品牌生活服务电商运营；AI爆款内容生产；达人实训孵化等。</p>
       <strong>龙登科</strong>
       <p>欧达家居(ODA HOME)深圳副总经理，深圳市跨境电子商务协会教育研究院副院长，深圳职业技术大学跨境电子商务专业特聘导师，获颁PMP美国项目管理专业人员资格证书。2010年涉足跨境电商行业，2012年敦煌网安防行业TOP5，2015年Wish单店月最高80万美元，2017年亚马逊团队单月最高百万美元，2023年Tiktok全店实现千万美元销售额。熟悉跨境电商平台亚马逊、美客多、Lazada、Wish等主流平台运营，深入洞察南美、北非、东南亚等细分市场。先后负责企业人力、运营、培训等板块，业务团队分布武汉、深圳、郑州等地。近年来布局中山灯具供应链，2024年企业全年销售额超2亿元人民币。</p>
       <strong>吕鹏</strong>
@@ -755,8 +746,8 @@ const logoLinkCards = ref([
       <strong>王冠辰</strong>
       <p>广州番禺职业技术学院跨境电商专业教师，具备7年讲授跨境电商专业课程经验，主要课程讲授方向为跨境电商B2C、B2B运营，跨境电商客户开发与维护，跨境电商全网营销、品牌出海、跨境电商短视频直播等。主要研究方向为品牌出海、跨境电商校企合作人才培养，并发表若干研究论文。曾为非洲留学生进行跨境电商平台运营的双语教学，为马来西亚亚视学员进行品牌营销培训。个人运营公众号、短视频与直播账号，用于人才心智培养与心理疗愈。常年负责全国跨境电子商务技能竞赛校赛组织、选拔，以及决赛的指导工作，指导队伍连续两年获得特等奖。第四届全国高校混合式教学设计创新大赛荣获设计之星奖等多项赛事荣誉。</p>
     </div>
-  `
-}
+  `,
+  },
 ])
 // --- END: 新增的三个 Logo 链接卡片数据 ---
 
@@ -822,7 +813,7 @@ const handleRegister = () => {
 const handlePractice = () => {
   // loginType.value = 'practice'
   // showLoginForm.value = true
-  window.location.href = 'http://localhost:6002/login?redirect=/index&locale=' + locale.value
+  window.location.href = 'http://192.168.88.57:2025/login?redirect=/index&locale=' + locale.value
 }
 
 const handleStart = () => {
@@ -832,13 +823,13 @@ const handleStart = () => {
   }
   // loginType.value = 'start'
   // showLoginForm.value = true
-  window.location.href = 'http://localhost:6002/login?redirect=/index&locale=' + locale.value
+  window.location.href = 'http://192.168.88.57:2025/login?redirect=/index&locale=' + locale.value
 }
 
 const handleJudgeLogin = () => {
   // loginType.value = 'judge'
   // showLoginForm.value = true
-  window.location.href = 'http://localhost:6002/login?redirect=/index&locale=' + locale.value
+  window.location.href = 'http://192.168.88.57:2025/login?redirect=/index&locale=' + locale.value
 }
 
 const goBack = () => {
@@ -1179,9 +1170,17 @@ const handleCountrySelect = (country) => {
   overflow: visible;
 }
 
+/* 背景图片样式 */
+.bg-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
 .title-container {
   text-align: center;
-  margin-top: 20px;  //主标题与顶部的间距
+  margin-top: 20px; //主标题与顶部的间距
 
   h1 {
     margin: 0;
@@ -1216,7 +1215,6 @@ const handleCountrySelect = (country) => {
 }
 /* --- END: 布局和基础样式 --- */
 
-
 /* 1. 新增信息卡片容器的样式 */
 .info-card-container {
   display: flex;
@@ -1225,7 +1223,7 @@ const handleCountrySelect = (country) => {
   width: 100%;
   /* 调整宽度以更好地适应三个卡片: (卡片宽度 + gap) * 3 */
   /* 这里我们给一个大致的宽度，flexbox 会自动处理 */
-  max-width: 1600px; 
+  max-width: 1600px;
   margin: 4rem auto 0;
   padding: 0 1.5rem;
   box-sizing: border-box;
@@ -1239,7 +1237,7 @@ const handleCountrySelect = (country) => {
     在这里设置您想要的尺寸。
     您可以根据需要自由修改下面的宽度和高度值。
   */
-  width: 300px;  /* 设置卡片宽度 */
+  width: 300px; /* 设置卡片宽度 */
   height: 200px; /* 设置卡片高度 */
 }
 
@@ -1253,13 +1251,12 @@ const handleCountrySelect = (country) => {
 .news-item--static:hover {
   transform: none; /* 移除鼠标悬浮时的上移效果 */
   /* 让盒阴影与默认状态保持一致 */
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); 
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 .news-item--static:hover .news-title {
   color: #333; /* 确保标题在悬浮时颜色不变 */
 }
-
 
 /* --- START: 新闻轮播样式 --- */
 .marquee-container {
@@ -1941,7 +1938,7 @@ const handleCountrySelect = (country) => {
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.3s ease;
-    
+
     /* [新增] 设置按钮与下方主要内容的间距 */
     margin-bottom: 2.5rem;
   }
@@ -2062,6 +2059,10 @@ const handleCountrySelect = (country) => {
   /* 现在logo默认就是彩色的 */
 }
 
+.language-switcher-container {
+  margin-top: 15px;
+}
+
 /* 之前用于恢复彩色的hover效果现在不再需要，可以删除或留空 */
 /* .partner-card:hover .partner-logo { } */
 
@@ -2115,7 +2116,7 @@ const handleCountrySelect = (country) => {
 @media (max-width: 390px) {
   .content-wrapper {
     padding: 5rem 1rem 1rem; // 值分别代表: 上、左右、下
-    gap: 5rem;          /* 减小标题和按钮之间的间距 */
+    gap: 5rem; /* 减小标题和按钮之间的间距 */
   }
 
   .language-switcher-container {
@@ -2153,8 +2154,8 @@ const handleCountrySelect = (country) => {
 
   .action-buttons {
     flex-direction: column; /* 将横向排列改为垂直排列 */
-    gap: 1.2rem;            /* 调整按钮之间的垂直间距 */
-    width: 100%;            /* 让容器占满宽度 */
+    gap: 1.2rem; /* 调整按钮之间的垂直间距 */
+    width: 100%; /* 让容器占满宽度 */
   }
 
   .tooltip-wrapper {
@@ -2164,20 +2165,20 @@ const handleCountrySelect = (country) => {
   }
 
   .solid-btn {
-    width: 100%;             /* 让每个按钮都差不多宽，更整齐 */
-    padding: 8px 14px;   /* 可以适当减小按钮的内边距 */
-    font-size: 1rem;        /* 减小按钮文字大小 */
+    width: 100%; /* 让每个按钮都差不多宽，更整齐 */
+    padding: 8px 14px; /* 可以适当减小按钮的内边距 */
+    font-size: 1rem; /* 减小按钮文字大小 */
   }
 
   /* --- 新闻轮播区域 --- */
   .marquee-container {
-    margin-top: 5rem;     /* 大幅减小与按钮的间距 */
-    padding: 0 10px;      /* 减小左右内边距，让新闻卡片更大 */
+    margin-top: 5rem; /* 大幅减小与按钮的间距 */
+    padding: 0 10px; /* 减小左右内边距，让新闻卡片更大 */
   }
 
   .news-item {
-    width: 280px;         /* 减小新闻卡片的宽度，以适应屏幕 */
-    padding: 1rem;        /* 减小卡片内边距 */
+    width: 280px; /* 减小新闻卡片的宽度，以适应屏幕 */
+    padding: 1rem; /* 减小卡片内边距 */
   }
 
   .carousel-btn {
@@ -2195,9 +2196,9 @@ const handleCountrySelect = (country) => {
   /* --- 底部信息栏 --- */
   .info-container {
     flex-direction: column; /* 将三列布局改为单列垂直布局 */
-    gap: 2rem;              /* 调整组与组之间的间距 */
-    align-items: center;    /* 让内容居中对齐 */
-    text-align: center;     /* 文本居中 */
+    gap: 2rem; /* 调整组与组之间的间距 */
+    align-items: center; /* 让内容居中对齐 */
+    text-align: center; /* 文本居中 */
   }
 
   .info-title {
@@ -2218,10 +2219,8 @@ const handleCountrySelect = (country) => {
   }
 
   .info-column {
-    gap: 1.5rem;          /* 减小组内的间距 */
+    gap: 1.5rem; /* 减小组内的间距 */
   }
-
-  
 }
 </style>
 

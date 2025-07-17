@@ -68,12 +68,22 @@ const close = () => {
 const getImageUrl = (path) => {
   // 添加一个安全检查，如果路径不存在，就返回空字符串，避免报错
   if (!path) {
-    return '';
+    return ''
   }
 
-  // 使用传入的 'path' 变量来动态构建图片的URL，
-  // 而不是使用一个写死的字符串（比如'../assets/images/p2.png'）
-  return new URL(path, import.meta.url).href;
+  // 从路径中提取文件名
+  const fileName = path.split('/').pop()
+
+  // 使用动态导入，让Vite在构建时处理
+  const imageModules = import.meta.glob('../assets/images/*.png', { eager: true })
+  const imagePath = `../assets/images/${fileName}`
+
+  if (imageModules[imagePath]) {
+    return imageModules[imagePath].default
+  }
+
+  // 如果找不到，返回原始路径
+  return path
 }
 </script>
 
@@ -131,9 +141,7 @@ const getImageUrl = (path) => {
   text-decoration: none; /* 移除 a 标签的下划线 */
   font-size: 14px;
   font-weight: 500;
-  transition:
-    background-color 0.3s ease,
-    transform 0.2s ease;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .download-button:hover {

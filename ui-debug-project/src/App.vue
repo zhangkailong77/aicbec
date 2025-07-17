@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterView, RouterLink } from 'vue-router' // 移除 RouterLink 导入
 import AuroraBackground from './components/AuroraBackground.vue'
-import LanguageSwitcher from './components/LanguageSwitcher.vue';
+import LanguageSwitcher from './components/LanguageSwitcher.vue'
 import { User } from '@element-plus/icons-vue'
 
 const { t } = useI18n()
@@ -77,21 +77,20 @@ html {
   align-items: center;
   gap: 16px;
   padding: 0px 20px 0px 20px; /* 添加一些内边距 (上 右 下 左) */
-  margin-bottom: 0; 
+  margin-bottom: 0;
   // box-sizing: border-box; /* 确保 padding 不会增加总宽度 */
 }
 
 .admin-entry-btn {
-  position: fixed; 
+  position: fixed;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
-  margin-bottom: 320px; 
+  margin-bottom: 320px;
   // z-index: 901;
 
-  
   background-color: rgba(0, 0, 0, 0.8);
   color: #fff;
   border-radius: 50%;
@@ -156,18 +155,6 @@ html {
 }
 
 @media (max-width: 1920px) {
-  /* 调整整个顶部UI容器的间距 */
-  .global-ui-container {
-    /* 在1920px的屏幕上，可以设置一个舒适的顶部和右侧间距 */
-    padding-top: 24px;
-    padding-right: 15px; /* 让它离右边缘远一点，显得更大气 */
-
-    // justify-content: center;
-    
-    /* 设置一个合适的图标间距 */
-    gap: 20px; 
-  }
-
   /* 设置管理员图标本身的尺寸 */
   .admin-entry-btn {
     position: fixed;
@@ -178,26 +165,25 @@ html {
     width: 44px;
     height: 44px;
     margin: 0;
-    margin-bottom: 15px; 
+    margin-bottom: 15px;
 
     /* 联动调整内部图标的大小 */
     .el-icon {
-      font-size: 22px; 
+      font-size: 22px;
     }
   }
 }
 
 /* --- START: 390px 小屏幕适配 --- */
 @media (max-width: 390px) {
-  
   /* 调整整个顶部UI容器的位置和间距 */
   .global-ui-container {
     /* 保持 flex 布局和垂直居中 */
     display: flex;
     align-items: center;
-    
+
     /* 移除 justify-content，我们将用 margin 来控制 */
-    
+
     padding: 15px 10px 0 15px;
     gap: 10px;
   }
@@ -206,14 +192,14 @@ html {
   .admin-entry-btn {
     width: 30px;
     height: 30px;
-    margin-bottom: -20px; 
+    margin-bottom: -20px;
 
     /* ▼▼▼ 这是最关键的一行代码 ▼▼▼ */
     // margin-left: auto; /* 让它自动占据所有左侧的剩余空间 */
 
     /* 防止它被压缩 */
-    flex-shrink: 0; 
-    
+    flex-shrink: 0;
+
     .el-icon {
       font-size: 18px;
     }

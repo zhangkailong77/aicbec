@@ -43,15 +43,24 @@ const handleCardClick = () => {
 }
 
 const getImageUrl = (imagePath) => {
-  // 假设你的图片相对于 src 目录的路径是正确的
-  // 例如，如果图片在 src/assets/images/ 下，路径应该是 '../assets/images/your-image.png'
-  // Vite 会自动处理这个路径
-  try {
-    return new URL(imagePath, import.meta.url).href
-  } catch (e) {
-    console.error(`图片路径无效: ${imagePath}`, e)
-    return '' // 返回一个空的或者默认的占位图路径
+  // 添加一个安全检查，如果路径不存在，就返回空字符串，避免报错
+  if (!imagePath) {
+    return ''
   }
+
+  // 从路径中提取文件名
+  const fileName = imagePath.split('/').pop()
+
+  // 使用动态导入，让Vite在构建时处理
+  const imageModules = import.meta.glob('../assets/images/*.png', { eager: true })
+  const imagePathKey = `../assets/images/${fileName}`
+
+  if (imageModules[imagePathKey]) {
+    return imageModules[imagePathKey].default
+  }
+
+  // 如果找不到，返回原始路径
+  return imagePath
 }
 </script>
 
@@ -62,9 +71,7 @@ const getImageUrl = (imagePath) => {
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
   height: 100%;

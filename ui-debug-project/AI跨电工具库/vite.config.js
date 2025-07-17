@@ -20,4 +20,13 @@ export default defineConfig({
     port: 8080,
     allowedHosts: ['ai.yz-cube.com'],
   },
+  // 确保静态资源正确处理
+  assetsInclude: ['**/*.png', '**/*.jpg', '**/*.jpeg', '**/*.gif', '**/*.svg'],
+  build: {
+    rollupOptions: {
+      output: {
+        assetFileNames: 'assets/[name].[hash].[ext]'
+      }
+    }
+  }
 })
