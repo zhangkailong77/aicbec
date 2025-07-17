@@ -63,6 +63,7 @@ v-model="dateRange" type="datetimerange" range-separator="至" start-placeholder
       <el-table-column align="center" label="项目名称" prop="projectName" />
       <el-table-column align="center" label="项目负责人" prop="projectLeader" />
       <el-table-column align="center" label="联系方式" prop="phone" />
+      <el-table-column align="center" label="邮箱" prop="email" />
       <el-table-column align="center" label="报名表">
         <template #default="{ row }">
           <el-button
@@ -73,7 +74,7 @@ v-if="row.registrationFormUrl" type="primary" link
       <el-table-column align="center" label="参赛知情证明书">
         <template #default="{ row }">
           <el-button
-            v-if="row.certificateUrl" type="primary" link
+v-if="row.certificateUrl" type="primary" link
             @click="downloadFile(row.certificateUrl)">下载</el-button>
         </template>
       </el-table-column>
@@ -114,11 +115,8 @@ v-model:limit="queryParams.pageSize" v-model:page="queryParams.pageNo" :total="t
         <template v-if="editMode">
           <el-select v-model="detailForm.country" placeholder="请选择国家" style="width: 100%">
             <el-option
-              v-for="item in countryList"
-              :key="item.countryCode"
-              :label="item.countryNameZh"
-              :value="item.countryCode"
-            />
+v-for="item in countryList" :key="item.countryCode" :label="item.countryNameZh"
+              :value="item.countryCode" />
           </el-select>
         </template>
         <template v-else>
@@ -136,6 +134,9 @@ v-model:limit="queryParams.pageSize" v-model:page="queryParams.pageNo" :total="t
       </el-form-item>
       <el-form-item label="联系方式" prop="phone" required>
         <el-input v-model="detailForm.phone" :disabled="!editMode" maxlength="11" />
+      </el-form-item>
+      <el-form-item label="邮箱" prop="email" required>
+        <el-input v-model="detailForm.email" :disabled="!editMode" type="email" />
       </el-form-item>
       <el-form-item label="报名表" prop="registrationFormUrl" required>
         <template v-if="editMode">
@@ -157,13 +158,8 @@ v-if="detailForm.registrationFormUrl" type="success"
       <el-form-item label="参赛知情证明书" prop="certificateUrl" required>
         <template v-if="editMode">
           <el-upload
-            :show-file-list="false" 
-            :auto-upload="false" 
-            :limit="1" 
-            :on-change="handleFileChange"
-            :before-remove="() => false" 
-            :disabled="!editMode" 
-            accept=".pdf">
+:show-file-list="false" :auto-upload="false" :limit="1" :on-change="handleFileChange"
+            :before-remove="() => false" :disabled="!editMode" accept=".pdf">
             <el-button v-if="!detailForm.certificateUrl" type="primary">上传PDF文件</el-button>
           </el-upload>
           <template v-if="detailForm.certificateUrl">
@@ -172,7 +168,7 @@ v-if="detailForm.registrationFormUrl" type="success"
         </template>
         <template v-else>
           <el-button
-            v-if="detailForm.certificateUrl" type="success"
+v-if="detailForm.certificateUrl" type="success"
             @click="downloadFile(detailForm.certificateUrl)">下载</el-button>
         </template>
       </el-form-item>
@@ -251,6 +247,7 @@ const detailForm = reactive<getSocialContestVO>({
   projectName: '',
   projectLeader: '',
   phone: '',
+  email: '',
   registrationFormUrl: '',
   certificateUrl: '',
   status: 0,
@@ -267,6 +264,7 @@ const detailRules = {
     { required: true, message: '联系方式不能为空', trigger: 'blur' },
     { pattern: /^1[3-9]\d{9}$/, message: '请输入正确的手机号', trigger: 'blur' }
   ],
+  email: [{ required: true, message: '邮箱不能为空', trigger: 'blur' }, { pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: '请输入正确的邮箱格式', trigger: 'blur' }],
   registrationFormUrl: [{ required: true, message: '请上传报名表', trigger: 'change' }],
   certificateUrl: [{ required: true, message: '请上传参赛知情证明书', trigger: 'change' }],
   status: [{ required: true, message: '请选择状态', trigger: 'change' }],
@@ -324,7 +322,11 @@ const submitEdit = async () => {
 const handleReview = async (id: number, status: number) => {
   await ElMessageBox.confirm(`确定要${status === 1 ? '通过' : '拒绝'}该报名吗？`, '提示', { type: status === 1 ? 'success' : 'warning' })
   await reviewSocialContest({ id, status })
-  ElMessage.success('操作成功')
+  if (status === 1) {
+    ElMessage.success('操作成功，已发送邮件通知')
+  } else {
+    ElMessage.success('操作成功')
+  }
   getList()
 }
 

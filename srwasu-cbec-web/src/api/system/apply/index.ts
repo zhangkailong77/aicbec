@@ -7,6 +7,7 @@ export interface getSocialContestVO {
   projectName: string //项目名称
   projectLeader: string //项目负责人
   phone: string //联系方式
+  email: string //邮箱
   registrationFormUrl: string //报名表，是一个文件路径，表格中提供下载按钮，点击下载
   certificateUrl: string //企业授权证明书，是一个 图片文件展示缩略图，点击弹出预览
   updateTime: string //申请时间

@@ -8,6 +8,9 @@ import './assets/main.css'
 
 const app = createApp(App)
 
+// 禁用Vue Devtools
+app.config.devtools = false
+
 app.use(router)
 app.use(i18n)
 app.mount('#app')
