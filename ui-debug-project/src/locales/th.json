@@ -10,7 +10,12 @@
     "not_in_race_period": "ปัจจุบันไม่อยู่ในช่วงกำหนดการของการแข่งขัน",
     "start_tooltip": "ขณะนี้ยังไม่ถึงเวลาเริ่มการแข่งขัน\nเวลาเปิดทำการ：{start} - {end}",
     "admin_tooltip": "ทางเข้าของผู้ดูแลระบบ",
-    "Financial_Cooperation_Investment_Institution": "สถาบันการลงทุนความร่วมมือทางการเงิน"
+    "Financial_Cooperation_Investment_Institution": "สถาบันการลงทุนความร่วมมือทางการเงิน",
+    "race_rules": "กติกาการแข่งขัน",
+    "news_notice": "ข่าวสารและประกาศ",
+    "news_tips": "ติดตามข่าวสารล่าสุดของการแข่งขัน",
+    "downloda_race_rules": "ดาวน์โหลดเอกสารที่เกี่ยวข้องกับการแข่งขัน",
+    "Financial_Institution": "สถาบันความร่วมมือทางการเงิน"
   },
   "login": {
     "title": "เข้าสู่ระบบผู้ใช้",

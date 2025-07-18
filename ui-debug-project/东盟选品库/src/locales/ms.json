@@ -1,13 +1,18 @@
 {
   "hero": {
-    "title": "Perpustakaan Pemilihan Produk ASEAN",
-    "subtitle": "Jabatan Perdagangan Wilayah Autonomi Guangxi Zhuang"
+    "title": "Perpustakaan Pemilihan Produk ASEAN"
   },
   "groups": {
-    "group0": "Malaysia",
-    "group1": "Thailand",
-    "group2": "Vietnam",
-    "group3": "Kategori 1"
+    "group0": "Brunei",
+    "group1": "Kemboja",
+    "group2": "Indonesia",
+    "group3": "Laos",
+    "group4": "Malaysia",
+    "group5": "Myanmar",
+    "group6": "Filipina",
+    "group7": "Singapura",
+    "group8": "Thailand",
+    "group9": "Vietnam"
   },
   "updateTime": "Masa Kemas Kini"
 }

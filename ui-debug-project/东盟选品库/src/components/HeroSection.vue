@@ -6,7 +6,7 @@
         <strong class="ai-highlight">AI</strong>
       </template>
     </i18n-t>
-    <p>{{ t('hero.subtitle') }}</p>
+    <!-- <p>{{ t('hero.subtitle') }}</p> -->
   </section>
 </template>
 

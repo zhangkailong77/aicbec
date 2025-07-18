@@ -1,13 +1,18 @@
 {
   "hero": {
-    "title": "Thư viện lựa chọn sản phẩm ASEAN",
-    "subtitle": "Sở Thương mại Khu tự trị dân tộc Choang Quảng Tây"
+    "title": "Thư viện lựa chọn sản phẩm ASEAN"
   },
   "groups": {
-    "group0": "Malaysia",
-    "group1": "Thái Lan",
-    "group2": "Việt Nam",
-    "group3": "Danh mục 1"
+    "group0": "Brunei",
+    "group1": "Campuchia",
+    "group2": "Indonesia",
+    "group3": "Lào",
+    "group4": "Malaysia",
+    "group5": "Myanmar",
+    "group6": "Philippines",
+    "group7": "Singapore",
+    "group8": "Thái Lan",
+    "group9": "Việt Nam"
   },
   "updateTime": "Thời gian cập nhật"
 }

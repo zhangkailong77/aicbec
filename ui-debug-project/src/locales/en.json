@@ -10,7 +10,12 @@
     "not_in_race_period": "Not within race schedule",
     "start_tooltip": "Race hasn't started yet\nAvailable from：{start} - {end}",
     "admin_tooltip": "Administrator Entrance",
-    "Financial_Cooperation_Investment_Institution": "Financial Cooperation Investment Institution"
+    "Financial_Cooperation_Investment_Institution": "Financial Cooperation Investment Institution",
+    "race_rules": "Competition Rules",
+    "news_notice": "News Notice",
+    "news_tips": "Follow the Latest Competition Updates",
+    "downloda_race_rules": "Download Competition Documents",
+    "Financial_Institution": "Financial Cooperation Institutions"
   },
   "login": {
     "title": "Login",

@@ -1,13 +1,18 @@
 {
   "hero": {
-    "title": "东盟选品库",
-    "subtitle": "广西壮族自治区商务厅"
+    "title": "东盟选品库"
   },
   "groups": {
-    "group0": "马来西亚",
-    "group1": "泰国",
-    "group2": "越南",
-    "group3": "类别1"
+    "group0": "文莱",
+    "group1": "柬埔寨",
+    "group2": "印度尼西亚",
+    "group3": "老挝",
+    "group4": "马来西亚",
+    "group5": "缅甸",
+    "group6": "菲律宾",
+    "group7": "新加坡",
+    "group8": "泰国",
+    "group9": "越南"
   },
   "updateTime": "更新时间"
 }

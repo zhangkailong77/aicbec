@@ -1,19 +1,9 @@
 // 注意：我们现在导出的不再是 tools，而是 toolGroups
 export const toolGroups = [
-    {
-    id: 'group0',
-    title: '大赛支持',
-    updateTime: '2025-07-07 20:40:36',
-    tools: [
-      { id: 1, name: '目睹', description: '目睹是一家专注于企业活动市场的人工智能应用公司，包括企业数字化活动平台、直播运营及执行服务、创新AI影像工具等，提升企业活动效率和效果', image: '../assets/images/目睹.png', tags: ['AI影像工具', '数字化活动平台'], link: 'https://mudu.com/' },
-      { id: 2, name: '极睿科技', description: '北京极睿科技有限责任公司成立于2017年，致力于打造中国领先的全链路电商内容生成引擎', image: '../assets/images/极睿科技.png', tags: ['AI绘图', 'AI短视频'], link: 'https://www.infimind.com/' },
-      { id: 3, name: '容智信息', description: '容智信息致力于为企业提供人工智能数字生产力（AI Workforce）和具备国际标准的数智化行业解决方案', image: '../assets/images/容智信息.png', tags: ['Agent', '数字人'], link: 'https://www.infodator.com/' }
-    ]
-  },
   {
     id: 'group1',
     title: '图片视频创作',
-    updateTime: '2025-07-07 13:40:36',
+    updateTime: '2025-07-19',
     tools: [
       { id: 1, name: '即梦AI', description: '即梦AI 是一款支持文字转视频、图像生成的视频创作工具，基于最新的Veo或Sora类技术，适合短视频、AI广告、创意展示等场景', image: '../assets/images/即梦AI.png', tags: ['图像生成', '视频生成'], link: 'https://jimeng.jianying.com/' },
       { id: 2, name: '通义万相', description: '阿里出品的图像生成平台，支持文生图、图生图、商品图优化等功能，广泛应用于电商设计、营销图生成', image: '../assets/images/通义万相.png', tags: ['AI绘图', '图像编辑'], link: 'https://www.tongyi.com/qianwen/' },
@@ -28,7 +18,7 @@ export const toolGroups = [
   {
     id: 'group2',
     title: '大语言模型',
-    updateTime: '2025-07-06 18:00:00',
+    updateTime: '2025-07-19',
     tools: [
       { id: 9, name: 'deepseek', description: 'DeepSeek是一款专注于代码生成与智能问答的国产大模型工具，强化中英文代码生成、复杂推理、多轮对话，支持API调用与模型开源部署', image: '../assets/images/deepseek.png', tags: ['推理增强', '开源模型'], link: 'https://www.deepseek.com/' },
       { id: 10, name: '通义千问', description: '由阿里云推出的通用大语言模型，支持文本创作、代码生成、逻辑问答、知识总结等能力，兼容企业级API接入', image: '../assets/images/通义千问.png', tags: ['阿里出品', '效率提升'], link: 'https://www.tongyi.com/qianwen/' },
@@ -43,7 +33,7 @@ export const toolGroups = [
   {
     id: 'group3',
     title: '综合分类',
-    updateTime: '2025-07-05 09:12:00',
+    updateTime: '2025-07-19',
     tools: [
       { id: 17, name: '蝉妈妈', description: '蝉妈妈是一站式短视频与直播电商数据分析平台，支持抖音、小红书、快手等平台达人、商品、直播数据追踪，广泛用于选品决策与营销投放分析', image: '../assets/images/蝉妈妈ai.png', tags: ['数据分析', '短视频电商'], link: 'https://tools.chanmama.com/' },
       { id: 18, name: '火山引擎', description: '火山引擎是字节跳动推出的云计算与AI一体化服务平台，提供智能语音、图像识别、大模型能力等产品，广泛应用于智能客服、内容审核、推荐系统等场景', image: '../assets/images/火山引擎.png', tags: ['企业级AI平台', '智能服务'], link: 'https://www.volcengine.com/' },

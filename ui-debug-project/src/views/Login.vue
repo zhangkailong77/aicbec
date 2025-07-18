@@ -1,17 +1,4 @@
 <template>
-  <!-- <header class="app-header">
-    <div class="header-content">
-      <nav class="main-nav">
-        <a href="http://localhost:5173/">首页</a>
-        <a href="http://localhost:8080/" target="_blank">AI竞赛工具库</a>
-        <a href="#">商品库</a>
-      </nav>
-
-      <div class="header-right">
-        <LanguageSwitcher />
-      </div>
-    </div>
-  </header> -->
   <img src="../assets/bg.png" alt="" class="bg-image" />
   <div class="language-switcher-container">
     <LanguageSwitcher />
@@ -26,6 +13,23 @@
     <div class="title-container">
       <h1 class="nowrap-title">{{ $t('home.title_1') }}</h1>
       <h1>{{ $t('home.title_2') }}</h1>
+    </div>
+
+    <!-- 竞赛规则弹窗 -->
+    <!-- <div class="rules-link-container">
+      <a href="#" @click.prevent="showCompetitionRules" class="rules-link">
+        {{ t('home.race_rules') }}
+      </a>
+    </div> -->
+    <!-- 直接点击下载 -->
+    <div class="rules-link-container">
+      <a 
+        href="https://cbec2025.oss-cn-beijing.aliyuncs.com/AI+跨境电商创新应用大赛规则附件.rar" 
+        download="AI+跨境电商创新应用大赛规则附件.rar"
+        class="outline-btn"
+      >
+        <span>{{ t('home.downloda_race_rules') }}</span> <!-- 您可以自定义这里的文字，比如用 '下载竞赛规则' 或 '竞赛规则附件' -->
+      </a>
     </div>
 
     <!-- Container for transitioning content -->
@@ -56,8 +60,7 @@
           </div>
 
           <!-- START: 新增的三个静态信息卡片 -->
-          <div class="info-card-container">
-            <!-- 卡片 1: AI 跨电工具库 - 改为链接 -->
+          <!-- <div class="info-card-container">
             <a
               href="http://192.168.88.57:2027/"
               target="_blank"
@@ -70,7 +73,6 @@
               </div>
             </a>
 
-            <!-- 卡片 2: 东盟选品库 - 改为链接 -->
             <a
               href="http://192.168.88.57:2028/"
               target="_blank"
@@ -83,18 +85,17 @@
               </div>
             </a>
 
-            <!-- 卡片 3: AI 跨电技能培训 - 添加点击事件以打开弹窗 -->
             <div class="news-item news-item--static" @click="openNewsDetail(logoLinkCards[2])">
               <div class="news-text">
                 <p class="news-title">AI 跨电技能培训</p>
                 <p class="news-message">AI 跨电技能培训</p>
               </div>
             </div>
-          </div>
+          </div> -->
           <!-- END: 新增的三个静态信息卡片 -->
 
           <!-- START: 新增的三个 Logo 链接卡片 (混合功能版) -->
-          <!-- <div class="info-card-container">
+          <div class="info-card-container">
             <template v-for="card in logoLinkCards" :key="card.id">
               
               <a
@@ -116,7 +117,7 @@
               </div>
 
             </template>
-          </div> -->
+          </div>
           <!-- END: 新增的三个 Logo 链接卡片 -->
 
           <!-- 新闻轮播 -->
@@ -171,6 +172,38 @@
             </button>
           </div>
 
+          <div class="news-list-section">
+            <!-- 模块左侧标题 -->
+            <div class="news-list-header">
+              <div class="header-content">
+                <div class="header-title">
+                  <el-icon><Document /></el-icon>
+                  <span>{{ t('home.news_notice') }}</span>
+                </div>
+                <p class="header-subtitle">
+                  {{ t('home.news_tips') }}
+                </p>
+                <!-- <a href="#" class="header-more-link">查看全部 ></a> -->
+              </div>
+            </div>
+
+            <!-- 模块右侧列表 -->
+            <div class="news-list-content">
+              <ul>
+                <li v-for="item in newsList" :key="item.id">
+                  <!-- START: 修改下面的 <a> 标签 -->
+                  <a href="#" @click.prevent="openNewsDetail(item)">
+                  <!-- END: 修改结束 -->
+                    <span class="news-title-text"
+                      >{{ item.region }}{{ item.title }}</span
+                    >
+                    <span class="news-date">{{ item.date }}</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
           <!-- 金融合作投资机构 -->
           <div class="partners-section">
             <div class="partners-title-container">
@@ -195,127 +228,251 @@
             </div>
           </div>
 
-          <!-- info-container -->
-          <div class="info-container">
-            <!-- 第一列 -->
-            <div class="info-column">
-              <div class="info-group">
-                <p class="info-title">{{ $t('info.host_title') }}</p>
-                <div class="info-item-list">
-                  <div class="info-item">
-                    <p class="zh-text">广西壮族自治区商务厅</p>
-                    <p class="en-text">
+          <div class="info-container--single-column">
+            <div class="info-group--centered">
+              <h2 class="info-title--centered">{{ $t('info.host_title') }}</h2>
+              <div class="info-item-list--centered">
+                <div class="info-item">
+                  <p class="zh-text">广西壮族自治区商务厅</p>
+                  <p class="en-text">
                       Department of Commerce of Guangxi Zhuang Autonomous Region
-                    </p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">广西壮族自治区教育厅</p>
-                    <p class="en-text">
+                  </p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">广西壮族自治区教育厅</p>
+                  <p class="en-text">
                       Department of Education of Guangxi Zhuang Autonomous Region
-                    </p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">广西壮族自治区科技厅</p>
-                    <p class="en-text">
+                  </p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">广西壮族自治区科技厅</p>
+                  <p class="en-text">
                       Department of Science and Technology of Guangxi Zhuang Autonomous Region
-                    </p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">广西壮族自治区大数据发展局</p>
-                    <p class="en-text">
+                  </p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">广西壮族自治区大数据发展局</p>
+                  <p class="en-text">
                       Guangxi Zhuang Autonomous Region Big Data Development Bureau
-                    </p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">中国国际电子商务中心</p>
-                    <p class="en-text">China International Electronic Commerce Center</p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">全国电子商务职业教育教学指导委员会</p>
-                    <p class="en-text">
-                      National E-commerce Vocational Education Teaching Guidance Committee
-                    </p>
-                  </div>
+                  </p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">南宁市人民政府</p>
+                  <p class="en-text">Nanning Municipal People's Government</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">崇左市人民政府</p>
+                  <p class="en-text">
+                      Chongzuo Municipal People's Government
+                  </p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">中国国际电子商务中心</p>
+                  <p class="en-text">China International Electronic Commerce Center</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">全国电子商务职业教育教学指导委员会</p>
+                  <p class="en-text">National Steering Committee for E-commerce Vocational Education and Teaching</p>
                 </div>
               </div>
             </div>
 
-            <!-- 第二列 -->
-            <div class="info-column">
-              <div class="info-group">
-                <p class="info-title">{{ $t('info.organizer_title') }}</p>
-                <div class="info-item-list">
-                  <div class="info-item">
-                    <p class="zh-text">广西国际商务职业技术学院等</p>
-                    <p class="en-text">
-                      Guangxi International Business Vocational Technical College, etc.
-                    </p>
-                  </div>
+            <div class="info-group--centered">
+              <h2 class="info-title--centered">{{ $t('info.organizer_title') }}</h2>
+              <div class="info-item-list--centered">
+                <div class="info-item">
+                  <p class="zh-text">广西旅游发展集团</p>
+                  <p class="en-text">
+                      Guangxi Tourism Development Group
+                  </p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">广西国际商务职业技术学院</p>
+                  <p class="en-text">
+                      Guangxi International Business Vocational and Technical College
+                  </p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">颜值立方（厦门）产教融合科技集团有限责任公司</p>
+                  <p class="en-text">
+                      Yanzhi Cube (Xiamen) Industry-Education Integration Technology Group Co., Ltd.
+                  </p>
                 </div>
               </div>
-              <div class="info-group">
-                <p class="info-title">{{ $t('info.co_organizer_title') }}</p>
-                <div class="info-item-list">
-                  <div class="info-item">
-                    <p class="zh-text">国际仓储与物流联盟 (IFWL)</p>
-                    <p class="en-text">
+            </div>
+
+            <div class="info-group--centered">
+              <h2 class="info-title--centered">{{ $t('info.co_organizer_title') }}</h2>
+              <div class="info-item-list--centered">
+                <div class="info-item">
+                  <p class="zh-text">国际仓储与物流联盟 (IFWL)</p>
+                  <p class="en-text">
                       International Federation of Warehousing and Logistics (IFWL)
-                    </p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">中国—东盟跨境主播孵化基地</p>
-                    <p class="en-text">China-ASEAN Cross-border Livestreamer Incubation Base</p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">全国电子商务数字教育发展联盟</p>
-                    <p class="en-text">
-                      National E-commerce Digital Education Development Alliance
-                    </p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">全国跨境电商行业产教融合共同体</p>
-                    <p class="en-text">
-                      National Cross-border E-commerce Industry-Education Integration Community
-                    </p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">广西启迪创新跨境电子商务有限公司等</p>
-                    <p class="en-text">
-                      Guangxi Tus-Innovation Cross-border E-commerce Co., Ltd., etc.
-                    </p>
-                  </div>
+                  </p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">全球电商教育发展联盟</p>
+                  <p class="en-text">Global Alliance for E-commerce Education Development</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">中国—东盟跨境主播孵化基地</p>
+                  <p class="en-text">China-ASEAN Cross-border Livestreamer Incubation Base</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">全国电子商务数字教育发展联盟</p>
+                  <p class="en-text">
+                      National Alliance for the Development of Digital E-commerce Education
+                  </p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">全国跨境电子商务产教融合共同体</p>
+                  <p class="en-text">
+                      National Industry-Education Integration Community for Cross-border E-commerce
+                  </p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">广西南一智能科技有限公司</p>
+                  <p class="en-text">
+                      Guangxi Nanyi Intelligent Technology Co., Ltd.
+                  </p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">嘉驰英才（上海）信息科技有限公司</p>
+                  <p class="en-text">
+                      Jiachi Yingcai (Shanghai) Information Technology Co., Ltd.
+                  </p>
                 </div>
               </div>
             </div>
 
-            <!-- 第三列 -->
-            <div class="info-column">
-              <div class="info-group">
-                <p class="info-title">{{ $t('info.support_unit_title') }}</p>
-                <div class="info-item-list">
-                  <div class="info-item">
-                    <p class="zh-text">阿里巴巴国际站、敦煌网、Shopee、TikTok等</p>
-                    <p class="en-text">Alibaba International、DHgate、Shopee、TikTok, etc.</p>
-                  </div>
+            <div class="info-group--centered">
+              <h2 class="info-title--centered">{{ $t('info.support_unit_title') }}</h2>
+              <div class="info-item-list--centered">
+                <div class="info-item">
+                  <p class="zh-text">阿里巴巴国际站</p>
+                  <p class="en-text">Alibaba International</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">京东云</p>
+                  <p class="en-text">JD Cloud</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">Shopee</p>
+                  <p class="en-text">Shopee</p>
                 </div>
               </div>
-              <div class="info-group">
-                <p class="info-title">{{ $t('info.support_media_title') }}</p>
-                <div class="info-item-list">
-                  <div class="info-item">
-                    <p class="zh-text">中央及广西壮族自治区主流媒体</p>
-                    <p class="en-text">
+            </div>
+
+            <div class="info-group--centered">
+              <h2 class="info-title--centered">{{ $t('info.support_media_title') }}</h2>
+              <div class="info-item-list--centered">
+                <div class="info-item">
+                  <p class="zh-text">中央及广西壮族自治区主流媒体</p>
+                  <p class="en-text">
                       Central and Guangxi Zhuang Autonomous Region mainstream media
-                    </p>
+                  </p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">网络媒体、商业媒体及其海外渠道等</p>
+                  <p class="en-text">Online media, business media, and their overseas channels</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-group--centered">
+              <h2 class="info-title--centered">{{ t('home.Financial_Institution') }}</h2>
+              <div class="info-item-list--centered">
+                  <div class="info-item">
+                    <p class="zh-text">中金资本运营有限公司</p>
+                    <p class="en-text">China International Capital Corporation Capital Operations Co., Ltd.</p>
                   </div>
                   <div class="info-item">
-                    <p class="zh-text">网络媒体及商业媒体等。</p>
-                    <p class="en-text">Online media and business media, etc.</p>
+                    <p class="zh-text">中信私募基金管理有限公司</p>
+                    <p class="en-text">CITIC Private Equity Fund Management Co., Ltd.</p>
                   </div>
-                </div>
+                  <div class="info-item">
+                    <p class="zh-text">招商银行股份有限公司南宁分行</p>
+                    <p class="en-text">China Merchants Bank Co., Ltd., Nanning Branch</p>
+                  </div>
+                  <div class="info-item">
+                    <p class="zh-text">广西宏桂汇智基金管理有限公司</p>
+                    <p class="en-text">Guangxi Honggui Huizhi Fund Management Co., Ltd.</p>
+                  </div>
+                  <div class="info-item">
+                    <p class="zh-text">南宁朱槿资本运营集团有限责任公司</p>
+                    <p class="en-text">Nanning Zhujin Capital Operations Group Co., Ltd.</p>
+                  </div>
+                  <div class="info-item">
+                    <p class="zh-text">深圳前海恒邦股权投资有限公司</p>
+                    <p class="en-text">Shenzhen Qianhai Hengbang Equity Investment Co., Ltd.</p>
+                  </div>
+                  <div class="info-item">
+                    <p class="zh-text">江苏百联挚高创业投资管理有限公司</p>
+                    <p class="en-text">Jiangsu Bailian Zhigao Venture Capital Management Co., Ltd.</p>
+                  </div>
+                  <div class="info-item">
+                    <p class="zh-text">上海用友产业投资管理有限公司</p>
+                    <p class="en-text">Shanghai Yonyou Industrial Investment Management Co., Ltd.</p>
+                  </div>
+                  <div class="info-item">
+                    <p class="zh-text">江苏爱骏创业投资管理有限公司</p>
+                    <p class="en-text">Jiangsu Aijun Venture Capital Management Co., Ltd.</p>
+                  </div>
+                  <div class="info-item">
+                    <p class="zh-text">厦门我想鼎煜股权投资管理有限公司</p>
+                    <p class="en-text">Xiamen Woxiang Dingyu Equity Investment Management Co., Ltd.</p>
+                  </div>
+                  <div class="info-item">
+                    <p class="zh-text">新加坡庭步苏科技创新公司</p>
+                    <p class="en-text">Singapore Patex IP Management Pte. Ltd.</p>
+                  </div>
+                  <div class="info-item">
+                    <p class="zh-text">钧山私募股权基金</p>
+                    <p class="en-text">Junshan Private Equity Fund</p>
+                  </div>
+                  <div class="info-item">
+                    <p class="zh-text">共青城元生投资管理有限公司等</p>
+                    <p class="en-text">Gongqingcheng Yuansheng Investment Management Co., Ltd.</p>
+                  </div>
               </div>
             </div>
           </div>
+
+          <!-- START: 在这里添加新的页脚模块 -->
+          <footer class="app-footer">
+            <div class="footer-content">
+              <!-- 页脚左侧：Logo 和信息 -->
+              <div class="footer-left">
+                <!-- <img :src="footerLogo" alt="Logo" class="footer-logo" /> -->
+                <div class="footer-info">
+                  <!-- <p class="copyright">版权所有：xxxxxxxxxxxxxxxxxxx</p> -->
+                  <div class="legals">
+                    <span>闽ICP备2023022185号</span>
+                    <!-- <a href="#" class="police-badge">
+                      <img :src="policeIcon" alt="京公网安备" />
+                      <span>京公网安备xxxxxxxxxx号</span>
+                    </a> -->
+                    <span>院校赛道官方QQ群：1036717366</span>
+                    <span>社会赛道官方QQ群：946010645</span>
+                  </div>
+                  <span>邮  箱：contact@aicbec.cn</span>
+                </div>
+              </div>
+
+              <!-- 页脚右侧：二维码 -->
+              <div class="footer-right">
+                <div class="qr-code-item">
+                  <img :src="qrCodeDachuang" alt="大创网官方微信平台" />
+                  <p>社会赛道官方群</p>
+                </div>
+                <div class="qr-code-item">
+                  <img :src="qrCodeCompetition" alt="大赛官方微信号" />
+                  <p>院校赛道官方群</p>
+                </div>
+              </div>
+            </div>
+          </footer>
+          <!-- END: 页脚模块结束 -->
         </div>
       </Transition>
 
@@ -405,7 +562,6 @@
       </Transition>
     </div>
   </Motion>
-
   <!-- 添加新闻详情模态框 -->
   <Teleport to="body">
     <Transition name="fade">
@@ -438,43 +594,52 @@ import {
   ArrowLeftBold,
   ArrowRightBold,
   Close,
+  Document,
   ArrowDown as IEpArrowDown,
 } from '@element-plus/icons-vue'
 const { locale } = useI18n()
 import LanguageSwitcher from '../components/LanguageSwitcher.vue'
 
-import zhongjinLogo from '@/assets/金融合作投资机构LOGO/中金资本.png'
-import zhongxinLogo from '@/assets/金融合作投资机构LOGO/中信私募基金.png'
-import hongguiLogo from '@/assets/金融合作投资机构LOGO/宏桂汇智基金.png'
-import nanningLogo from '@/assets/金融合作投资机构LOGO/南宁金投朱槿资本.png'
-import hengbangLogo from '@/assets/金融合作投资机构LOGO/恒邦资本.png'
-import bailianLogo from '@/assets/金融合作投资机构LOGO/百联挚高.png'
-import yongyouLogo from '@/assets/金融合作投资机构LOGO/用友产投.png'
-import aijunLogo from '@/assets/金融合作投资机构LOGO/爱骏资本.png'
-import dingyuLogo from '@/assets/金融合作投资机构LOGO/厦门鼎煜基金.png'
-import xinjiapoLogo from '@/assets/金融合作投资机构LOGO/新加坡庭步苏科技创新投资.png'
+// START: 在这里添加页脚所需的图片导入
+// import footerLogo from '@/assets/报名网站二维码.png';
+// import policeIcon from '@/assets/报名网站二维码.png';
+import qrCodeDachuang from '@/assets/社会赛道二维码.png';
+import qrCodeCompetition from '@/assets/院校赛道二维码.png';
+// END: 图片导入结束
 
 // 创建包含所有金融机构信息的数组
 const investorPartners = ref([
-  { id: 1, name: '中金资本', logo: zhongjinLogo, websiteUrl: 'https://www.cicc.com/' },
+  { id: 1, name: '中金资本', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/中金资本.png', websiteUrl: 'https://www.cicc.com/' },
   {
     id: 2,
     name: '中信私募基金',
-    logo: zhongxinLogo,
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/中中信私募基金.png',
     websiteUrl: 'https://www.cs.ecitic.com/newsite/',
   },
-  { id: 3, name: '宏桂汇智基金', logo: hongguiLogo },
-  { id: 4, name: '南宁金投朱槿资本', logo: nanningLogo },
-  { id: 5, name: '恒邦资本', logo: hengbangLogo, websiteUrl: 'https://evscap.com/' },
-  { id: 6, name: '百联挚高', logo: bailianLogo, websiteUrl: 'https://www.confitopcapital.cn/' },
-  { id: 7, name: '用友产投', logo: yongyouLogo, websiteUrl: 'https://www.yonyou.com/' },
-  { id: 8, name: '爱骏资本', logo: aijunLogo },
-  { id: 9, name: '厦门鼎煜基金', logo: dingyuLogo },
+  { id: 3, name: '招商银行', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/招商银行.png', websiteUrl: 'https://branch.cmbchina.com/0771.htm' },
+  { id: 4, name: '宏桂汇智基金', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/宏桂汇智基金.png' },
+  { id: 5, name: '南宁金投朱槿资本', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/南宁金投朱槿资本.png' },
+  { id: 6, name: '恒邦资本', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/恒邦资本.png', websiteUrl: 'https://evscap.com/' },
+  { id: 7, name: '百联挚高', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/百联挚高.png', websiteUrl: 'https://www.confitopcapital.cn/' },
+  { id: 8, name: '用友产投', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/用友产投.png', websiteUrl: 'https://www.yonyou.com/' },
+  { id: 9, name: '爱骏资本', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/爱骏资本.png' },
+  { id: 10, name: '厦门鼎煜基金', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/厦门鼎煜基金.png' },
   {
-    id: 10,
+    id: 11,
     name: '新加坡庭步苏科技创新投资',
-    logo: xinjiapoLogo,
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/新加坡庭步苏科技创新投资.png',
     websiteUrl: 'https://www.tembusutech.com.sg/zh',
+  },
+  {
+    id: 12,
+    name: '钧山私募股权基金',
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/钧山私募股权基金.png',
+    websiteUrl: 'http://www.peakvest.cn/',
+  },
+  {
+    id: 13,
+    name: '共青城元生',
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/共青城元生.png',
   },
 ])
 
@@ -484,21 +649,21 @@ const logoLinkCards = ref([
   {
     id: 'tool-library',
     name: 'AI竞赛工具库',
-    logo: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=870&auto=format&fit=crop',
-    websiteUrl: 'http://localhost:8080/',
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/AI竞赛工具库.png',
+    websiteUrl: 'http://192.168.88.57:2027/',
   },
   // 卡片 2: 点击跳转链接
   {
     id: 'expert-list',
     name: '东盟选品库',
-    logo: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?q=80&w=870&auto=format&fit=crop',
-    websiteUrl: 'http://localhost:8081/',
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/东盟选品库.png',
+    websiteUrl: 'http://192.168.88.57:2028/',
   },
   // 卡片 3: 点击打开弹窗
   {
     id: 'partner-info',
     name: '"AI+跨境电商"创新应用大赛培训方案',
-    logo: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=869&auto=format&fit=crop',
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/AI技能培训.png',
     // --- 下面是弹窗所需的内容 ---
     // badgeText: '合作',
     // badgeColor: '#4caf50', // 绿色
@@ -751,6 +916,76 @@ const logoLinkCards = ref([
 ])
 // --- END: 新增的三个 Logo 链接卡片数据 ---
 
+const competitionRulesContent = ref({
+  // badgeText: '规则',
+  // badgeColor: '#909399',
+  title: '2025面向东盟“AI+跨境电商”创新应用大赛竞赛规则',
+  fullContent: `
+    <h2>大赛竞赛规则详情</h2>
+    <p class="news-date">最后更新：2025年7月1日</p>
+    <a 
+        href="https://cbec2025.oss-cn-beijing.aliyuncs.com/"AI+跨境电商"创新应用大赛规则附件.rar" 
+        download=""AI+跨境电商"创新应用大赛规则附件.rar"
+        class="modal-download-button"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <span>下载竞赛规则附件</span>
+      </a>
+    <div class="news-content">
+      <h3>一、总则</h3>
+      <p>为保障“2025面向东盟‘AI+跨境电商’创新应用大赛”的顺利进行，确保比赛的公平、公正、公开原则，特制定本规则。所有参赛者在报名时均需同意并承诺遵守本规则。</p>
+      <h3>二、参赛资格</h3>
+      <ul>
+        <li>参赛对象为全球高校在校学生。</li>
+        <li>参赛者可以个人或团队形式参与，每个团队人数不超过5人（含队长），每人只能参加一个团队。</li>
+        <li>每个团队需指定1-2名指导老师。</li>
+      </ul>
+      <h3>三、作品要求</h3>
+      <ul>
+        <li>作品必须紧扣“AI+跨境电商”主题，具有创新性和实用性。</li>
+        <li>作品内容必须符合相关法律法规，不得包含违法、不良信息。</li>
+        <li>参赛作品必须为原创，不得抄袭、剽窃他人成果，一经发现将立即取消参赛资格。</li>
+      </ul>
+      <h3>四、赛程安排</h3>
+      <p><b>报名阶段：</b>即日起 - 2025年X月X日</p>
+      <p><b>初赛阶段：</b>2025年X月X日 - 2025年Y月Y日 (作品提交)</p>
+      <p><b>决赛阶段：</b>2025年Z月Z日 (线上/线下答辩)</p>
+      <h3>五、评审标准</h3>
+      <p>评审将从以下几个维度进行：</p>
+      <ol>
+        <li><b>创新性 (30%)：</b>理念、模式或技术应用的独特性和前瞻性。</li>
+        <li><b>商业价值 (30%)：</b>作品的市场潜力、盈利模式和应用前景。</li>
+        <li><b>技术实现 (25%)：</b>AI技术的应用深度、技术架构的合理性。</li>
+        <li><b>完成度 (15%)：</b>作品功能的完整性、用户体验和演示效果。</li>
+      </ol>
+      <h3>六、其他</h3>
+      <p>大赛组委会保留对本规则的最终解释权。</p>
+    </div>
+  `,
+});
+
+// 2. 创建一个新方法来显示规则弹窗
+const showCompetitionRules = () => {
+  // 复用现有的 openNewsDetail 方法，传入规则内容
+  openNewsDetail(competitionRulesContent.value);
+};
+
+
+const newsList = ref([
+  {
+    id: 1,
+    date: '2025-07-19',
+    // region: '竞赛通知',
+    title: '敬请期待...',
+    // --- 以下是为弹窗新增的内容 ---
+    // badgeText: '广西区赛',
+    // badgeColor: '#1976d2', 
+    fullContent: `
+      <h2>敬请期待</h2>
+    `,
+  },
+]);
+
 const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
@@ -966,122 +1201,143 @@ onUnmounted(() => {
 // --- START: 新闻数据和弹窗逻辑 ---
 const newsItems = [
   {
-    badgeText: '公告',
+    badgeText: '通知',
     badgeColor: '#1976d2',
-    title: '大赛报名开始通知',
-    message: '2025面向RCEP"AI+跨境电商"创新应用大赛报名已正式开始，欢迎各高校师生踊跃参与！',
+    title: '赛道设置和参赛对象',
+    message: '大赛设置院校赛道和社会赛道两个赛道...',
     fullContent: `
-      <h2>2025面向RCEP"AI+跨境电商"创新应用大赛报名开始</h2>
-      <p class="news-date">发布日期：2025年5月15日</p>
+      <h2>大赛设置院校赛道和社会赛道两个赛道。</h2>
+      <p class="news-date">发布日期：2025年7月19日</p>
       <div class="news-content">
-        <p>我们很高兴地宣布，2025面向RCEP"AI+跨境电商"创新应用大赛报名通道现已正式开启！本次大赛旨在促进AI技术在跨境电商领域的创新应用，为高校学生提供展示才华的平台。</p>
-        <p>本次大赛面向全国高校在校学生，参赛者可以组队参加，每队人数不超过5人。参赛作品应围绕AI技术在跨境电商中的应用展开，包括但不限于以下方向：</p>
-        <ul>
-          <li>智能客服与用户体验优化</li>
-          <li>跨境物流与供应链智能化</li>
-          <li>多语言内容生成与本地化</li>
-          <li>跨境支付与风控系统</li>
-          <li>智能营销与精准推荐</li>
-        </ul>
-        <p>报名截止日期为2025年6月30日，请各位有意参赛的同学尽早组队并提交报名材料。</p>
-        <p>更多详情请访问大赛官网或关注我们的官方社交媒体账号获取最新信息。</p>
+        <h3>（一）院校赛道</h3>
+        <p>1.参赛对象为中国或东盟成员国职业教育或高等教育的全日制在籍学生（包括中职、高职、本科、研究生等），在中国及东盟成员国高校交流学习的外籍学生也可参赛。</p>
+        <p>2.以团队形式报名参赛，鼓励国内外院校跨国界、跨学科、跨学段联合组队参赛。每个团队应由3-5名成员组成，并指定1-2名指导教师。</p>
+        <p>3.指导教师应为中国或东盟成员国高等院校的正式教职员工。指导教师主要负责提供必要的培训和指导，但不得直接参与任何竞赛环节。</p>
+        <h3>（二）社会赛道</h3>
+        <p>1.参赛成员须在中国或东盟成员国的企业、院校、机构、组织中合法从业，或以自由职业、创业、项目合作等形式在中国或者东盟成员国开展相关工作或业务活动。<p>
+        <p>2.以企业、机构或团队形式报名参赛，鼓励跨国界、跨领域联合组队参赛。每个团队由2-5名成员组成。<p>
+        <p>3.参赛个人及所在企业、机构、组织近三年内无重大违法违规记录；未被列入政府监管黑名单或失信被执行人名单。<p>
+        <p>4.所提交项目须拥有清晰的知识产权归属，无权属纠纷。<p>
+        <p>5.参赛项目聚焦于利用人工智能技术解决跨境电商领域的实际问题，不接受涉及国家安全、军民两用、违法数据采集、高风险AI模型训练、生物安全、环境破坏等可能引发争议或法律风险的内容。<p>
       </div>
     `,
   },
   {
-    badgeText: '新闻',
+    badgeText: '说明',
     badgeColor: '#4caf50',
-    title: '大赛启动仪式成功举办',
-    message: '2025面向RCEP"AI+跨境电商"创新应用大赛启动仪式于广西南宁成功举办，多家媒体报道。',
+    title: '选拔赛说明',
+    message: '选拔赛采取线上比赛的形式，参赛团队需在当天通过赛事指定平台完成AI跨境视觉设计...',
     fullContent: `
-      <h2>2025面向RCEP"AI+跨境电商"创新应用大赛启动仪式成功举办</h2>
-      <p class="news-date">发布日期：2025年5月20日</p>
+      <h2>选拔赛说明</h2>
+      <p class="news-date">发布日期：2025年7月19日</p>
       <div class="news-content">
-        <p>5月18日，2025面向RCEP"AI+跨境电商"创新应用大赛启动仪式在广西南宁成功举办。来自政府部门、高校、企业的代表以及媒体记者共200余人参加了此次活动。</p>
-        <p>启动仪式上，组委会详细介绍了本次大赛的背景、目标、赛制和奖励机制。多位行业专家就AI技术在跨境电商中的应用前景进行了精彩的主题演讲，为参赛者提供了宝贵的指导。</p>
-        <p>本次大赛得到了多家知名企业的支持，他们将为参赛团队提供技术指导和资源支持。同时，获奖团队将有机会获得实习和就业机会。</p>
-        <p>启动仪式受到了广泛关注，多家媒体对此进行了报道，引发了社会各界的热烈讨论。</p>
-        <p>大赛组委会表示，希望通过此次比赛，促进AI技术在跨境电商领域的创新应用，培养更多具有国际视野和创新能力的人才。</p>
+        <h3>（一）院校赛道</h3>
+        <p>选拔赛采取线上比赛的形式，参赛团队需在当天通过赛事指定平台完成AI跨境视觉设计、AI跨境短视频合成和跨境电商平台操作三个模块任务。</p>
+        <p>（1）AI跨境视觉设计。参赛团队需在组委会提供的东盟商品库中，运用AI工具进行创作与优化，生成符合目标市场需求的商品宣传图片。</p>
+        <p>（2）AI跨境短视频合成。从商品库中选择商品录制直播带货视频，并利用AI技术生成数字人完成东盟语言翻译、语音合成、口型同步及字幕添加等任务。</p>
+        <p>（3）跨境电商平台操作。在赛事平台上，依据任务书及资料包，在亚马逊和Shopee的虚拟仿真环境中完成一系列操作任务。</p>
+        <h3>（二）社会赛道</h3>
+        <p>选拔赛采取线上比赛的形式，参赛团队围绕AI技术赋能跨境电商的方向，自主选择或设计一个具体应用场景，完成商业计划书并可开发具有核心AI功能的演示产品用于展示和测试。<p>
+        <h3>（二）其他</h3>
+        <p>各参赛团队须在选拔赛规定时间上传参赛承诺书，未提交组委会有权取消其参赛资格,参赛承诺书详见附件1《参赛承诺书》。<p>
+        <p>选拔赛参赛要求详见附件2《选拔赛任务书》。<p>
+      </div>
+    `,
+  },
+  {
+    badgeText: '说明',
+    badgeColor: '#4caf50',
+    title: '决赛说明',
+    message: '大赛组委会已发布详细参赛指南，请各参赛队伍认真阅读，按要求准备参赛材料。',
+    fullContent: `
+      <h2>决赛说明</h2>
+      <p class="news-date">发布日期：2025年7月19日</p>
+      <div class="news-content">
+        <h3 class="rules-section-title">院校赛道</h3>
+        <p>决赛采取线下比赛的形式，参赛团队需完成电商实战和路演展示两个任务。</p>
+        <ol>
+            <li>
+                <strong>电商实战（2025年8月29日）</strong><br>
+                依托组委会提供的直播间和东盟商品库，参赛团队须于当日通过抖音平台完成直播带货任务。参赛团队应自备抖音账号，该账号须归属于团队成员之一（含指导老师），并符合平台对直播带货的相关要求。组委会将安排网红产业导师对进入决赛的团队进行直播带货指导与带教。评审团将根据直播期间的实际成交金额（GMV）作为主要评分依据。
+            </li>
+            <li>
+                <strong>路演展示（2025年8月30日）</strong><br>
+                参赛团队须围绕前期比赛过程中所应用的AI技术在跨境电商中的实际效果进行展示与讲解，评审团将从技术应用的深度和效果以及路演表现进行评分。每个参赛团队需在8分钟内完成所有内容的展示，并预留5分钟进行现场答辩。
+            </li>
+        </ol>
+
+        <!-- 章节二：社会赛道 -->
+        <h3 class="rules-section-title">社会赛道</h3>
+        <p>决赛采取路演展示的形式，于<strong>2025年8月24日</strong>举行。参赛团队须在赛场现场规定时间内，采用PPT、视频、Demo等方式展示方案的技术亮点、应用场景、商业价值等核心内容，并现场解答评审团的提问。每个参赛团队需在8分钟内完成所有内容的展示，并预留5分钟进行现场答辩。</p>
+
+        <!-- 章节三：其他 -->
+        <h3 class="rules-section-title">其他</h3>
+        <p>东盟国家参赛成员应尽早完成签证申请及相关入境准备工作，以确保顺利到场参赛。</p>
+        <p>决赛地点为广西南宁，决赛具体安排见入围通知文件。</p>
       </div>
     `,
   },
   {
     badgeText: '通知',
-    badgeColor: '#ff9800',
-    title: '参赛指南发布',
-    message: '大赛组委会已发布详细参赛指南，请各参赛队伍认真阅读，按要求准备参赛材料。',
-    fullContent: `
-      <h2>2025面向RCEP"AI+跨境电商"创新应用大赛参赛指南</h2>
-      <p class="news-date">发布日期：2025年5月25日</p>
-      <div class="news-content">
-        <p>为帮助参赛团队更好地准备比赛，大赛组委会特发布以下参赛指南：</p>
-        <h3>一、参赛资格</h3>
-        <p>全国高校在校学生均可报名参赛，可跨校组队，每队人数不超过5人，每队需有1名指导教师。</p>
-        <h3>二、比赛流程</h3>
-        <p>比赛分为初赛和决赛两个阶段。初赛采用作品提交的形式，决赛采用现场答辩的形式。</p>
-        <h3>三、作品要求</h3>
-        <p>参赛作品应围绕AI技术在跨境电商中的应用展开，作品形式可以是软件、应用程序、解决方案等。作品应具有创新性、实用性和可行性。</p>
-        <h3>四、评分标准</h3>
-        <p>作品将从创新性、技术难度、实用价值、完成度和展示效果五个方面进行评分。</p>
-        <h3>五、提交材料</h3>
-        <p>参赛团队需提交项目计划书、技术方案、演示视频和源代码等材料。</p>
-        <p>详细的参赛指南可在大赛官网下载，如有疑问，请通过官方邮箱或电话联系组委会。</p>
-      </div>
-    `,
-  },
-  {
-    badgeText: '活动',
     badgeColor: '#9c27b0',
-    title: '赛前培训安排',
-    message: '大赛将于下周举办线上赛前培训，内容包括AI技术在跨境电商中的应用，请参赛选手关注通知。',
+    title: '争议处理办法',
+    message: '参赛队对有失公正的评判、工作人员的违规行为等均可提出申诉。',
     fullContent: `
-      <h2>2025面向RCEP"AI+跨境电商"创新应用大赛赛前培训安排</h2>
-      <p class="news-date">发布日期：2025年6月1日</p>
+      <h2>争议处理办法</h2>
+      <p class="news-date">发布日期：2025年7月19日</p>
       <div class="news-content">
-        <p>为帮助参赛选手更好地准备比赛，大赛组委会将于下周举办一系列线上培训活动。具体安排如下：</p>
-        <h3>培训时间</h3>
-        <p>2025年6月8日至6月12日，每天晚上19:00-21:00</p>
-        <h3>培训内容</h3>
+        <h3>（一）申诉</h3>
         <ul>
-          <li>
-          <img src="https://img.freepik.com/free-photo/3d-view-adorable-pet-cat_23-2150499168.jpg?semt=ais_hybrid&w=740" alt="培训内容示例图片">
-          </li>
-          <li>6月8日：AI技术在跨境电商中的应用概述</li>
-          <li>6月9日：自然语言处理在跨境电商中的应用</li>
-          <li>6月10日：计算机视觉在跨境电商中的应用</li>
-          <li>6月11日：推荐系统在跨境电商中的应用</li>
-          <li>6月12日：项目展示与答辩技巧</li>
+            <li>1. 参赛队对有失公正的评判、工作人员的违规行为等均可提出申诉。</li>
+            <li>2. 选拔赛申诉应在竞赛成绩公布后24小时内提出，决赛申诉应在竞赛成绩公布后1小时内提出，超过时效将不予受理。</li>
+            <li>3. 申诉须以实名方式书面提出，并提供完整信息，包括团队全称、负责人姓名及有效联系方式，同时应附详尽说明材料，包括但不限于事实陈述、证据资料及相关佐证材料。事实依据不充分、仅凭主观臆断的申诉将不予受理。申诉报告须由申诉的参赛选手签名后将所有材料通过电子邮件发送至申诉专用邮箱：<b>dispute_resolution@aicbec.cn</b>，邮件标题请注明：“申诉+赛道名称+团队名称”。</li>
+            <li>4. 组委会收到申诉报告后，应根据申诉事由组织团队进行审查并书面通知申诉方，告知申诉处理结果。</li>
+            <li>5. 申诉人不得无故拒不接受处理结果，不允许采取过激行为刁难、攻击工作人员，否则视为放弃申诉。申诉人不满意处理结果的，可由参赛队伍以签名形式书面申请向仲裁评审工作组提出复议申请。</li>
+            <li>6. 对于涉及知识产权归属、作品原创性、技术剽窃等侵权行为的争议，组委会有权要求涉事团队提供原始创作资料进行核查。一经查实存在违规行为，组委会将依据相关规定取消该团队参赛资格，并保留依法追究相关责任的权利。</li>
         </ul>
-        <h3>培训方式</h3>
-        <p>培训将通过Zoom平台进行，链接将在培训前一天发送至报名邮箱。</p>
-        <h3>培训讲师</h3>
-        <p>培训讲师均为行业内知名专家和学者，他们将分享最新的技术趋势和实践经验。</p>
-        <p>参赛选手可根据自己的兴趣和需求选择参加相应的培训课程。培训视频将录制并上传至大赛官网，供后续查看。</p>
+
+        <h3>（二）仲裁</h3>
+        <ul>
+            <li>1. 仲裁评审工作组负责受理大赛中出现的申诉复议并进行仲裁，以保证竞赛顺利进行和竞赛结果公平、公正。</li>
+            <li>2. 对于符合受理条件的复议，仲裁评审工作组将正式立案并启动仲裁程序，并于5个工作日内组织专项评议，出具处理意见。必要时，可邀请第三方专业机构、法律人士或行业专家参与评议与评审，确保裁决的专业性与权威性。</li>
+            <li>3. 仲裁评审工作组的裁决为最终裁决，不接受重复申诉或另行提起仲裁申请。参赛队不得因申诉或对仲裁处理意见不服而停止比赛或滋事，否则按弃权处理。</li>
+        </ul>
       </div>
     `,
   },
   {
     badgeText: '公告',
     badgeColor: '#d32f2f',
-    title: '评审专家名单公布',
-    message: '大赛评审专家名单已公布，包括多位跨境电商和AI领域的知名专家学者。',
+    title: '晋级比例与奖项设置',
+    message: '选拔赛前20名参赛团队晋级决赛，若出现晋级团队主动放弃决赛资格或因不可抗力无法参赛的情况...',
     fullContent: `
-      <h2>2025面向RCEP"AI+跨境电商"创新应用大赛评审专家名单公布</h2>
-      <p class="news-date">发布日期：2025年6月10日</p>
+      <h2>晋级比例与奖项设置</h2>
+      <p class="news-date">发布日期：2025年7月19日</p>
       <div class="news-content">
-        <p>大赛组委会正式公布本次比赛的评审专家名单。本次大赛邀请了来自高校、企业和研究机构的多位专家担任评委，他们在跨境电商和AI领域拥有丰富的经验和深厚的学术背景。</p>
-        <h3>评审专家名单（按姓氏拼音排序）</h3>
+        <h3>一、晋级比例</h3>
+        <p>选拔赛前20名参赛团队晋级决赛，若出现晋级团队主动放弃决赛资格或因不可抗力无法参赛的情况，组委会将依据选拔赛成绩依次递补后续排名团队，递补名额不超过实际空缺数量。</p >
+        <p>在社会赛道中，每位导师可根据参赛团队的整体表现或某一方面的突出表现，单独推荐一支团队进入二次投票环节，得票最高的团队将获得直通决赛资格，且该资格不占用原定的20个晋级名额。如直通决赛的团队已位列选拔赛前20名，则不再进行递补。</p >
+        <p>所有赛项的评分细则及相关说明详见附件3《竞赛评分规则》。</p >
+
+        <h3>二、奖项设置</h3>
+
+        <h4>（一）选拔赛奖</h4>
+        <p>依据选拔赛总成绩按照10%、20%和30%的比例计算，分别决出一、二、三等奖，其余为优秀奖，颁发电子获奖证书。</p >
+
+        <h4>（二）决赛奖</h4>
+        <p>依据决赛总成绩降序排名，决出冠军、亚军、季军各1名，颁发获奖证书、奖杯及奖金。晋级决赛其他未获奖团队为优胜奖，颁发获奖证书、奖杯。</p >
+
+        <h4>（三）特色奖</h4>
+        <p>大赛设多项特色奖。特色奖评选结果不影响选拔赛奖和决赛奖的评定，可与其他奖项兼得。</p >
+        <p><strong>院校赛道</strong>设置：</p >
         <ul>
-          <li>陈明教授 - 北京大学计算机科学与技术学院</li>
-          <li>高云博士 - 阿里巴巴国际站技术总监</li>
-          <li>李强教授 - 清华大学人工智能研究院</li>
-          <li>刘芳博士 - 中国科学院计算技术研究所</li>
-          <li>王伟教授 - 复旦大学信息科学与工程学院</li>
-          <li>张华博士 - 腾讯AI Lab首席研究员</li>
-          <li>赵明教授 - 上海交通大学电子信息与电气工程学院</li>
+            <li>最佳AI原创开发奖、最佳视觉设计奖、最佳媒体营销奖 各1名，颁发获奖证书、奖牌及奖金。</li>
+            <li>最佳指导教师奖、优秀组织奖、跨境组织奖，颁发获奖证书、奖牌。</li>
         </ul>
-        <p>评审专家将根据参赛作品的创新性、技术难度、实用价值、完成度和展示效果等方面进行综合评分。</p>
-        <p>大赛组委会表示，本次评审团队阵容强大，将确保比赛的公平、公正和专业性，为参赛选手提供权威、专业的评价和指导。</p>
+        <p><strong>社会赛道</strong>设置：</p >
+        <ul>
+            <li>最佳AI技术创新奖、最具商业价值奖、广西最具潜力奖、东盟未来独角兽奖、丝路电商合作奖 各1名，颁发获奖证书、奖牌及奖金。</li>
+        </ul>
       </div>
     `,
   },
@@ -1156,6 +1412,202 @@ const handleCountrySelect = (country) => {
 </script>
 
 <style lang="scss" scoped>
+.outline-btn {
+  /* 基础布局和尺寸 - 请确保这些值和你的 .solid-btn 一致！ */
+  display: inline-block;
+  padding: 12px 28px; /* 根据你的 solid-btn 调整 */
+  border-radius: 50px; /* 根据你的 solid-btn 调整，使其形状一致 */
+  font-size: 16px;     /* 根据你的 solid-btn 调整 */
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none; /* 去除链接下划线 */
+  cursor: pointer;
+  transition: all 0.3s ease; /* 平滑的过渡效果 */
+
+  /* 核心样式：白色背景、紫色边框、紫色文字 */
+  background-color: #ffffff; /* 或者 transparent，如果背景不是纯白 */
+  border: 2px solid #5A4FCF; /* 一个漂亮的紫色边框 */
+  color: #5A4FCF;           /* 紫色文字 */
+}
+
+/* 
+ * 鼠标悬浮时的交互效果
+ * 当鼠标放上去时，它会变成和旁边按钮一样的实心紫色样式，交互体验统一
+ */
+.outline-btn:hover {
+  background-color: #5A4FCF; /* 背景变为紫色 */
+  color: #ffffff;           /* 文字变为白色 */
+  transform: translateY(-2px); /* 轻微上浮效果，和 solid-btn 保持一致 */
+  box-shadow: 0 4px 15px rgba(90, 79, 207, 0.3); /* 添加阴影提升效果 */
+}
+
+/* ... 在 style 标签内添加 ... */
+
+/* =================================
+   页脚 (App Footer) 样式
+   ================================= */
+.app-footer {
+  width: 2560px;
+  background-color: #333; // 深灰色背景
+  color: #a9a9a9; // 浅灰色文字
+  padding: 2.5rem 0;
+  font-size: 14px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1500px; // 与您页面其他部分保持一致
+  margin: 0 auto;
+  padding: 0 2rem; // 左右留出边距
+}
+
+/* 页脚左侧 */
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem; // Logo 和信息的间距
+}
+
+.footer-logo {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+}
+
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem; // 信息行之间的间距
+  
+  .footer-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    a {
+      color: #e0e0e0;
+      text-decoration: none;
+      transition: color 0.3s;
+      
+      &:hover {
+        color: #fff;
+      }
+    }
+
+    span {
+      color: #666; // 分隔符颜色
+    }
+  }
+
+  .copyright {
+    margin: 0;
+  }
+  
+  .legals {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .police-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: #a9a9a9;
+      text-decoration: none;
+
+      &:hover {
+        color: #fff;
+      }
+
+      img {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+}
+
+/* 页脚右侧 */
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.qr-code-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  
+  img {
+    width: 100px;
+    height: 100px;
+    background-color: #fff; // 如果二维码是透明背景，则加个白色底
+    padding: 4px;
+    border-radius: 4px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12px;
+  }
+}
+
+/* --- START: 2. 在这里添加单位内容布局 --- */
+.info-container--single-column {
+  width: 100%;
+  max-width: 1600px; /* 可以根据需要调整最大宽度 */
+  margin: 2rem auto; /* 上下边距和自动水平居中 */
+  display: flex;
+  flex-direction: column;
+  gap: 2rem; /* 每个单位组之间的垂直间距 */
+  justify-items: start;
+}
+
+.info-item {
+  text-align: left; /* <-- 关键：覆盖父元素的居中对齐，让文本左对齐 */
+}
+
+.info-group--centered {
+  text-align: center; /* 让组内的所有内容居中 */
+}
+
+.info-title--centered {
+  font-size: 30px; /* 标题字体，参考“金融合作机构”的标题 */
+  font-weight: 600;
+  background: linear-gradient(45deg, #2032cf, #76469c, #6834c9);
+
+  /* 2. 关键：将背景裁剪成文字的形状 */
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  /* 3. 关键：将文字颜色设为透明，以显示下方的渐变背景 */
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  margin-bottom: 1.5rem; /* 标题和下方列表的间距 */
+}
+
+.info-item-list--centered {
+  /* 1. 核心修改：使用 CSS Grid 布局 */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 创建一个三列等宽的网格 */
+  
+  /* 2. 设置网格项目之间的间隙 */
+  gap: 1rem 5rem; /* 垂直间距为 1rem, 水平间距为 2rem */
+  
+  /* 3. 继承父元素的字体和颜色设置，无需重复定义 */
+  font-size: 16px;
+  line-height: 1.8;
+  color: #4a5568;
+  justify-items: start;
+}
+/* --- END: 新增样式结束 --- */
+
+
+
 /* --- START: 布局和基础样式 --- */
 .content-wrapper {
   display: flex;
@@ -1173,9 +1625,10 @@ const handleCountrySelect = (country) => {
 /* 背景图片样式 */
 .bg-image {
   width: 100%;
-  height: 300px;
-  object-fit: cover;
+  height: 600px;
   display: block;
+  margin-bottom: 20px;
+  position: relative;
 }
 
 .title-container {
@@ -1185,9 +1638,19 @@ const handleCountrySelect = (country) => {
   h1 {
     margin: 0;
     font-size: 3.25rem;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.3;
     letter-spacing: 2px;
+
+    background: linear-gradient(45deg, #2032cf, #76469c, #6834c9);
+
+    /* 2. 关键：将背景裁剪成文字的形状 */
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    /* 3. 关键：将文字颜色设为透明，以显示下方的渐变背景 */
+    -webkit-text-fill-color: transparent;
+    color: transparent;
   }
 
   .nowrap-title {
@@ -1201,6 +1664,65 @@ const handleCountrySelect = (country) => {
   min-height: 550px;
   overflow: visible;
 }
+
+/* START: 竞赛规则样式 */
+.rules-link-container {
+  /* 
+    使用负 margin-top 来抵消父容器 .content-wrapper 的部分 gap，
+    使链接更靠近主标题，视觉上更协调。
+  */
+  margin-top: -1rem; 
+  margin-bottom: 0rem; /* 在链接和下方按钮之间创建一些间距 */
+  text-align: center;
+}
+
+.rules-link {
+  color: #1976d2; /* 使用一个清晰可辨的链接颜色 */
+  text-decoration: none;
+  font-size: 1rem; /* 16px */
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    color: #1565c0; /* 鼠标悬停时颜色加深 */
+    background-color: rgba(25, 118, 210, 0.05); /* 添加一个非常淡的背景色 */
+    text-decoration: underline;
+  }
+}
+/* END: 竞赛规则样式 */
+
+/* START: 竞赛规则里的下载按钮 */
+:deep(.modal-download-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem; /* 8px, 图标和文字的间距 */
+  margin-top: 0rem; /* 与上方内容的间距 */
+  padding: 12px 28px;
+  background-color: #1976d2; /* 使用主题蓝色 */
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+:deep(.modal-download-button:hover) {
+  background-color: #1565c0; /* 鼠标悬浮时颜色加深 */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+:deep(.modal-download-button svg) {
+  /* 确保 SVG 图标颜色正确 */
+  stroke: #fff; 
+}
+/* END: 添加新代码结束 */
 
 .initial-view,
 .login-form-wrapper {
@@ -1520,6 +2042,10 @@ const handleCountrySelect = (country) => {
   cursor: pointer;
   transition: all 0.3s ease;
   white-space: nowrap;
+  font-weight: 550;
+
+  background: linear-gradient(135deg, #4d5dec 0%, #6f42c1 100%);
+  box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
 
   &:hover {
     background-color: #333;
@@ -1575,46 +2101,16 @@ const handleCountrySelect = (country) => {
   position: absolute;
 }
 
-.info-container {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  max-width: 1100px;
-  align-items: flex-start;
-  font-size: 15px;
-  letter-spacing: 1px;
-  gap: 80px;
-  line-height: 1.7;
-  margin-top: 40px;
-}
-
-.info-column {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.info-title {
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.info-item-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
 .info-item .zh-text {
-  font-size: 15px;
+  font-size: 16px;
   font-family: 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
+  // white-space: nowrap;
 }
 
 .info-item .en-text {
   font-size: 12px;
   font-family: 'Arial', 'Helvetica Neue', Helvetica, sans-serif;
+  // white-space: nowrap;
 }
 
 @media (max-height: 850px) {
@@ -2010,8 +2506,16 @@ const handleCountrySelect = (country) => {
 
 .partners-title {
   font-size: 32px;
-  font-weight: 600;
-  color: #1a202c;
+  font-weight: 800;
+  background: linear-gradient(45deg, #2032cf, #76469c, #6834c9);
+
+  /* 2. 关键：将背景裁剪成文字的形状 */
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  /* 3. 关键：将文字颜色设为透明，以显示下方的渐变背景 */
+  -webkit-text-fill-color: transparent;
+  color: transparent;
   margin-bottom: 12px;
 }
 
@@ -2063,12 +2567,149 @@ const handleCountrySelect = (country) => {
   margin-top: 15px;
 }
 
-/* 之前用于恢复彩色的hover效果现在不再需要，可以删除或留空 */
-/* .partner-card:hover .partner-logo { } */
+/* ... 在 style 标签内添加 ... */
+
+/* =================================
+   新闻通知列表模块样式
+   ================================= */
+.news-list-section {
+  display: flex;
+  width: 100%;
+  max-width: 1500px;
+  margin: 4rem auto; // 与其他模块的间距
+  background-color: #f9fafb; // 使用一个非常淡的背景色
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+  min-height: 380px; // 固定最小高度
+}
+
+/* 模块左侧标题区 */
+.news-list-header {
+  flex: 0 0 30%; // 固定宽度占比 30%
+  background: linear-gradient(135deg, #6a11cb 20%, #2575fc 80%);
+  color: #fff;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.news-list-header .header-content {
+  .header-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 2rem; // 32px
+    font-weight: 700;
+  }
+  .header-title .el-icon {
+    font-size: 2.2rem;
+  }
+  .header-subtitle {
+    font-size: 1rem; // 16px
+    margin-top: 1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-more-link {
+    display: inline-block;
+    margin-top: 2rem;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    position: relative;
+    transition: all 0.3s;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50%;
+      height: 2px;
+      background-color: #fff;
+      transition: width 0.3s ease;
+    }
+    
+    &:hover::after {
+      width: 100%;
+    }
+  }
+}
+
+/* 模块右侧列表区 */
+.news-list-content {
+  flex: 1; // 占据剩余空间
+  padding: 2rem;
+  max-height: 380px; // 与容器最小高度一致
+  overflow-y: auto; // 内容超出时显示滚动条
+  
+  // 美化滚动条
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: #d1d5db;
+    border-radius: 3px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: #9ca3af;
+  }
+  
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0.5rem;
+    color: #374151;
+    text-decoration: none;
+    border-bottom: 1px solid #e5e7eb;
+    transition: background-color 0.2s ease;
+    
+    &:hover {
+      background-color: #f3f4f6;
+      color: #111827;
+    }
+  }
+  
+  li:last-child a {
+    border-bottom: none; // 最后一个列表项无下边框
+  }
+  
+  .news-title-text {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; // 标题过长时显示省略号
+    padding-right: 1.5rem;
+  }
+  
+  .news-date {
+    flex-shrink: 0; // 防止日期被压缩
+    color: #6b7280;
+    font-family: monospace; // 让日期数字等宽，更整齐
+  }
+}
 
 /* =================================
    响应式布局调整 (保持不变)
    ================================= */
+   
 
 @media (max-width: 1920px) {
   .partners-grid {

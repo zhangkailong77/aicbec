@@ -10,7 +10,12 @@
     "not_in_race_period": "Buat masa ini di luar tempoh pertandingan",
     "start_tooltip": "Pertandingan belum bermula\nMasa dibuka：{start} - {end}",
     "admin_tooltip": "Pintu Masuk Pentadbir",
-    "Financial_Cooperation_Investment_Institution": "Institusi Pelaburan Kerjasama Kewangan"
+    "Financial_Cooperation_Investment_Institution": "Institusi Pelaburan Kerjasama Kewangan",
+    "race_rules": "Peraturan Pertandingan",
+    "news_notice": "Berita & Pengumuman",
+    "news_tips": "Ikuti Perkembangan Terkini Pertandingan",
+    "downloda_race_rules": "Muat Turun Dokumen Berkaitan Pertandingan",
+    "Financial_Institution": "Institusi Kerjasama Kewangan"
   },
   "login": {
     "title": "Log Masuk",

@@ -179,11 +179,19 @@ const checkDuplicatePhone = (phone) => {
   white-space: nowrap; /* <--- 新增此行，防止文本换行 */
 }
 
+// .button-group {
+//   display: flex;
+//   justify-content: center;
+//   gap: 40px;
+//   margin-top: 4rem;
+// }
+
 .button-group {
   display: flex;
-  justify-content: center;
-  gap: 40px;
-  margin-top: 4rem; /* 增加与标题的间距 */
+  flex-direction: column; /* 1. 将主轴方向改为垂直 */
+  align-items: center;   /* 2. 在交叉轴（现在是水平方向）上居中 */
+  gap: 25px;             /* 3. (建议) 适当减小垂直间距 */
+  margin-top: 4rem;
 }
 
 .track-card-btn {
@@ -191,8 +199,8 @@ const checkDuplicatePhone = (phone) => {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 280px;
-  height: 150px;
+  width: 800px;
+  height: 100px;
   background-color: #f9fafb;
   border: 1px solid #e5e7eb;
   border-radius: 12px;

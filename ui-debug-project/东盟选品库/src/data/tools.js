@@ -2,8 +2,8 @@
 export const toolGroups = [
   {
     id: 'group0',
-    title: '马来西亚',
-    updateTime: '2025-07-07 20:40:36',
+    title: '文莱',
+    updateTime: '2025-07-19',
     tools: [
       {
         id: 1,
@@ -73,12 +73,721 @@ export const toolGroups = [
           ],
         }
       },
+      {
+        id: 4,
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+        description:
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
+      },
     ],
   },
   {
     id: 'group1',
+    title: '柬埔寨',
+    updateTime: '2025-07-19',
+    tools: [
+      {
+        id: 1,
+        name: '白咖啡（White Coffee）',
+        description: '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+        image: '../assets/images/马来-白咖啡.png', //卡片显示的图片
+        tags: ['早餐', '下午茶', '办公休闲'],
+        details: {
+          title: '白咖啡（White Coffee）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-白咖啡.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '选用优质咖啡豆，香浓顺口',
+            '低温烘焙，保留天然风味',
+            '即溶速溶，冲泡方便',
+            '经典马来风味，办公居家必备',
+          ],
+        }
+      },
+      {
+        id: 2,
+        name: '椰子油（Virgin Coconut Oil）',
+        description:
+          '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+        image: '../assets/images/马来-椰子油.png',
+        tags: ['烹饪用油', '美容护理', '护肤按摩'],
+        details: {
+          title: '椰子油（Virgin Coconut Oil）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-椰子油.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '冷压工艺，保留天然营养',
+            '食用&美容双用途',
+            '轻盈不腻，适合日常护理',
+            '含天然抗氧化成分，支持健康饮食',
+          ],
+        }
+      },
+      {
+        id: 3,
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+        description:
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
+      },
+      {
+        id: 4,
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+        description:
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
+      },
+    ],
+  },
+  {
+    id: 'group2',
+    title: '印度尼西亚',
+    updateTime: '2025-07-19',
+    tools: [
+      {
+        id: 1,
+        name: '白咖啡（White Coffee）',
+        description: '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+        image: '../assets/images/马来-白咖啡.png', //卡片显示的图片
+        tags: ['早餐', '下午茶', '办公休闲'],
+        details: {
+          title: '白咖啡（White Coffee）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-白咖啡.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '选用优质咖啡豆，香浓顺口',
+            '低温烘焙，保留天然风味',
+            '即溶速溶，冲泡方便',
+            '经典马来风味，办公居家必备',
+          ],
+        }
+      },
+      {
+        id: 2,
+        name: '椰子油（Virgin Coconut Oil）',
+        description:
+          '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+        image: '../assets/images/马来-椰子油.png',
+        tags: ['烹饪用油', '美容护理', '护肤按摩'],
+        details: {
+          title: '椰子油（Virgin Coconut Oil）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-椰子油.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '冷压工艺，保留天然营养',
+            '食用&美容双用途',
+            '轻盈不腻，适合日常护理',
+            '含天然抗氧化成分，支持健康饮食',
+          ],
+        }
+      },
+      {
+        id: 3,
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+        description:
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
+      },
+      {
+        id: 4,
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+        description:
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
+      },
+    ],
+  },
+  {
+    id: 'group3',
+    title: '老挝',
+    updateTime: '2025-07-19',
+    tools: [
+      {
+        id: 1,
+        name: '白咖啡（White Coffee）',
+        description: '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+        image: '../assets/images/马来-白咖啡.png', //卡片显示的图片
+        tags: ['早餐', '下午茶', '办公休闲'],
+        details: {
+          title: '白咖啡（White Coffee）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-白咖啡.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '选用优质咖啡豆，香浓顺口',
+            '低温烘焙，保留天然风味',
+            '即溶速溶，冲泡方便',
+            '经典马来风味，办公居家必备',
+          ],
+        }
+      },
+      {
+        id: 2,
+        name: '椰子油（Virgin Coconut Oil）',
+        description:
+          '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+        image: '../assets/images/马来-椰子油.png',
+        tags: ['烹饪用油', '美容护理', '护肤按摩'],
+        details: {
+          title: '椰子油（Virgin Coconut Oil）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-椰子油.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '冷压工艺，保留天然营养',
+            '食用&美容双用途',
+            '轻盈不腻，适合日常护理',
+            '含天然抗氧化成分，支持健康饮食',
+          ],
+        }
+      },
+      {
+        id: 3,
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+        description:
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
+      },
+      {
+        id: 4,
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+        description:
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
+      },
+    ],
+  },
+  {
+    id: 'group4',
+    title: '马来西亚',
+    updateTime: '2025-07-19',
+    tools: [
+      {
+        id: 1,
+        name: '白咖啡（White Coffee）',
+        description: '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+        image: '../assets/images/马来-白咖啡.png', //卡片显示的图片
+        tags: ['早餐', '下午茶', '办公休闲'],
+        details: {
+          title: '白咖啡（White Coffee）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-白咖啡.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '选用优质咖啡豆，香浓顺口',
+            '低温烘焙，保留天然风味',
+            '即溶速溶，冲泡方便',
+            '经典马来风味，办公居家必备',
+          ],
+        }
+      },
+      {
+        id: 2,
+        name: '椰子油（Virgin Coconut Oil）',
+        description:
+          '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+        image: '../assets/images/马来-椰子油.png',
+        tags: ['烹饪用油', '美容护理', '护肤按摩'],
+        details: {
+          title: '椰子油（Virgin Coconut Oil）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-椰子油.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '冷压工艺，保留天然营养',
+            '食用&美容双用途',
+            '轻盈不腻，适合日常护理',
+            '含天然抗氧化成分，支持健康饮食',
+          ],
+        }
+      },
+      {
+        id: 3,
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+        description:
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
+      },
+      {
+        id: 3,
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+        description:
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
+      },
+    ],
+  },
+  {
+    id: 'group5',
+    title: '缅甸',
+    updateTime: '2025-07-19',
+    tools: [
+      {
+        id: 1,
+        name: '白咖啡（White Coffee）',
+        description: '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+        image: '../assets/images/马来-白咖啡.png', //卡片显示的图片
+        tags: ['早餐', '下午茶', '办公休闲'],
+        details: {
+          title: '白咖啡（White Coffee）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-白咖啡.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '选用优质咖啡豆，香浓顺口',
+            '低温烘焙，保留天然风味',
+            '即溶速溶，冲泡方便',
+            '经典马来风味，办公居家必备',
+          ],
+        }
+      },
+      {
+        id: 2,
+        name: '椰子油（Virgin Coconut Oil）',
+        description:
+          '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+        image: '../assets/images/马来-椰子油.png',
+        tags: ['烹饪用油', '美容护理', '护肤按摩'],
+        details: {
+          title: '椰子油（Virgin Coconut Oil）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-椰子油.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '冷压工艺，保留天然营养',
+            '食用&美容双用途',
+            '轻盈不腻，适合日常护理',
+            '含天然抗氧化成分，支持健康饮食',
+          ],
+        }
+      },
+      {
+        id: 3,
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+        description:
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
+      },
+      {
+        id: 4,
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+        description:
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
+      },
+    ],
+  },
+  {
+    id: 'group6',
+    title: '菲律宾',
+    updateTime: '2025-07-19',
+    tools: [
+      {
+        id: 1,
+        name: '白咖啡（White Coffee）',
+        description: '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+        image: '../assets/images/马来-白咖啡.png', //卡片显示的图片
+        tags: ['早餐', '下午茶', '办公休闲'],
+        details: {
+          title: '白咖啡（White Coffee）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-白咖啡.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '选用优质咖啡豆，香浓顺口',
+            '低温烘焙，保留天然风味',
+            '即溶速溶，冲泡方便',
+            '经典马来风味，办公居家必备',
+          ],
+        }
+      },
+      {
+        id: 2,
+        name: '椰子油（Virgin Coconut Oil）',
+        description:
+          '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+        image: '../assets/images/马来-椰子油.png',
+        tags: ['烹饪用油', '美容护理', '护肤按摩'],
+        details: {
+          title: '椰子油（Virgin Coconut Oil）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-椰子油.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '冷压工艺，保留天然营养',
+            '食用&美容双用途',
+            '轻盈不腻，适合日常护理',
+            '含天然抗氧化成分，支持健康饮食',
+          ],
+        }
+      },
+      {
+        id: 3,
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+        description:
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
+      },
+      {
+        id: 4,
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+        description:
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
+      },
+    ],
+  },
+  {
+    id: 'group7',
+    title: '新加坡',
+    updateTime: '2025-07-19',
+    tools: [
+      {
+        id: 1,
+        name: '白咖啡（White Coffee）',
+        description: '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+        image: '../assets/images/马来-白咖啡.png', //卡片显示的图片
+        tags: ['早餐', '下午茶', '办公休闲'],
+        details: {
+          title: '白咖啡（White Coffee）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '源自马来西亚怡保的经典白咖啡，采用优质阿拉比卡咖啡豆低温烘焙工艺，保留醇香与顺滑口感，加入淡奶调和，香浓丝滑，口感柔和不苦涩。适合日常饮用，轻松冲泡，一杯尽享马来风味。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-白咖啡.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '选用优质咖啡豆，香浓顺口',
+            '低温烘焙，保留天然风味',
+            '即溶速溶，冲泡方便',
+            '经典马来风味，办公居家必备',
+          ],
+        }
+      },
+      {
+        id: 2,
+        name: '椰子油（Virgin Coconut Oil）',
+        description:
+          '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+        image: '../assets/images/马来-椰子油.png',
+        tags: ['烹饪用油', '美容护理', '护肤按摩'],
+        details: {
+          title: '椰子油（Virgin Coconut Oil）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-椰子油.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '冷压工艺，保留天然营养',
+            '食用&美容双用途',
+            '轻盈不腻，适合日常护理',
+            '含天然抗氧化成分，支持健康饮食',
+          ],
+        }
+      },
+      {
+        id: 3,
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+        description:
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
+      },
+      {
+        id: 4,
+        name: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+        description:
+          '马来西亚经典美食肉骨茶调料包，精选多种草本香料，如当归、枸杞、八角、桂皮等，配方地道，香味浓郁。只需加入猪肉或鸡肉，简单煮制，即可在家享用正宗马来风味。',
+        image: '../assets/images/马来-肉骨茶香料.png',
+        tags: ['家庭聚餐', '节日宴席', '特色美食体验'],
+        details: {
+          title: '肉骨茶调料包（Bak Kut Teh Spice Mix）',
+          date: '2025年7月1日',
+          downloadLink: 'https://cubec.yz-cube.com:2025/uploads/aicbec/test.rar', // <-- 替换为产品说明书的真实链接
+          mainText:
+            '马来西亚原产冷压初榨椰子油，100%天然无添加，富含中链脂肪酸（MCT），营养丰富，香气清新。可用于烹饪、护肤、护发，一瓶多用，带来健康与自然之美。',
+          featuresTitle: '核心功能亮点', 
+          image: '../assets/images/马来-肉骨茶香料.png', // 这是弹窗内部显示的图片，请确保路径正确
+          trainingItems: [
+            '传统马来西亚风味，草本养生',
+            '调料包配方正宗，烹饪简单',
+            '不含防腐剂，健康美味',
+            '适合搭配猪肉、鸡肉、蘑菇等',
+          ],
+        }
+      },
+    ],
+  },
+  {
+    id: 'group8',
     title: '泰国',
-    updateTime: '2025-07-07 13:40:36',
+    updateTime: '2025-07-19',
     tools: [
       {
         id: 1,
@@ -152,9 +861,9 @@ export const toolGroups = [
     ],
   },
   {
-    id: 'group2',
+    id: 'group9',
     title: '越南',
-    updateTime: '2025-07-06 18:00:00',
+    updateTime: '2025-07-19',
     tools: [
       {
         id: 9,

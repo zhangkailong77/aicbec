@@ -10,7 +10,12 @@
     "not_in_race_period": "Hiện không trong thời gian thi",
     "start_tooltip": "chưa bắt đầu cuộc thi\nthời gian mở ：{start} - {end}",
     "admin_tooltip": "Cổng vào dành cho Quản trị viên",
-    "Financial_Cooperation_Investment_Institution": "Tổ chức Đầu tư Hợp tác Tài chính"
+    "Financial_Cooperation_Investment_Institution": "Tổ chức Đầu tư Hợp tác Tài chính",
+    "race_rules": "Quy tắc cuộc thi",
+    "news_notice": "Tin tức & Thông báo",
+    "news_tips": "Theo dõi thông tin mới nhất về cuộc thi",
+    "downloda_race_rules": "Tải xuống tài liệu liên quan đến cuộc thi",
+    "Financial_Institution": "Tổ chức hợp tác tài chính"
   },
   "login": {
     "title": "người dùng đăng nhập",

@@ -1,13 +1,18 @@
 {
   "hero": {
-    "title": "ASEAN Product Selection Library",
-    "subtitle": "Department of Commerce of Guangxi Zhuang Autonomous Region"
+    "title": "ASEAN Product Selection Library"
   },
   "groups": {
-    "group0": "Malaysia",
-    "group1": "Thailand",
-    "group2": "Vietnam",
-    "group3": "Category 1"
+    "group0": "Brunei",
+    "group1": "Cambodia",
+    "group2": "Indonesia",
+    "group3": "Laos",
+    "group4": "Malaysia",
+    "group5": "Myanmar",
+    "group6": "Philippines",
+    "group7": "Singapore",
+    "group8": "Thailand",
+    "group9": "Vietnam"
   },
   "updateTime": "Last Updated"
 }

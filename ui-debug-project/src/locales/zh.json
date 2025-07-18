@@ -10,7 +10,12 @@
     "not_in_race_period": "当前未在赛程时间内",
     "start_tooltip": "赛程未开始\n开放时间：{start} - {end}",
     "admin_tooltip": "管理员入口",
-    "Financial_Cooperation_Investment_Institution": "金融合作投资机构"
+    "Financial_Cooperation_Investment_Institution": "金融合作投资机构",
+    "race_rules": "竞赛规则",
+    "news_notice": "新闻通知",
+    "news_tips": "关注大赛最新动态",
+    "downloda_race_rules": "下载竞赛相关文件",
+    "Financial_Institution": "金融合作机构"
   },
   "login": {
     "title": "用户登录",
@@ -20,11 +25,11 @@
     "back": "返回"
   },
   "info": {
-    "host_title": "主办单位:",
-    "organizer_title": "承办单位:",
-    "co_organizer_title": "协办单位:",
-    "support_unit_title": "支持单位:",
-    "support_media_title": "支持媒体:"
+    "host_title": "主办单位",
+    "organizer_title": "承办单位",
+    "co_organizer_title": "协办单位",
+    "support_unit_title": "支持单位",
+    "support_media_title": "支持媒体"
   },
   "register": {
     "back_to_home": "返回",
