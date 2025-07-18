@@ -168,15 +168,15 @@ const menuList = ref([
     url: '/shopeeLogin',
     stop: false
   },
-  {
-    id: 3,
-    title: '【Express速卖通竞赛单元】',
-    describe:
-      '速卖通是阿里巴巴集团旗下的一个面向全球消费者的在线零售服务平台，侧重于小额零售交易。',
-    img: expressImg,
-    url: '/smtAccount',
-    stop: false
-  },
+  // {
+  //   id: 3,
+  //   title: '【Express速卖通竞赛单元】',
+  //   describe:
+  //     '速卖通是阿里巴巴集团旗下的一个面向全球消费者的在线零售服务平台，侧重于小额零售交易。',
+  //   img: expressImg,
+  //   url: '/smtAccount',
+  //   stop: false
+  // },
   {
     id: 4,
     title: '【Amazon亚马逊竞赛单元】',
@@ -186,15 +186,15 @@ const menuList = ref([
     url: '/amazon',
     stop: false
   },
-  {
-    id: 7,
-    title: '【Ozon 竞赛单元】',
-    describe:
-      'Ozon Seller 中国是一个为中国卖家提供销售俄罗斯市场的平台。了解如何注册、上传商品、运送货物、收款和推广您的商品，以及Ozon的佣金和服务。',
-    img: ozonImg,
-    url: '/ozonLogin/login',
-    stop: false
-  }
+  // {
+  //   id: 7,
+  //   title: '【Ozon 竞赛单元】',
+  //   describe:
+  //     'Ozon Seller 中国是一个为中国卖家提供销售俄罗斯市场的平台。了解如何注册、上传商品、运送货物、收款和推广您的商品，以及Ozon的佣金和服务。',
+  //   img: ozonImg,
+  //   url: '/ozonLogin/login',
+  //   stop: false
+  // }
 ])
 
 const navTo = async (item) => {
