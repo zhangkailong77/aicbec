@@ -15,7 +15,10 @@
     "news_notice": "News Notice",
     "news_tips": "Follow the Latest Competition Updates",
     "downloda_race_rules": "Download Competition Documents",
-    "Financial_Institution": "Financial Cooperation Institutions"
+    "Financial_Institution": "Financial Cooperation Institutions",
+    "AI_Toolkit": "AI Cross-Border E-Commerce Tool Library",
+    "DONGMENG_PRODUCT": "ASEAN Product Library",
+    "AI_SKILL_TRAINING": "AI E-Commerce Training"
   },
   "login": {
     "title": "Login",
@@ -62,6 +65,7 @@
     "upload_btn": "Click to Upload",
     "submit_btn": "Submit Registration",
     "download_template": "Download Registration Template",
+    "cansai_template": "Competition Registration Form",
     "registration_file_tip": "Please <a href=\"/社会赛道参赛报名表.xlsx\" download>download the registration form template</a>, fill it out and upload.",
     "required_country": "Please select your country or region",
     "required_company_name": "Please enter your company name",
@@ -70,6 +74,7 @@
     "required_contact": "Please enter contact information",
     "required_email": "Please enter your email address",
     "required_registration_pdf": "Please upload the supporting documents (PDF)",
+    "registration_pdf_tip": "Please download the registration form, fill it out, affix your organization's official seal, and upload a scanned copy in PDF format.",
     "file_type": "Only .pdf format is supported, with a maximum size of 10MB"
   },
   "formInstitution": {

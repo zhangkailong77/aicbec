@@ -24,7 +24,7 @@
     <!-- 直接点击下载 -->
     <div class="rules-link-container">
       <a
-        href="https://cbec2025.oss-cn-beijing.aliyuncs.com/AI+跨境电商创新应用大赛规则附件.rar"
+        href="https://cbec2025.oss-cn-beijing.aliyuncs.com/2025面向东盟AI+跨境电商创新应用大赛参赛手册.pdf"
         download="AI+跨境电商创新应用大赛规则附件.rar"
         class="outline-btn"
       >
@@ -96,7 +96,7 @@
           <!-- END: 新增的三个静态信息卡片 -->
 
           <!-- START: 新增的三个 Logo 链接卡片 (混合功能版) -->
-          <div class="info-card-container">
+          <!-- <div class="info-card-container">
             <template v-for="card in logoLinkCards" :key="card.id">
               <a
                 v-if="card.websiteUrl"
@@ -112,8 +112,39 @@
                 <img :src="card.logo" :alt="card.name" class="partner-logo" />
               </div>
             </template>
-          </div>
+          </div> -->
           <!-- END: 新增的三个 Logo 链接卡片 -->
+
+          <!-- START: 修改后的代码 -->
+          <div class="info-card-container">
+            <!-- 
+              关键改动 1:
+              v-for 循环现在作用于一个包装用的 div 上 (card-item-wrapper)。
+              这个 div 将同时包含图片卡片和下方的文字。
+            -->
+            <div v-for="card in logoLinkCards" :key="card.id" class="card-item-wrapper">
+              <!-- 卡片本身 (链接或div)，结构保持不变 -->
+              <a
+                v-if="card.websiteUrl"
+                :href="card.websiteUrl"
+                class="partner-card"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img :src="card.logo" :alt="card.name" class="partner-logo" />
+              </a>
+              <div v-else class="partner-card" @click="openNewsDetail(card)">
+                <img :src="card.logo" :alt="card.name" class="partner-logo" />
+              </div>
+
+              <!-- 
+                关键改动 2:
+                文字现在位于卡片元素的外部，但在包装盒 (card-item-wrapper) 的内部。
+              -->
+              <p class="card-name">{{ card.name }}</p>
+            </div>
+          </div>
+          <!-- END: 修改后的代码 -->
 
           <!-- 新闻轮播 -->
           <div class="marquee-container">
@@ -227,7 +258,7 @@
               <div class="info-item-list--centered">
                 <div class="info-item">
                   <p class="zh-text">广西壮族自治区商务厅</p>
-                  <p class="en-text">Department of Commerce of Guangxi Zhuang Autonomous Region</p>
+                  <p class="en-text">Department of Commerce of GuangxiZhuang Autonomous Region</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">广西壮族自治区教育厅</p>
@@ -242,7 +273,7 @@
                 <div class="info-item">
                   <p class="zh-text">广西壮族自治区大数据发展局</p>
                   <p class="en-text">
-                    Guangxi Zhuang Autonomous Region Big Data Development Bureau
+                    The Big Data Development Bureau of Guangxi Zhuang Autonomous Region
                   </p>
                 </div>
                 <div class="info-item">
@@ -255,13 +286,10 @@
                 </div>
                 <div class="info-item">
                   <p class="zh-text">中国国际电子商务中心</p>
-                  <p class="en-text">China International Electronic Commerce Center</p>
+                  <p class="en-text">CHINA INTERNATIONAL ELECTRONIC COMMERCE CENTER</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">全国电子商务职业教育教学指导委员会</p>
-                  <p class="en-text">
-                    National Steering Committee for E-commerce Vocational Education and Teaching
-                  </p>
                 </div>
               </div>
             </div>
@@ -271,19 +299,12 @@
               <div class="info-item-list--centered">
                 <div class="info-item">
                   <p class="zh-text">广西旅游发展集团</p>
-                  <p class="en-text">Guangxi Tourism Development Group</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">广西国际商务职业技术学院</p>
-                  <p class="en-text">
-                    Guangxi International Business Vocational and Technical College
-                  </p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">颜值立方（厦门）产教融合科技集团有限责任公司</p>
-                  <p class="en-text">
-                    Yanzhi Cube (Xiamen) Industry-Education Integration Technology Group Co., Ltd.
-                  </p>
                 </div>
               </div>
             </div>
@@ -293,37 +314,24 @@
               <div class="info-item-list--centered">
                 <div class="info-item">
                   <p class="zh-text">国际仓储与物流联盟 (IFWL)</p>
-                  <p class="en-text">
-                    International Federation of Warehousing and Logistics (IFWL)
-                  </p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">全球电商教育发展联盟</p>
-                  <p class="en-text">Global Alliance for E-commerce Education Development</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">中国—东盟跨境主播孵化基地</p>
-                  <p class="en-text">China-ASEAN Cross-border Livestreamer Incubation Base</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">全国电子商务数字教育发展联盟</p>
-                  <p class="en-text">
-                    National Alliance for the Development of Digital E-commerce Education
-                  </p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">全国跨境电子商务产教融合共同体</p>
-                  <p class="en-text">
-                    National Industry-Education Integration Community for Cross-border E-commerce
-                  </p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">广西南一智能科技有限公司</p>
-                  <p class="en-text">Guangxi Nanyi Intelligent Technology Co., Ltd.</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">嘉驰英才（上海）信息科技有限公司</p>
-                  <p class="en-text">Jiachi Yingcai (Shanghai) Information Technology Co., Ltd.</p>
                 </div>
               </div>
             </div>
@@ -333,15 +341,12 @@
               <div class="info-item-list--centered">
                 <div class="info-item">
                   <p class="zh-text">阿里巴巴国际站</p>
-                  <p class="en-text">Alibaba International</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">京东云</p>
-                  <p class="en-text">JD Cloud</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">Shopee</p>
-                  <p class="en-text">Shopee</p>
                 </div>
               </div>
             </div>
@@ -351,13 +356,9 @@
               <div class="info-item-list--centered">
                 <div class="info-item">
                   <p class="zh-text">中央及广西壮族自治区主流媒体</p>
-                  <p class="en-text">
-                    Central and Guangxi Zhuang Autonomous Region mainstream media
-                  </p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">网络媒体、商业媒体及其海外渠道等</p>
-                  <p class="en-text">Online media, business media, and their overseas channels</p>
                 </div>
               </div>
             </div>
@@ -367,59 +368,42 @@
               <div class="info-item-list--centered">
                 <div class="info-item">
                   <p class="zh-text">中金资本运营有限公司</p>
-                  <p class="en-text">
-                    China International Capital Corporation Capital Operations Co., Ltd.
-                  </p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">中信私募基金管理有限公司</p>
-                  <p class="en-text">CITIC Private Equity Fund Management Co., Ltd.</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">招商银行股份有限公司南宁分行</p>
-                  <p class="en-text">China Merchants Bank Co., Ltd., Nanning Branch</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">广西宏桂汇智基金管理有限公司</p>
-                  <p class="en-text">Guangxi Honggui Huizhi Fund Management Co., Ltd.</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">南宁朱槿资本运营集团有限责任公司</p>
-                  <p class="en-text">Nanning Zhujin Capital Operations Group Co., Ltd.</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">深圳前海恒邦股权投资有限公司</p>
-                  <p class="en-text">Shenzhen Qianhai Hengbang Equity Investment Co., Ltd.</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">江苏百联挚高创业投资管理有限公司</p>
-                  <p class="en-text">Jiangsu Bailian Zhigao Venture Capital Management Co., Ltd.</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">上海用友产业投资管理有限公司</p>
-                  <p class="en-text">Shanghai Yonyou Industrial Investment Management Co., Ltd.</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">江苏爱骏创业投资管理有限公司</p>
-                  <p class="en-text">Jiangsu Aijun Venture Capital Management Co., Ltd.</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">厦门我想鼎煜股权投资管理有限公司</p>
-                  <p class="en-text">
-                    Xiamen Woxiang Dingyu Equity Investment Management Co., Ltd.
-                  </p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">新加坡庭步苏科技创新公司</p>
-                  <p class="en-text">Singapore Patex IP Management Pte. Ltd.</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">钧山私募股权基金</p>
-                  <p class="en-text">Junshan Private Equity Fund</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">共青城元生投资管理有限公司等</p>
-                  <p class="en-text">Gongqingcheng Yuansheng Investment Management Co., Ltd.</p>
                 </div>
               </div>
             </div>
@@ -594,6 +578,8 @@ import qrCodeDachuang from '@/assets/社会赛道二维码.png'
 import qrCodeCompetition from '@/assets/院校赛道二维码.png'
 // END: 图片导入结束
 
+const { t } = useI18n()
+
 // 创建包含所有金融机构信息的数组
 const investorPartners = ref([
   {
@@ -668,25 +654,25 @@ const investorPartners = ref([
 ])
 
 // --- START: 新增的三个 Logo 链接卡片数据 (混合版) ---
-const logoLinkCards = ref([
+const logoLinkCards = computed(() => [
   // 卡片 1: 点击跳转链接
   {
     id: 'tool-library',
-    name: 'AI竞赛工具库',
+    name: t('home.AI_Toolkit'),
     logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/AI竞赛工具库.png',
     websiteUrl: 'https://aicbec.yz-cube.com:2027/',
   },
   // 卡片 2: 点击跳转链接
   {
     id: 'expert-list',
-    name: '东盟选品库',
+    name: t('home.DONGMENG_PRODUCT'),
     logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/东盟选品库.png',
     websiteUrl: 'https://aicbec.yz-cube.com:2028/',
   },
   // 卡片 3: 点击打开弹窗
   {
     id: 'partner-info',
-    name: '"AI+跨境电商"创新应用大赛培训方案',
+    name: t('home.AI_SKILL_TRAINING'),
     logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/AI技能培训.png',
     // --- 下面是弹窗所需的内容 ---
     // badgeText: '合作',
@@ -1009,7 +995,6 @@ const newsList = ref([
   },
 ])
 
-const { t } = useI18n()
 const router = useRouter()
 const route = useRoute()
 
@@ -1036,31 +1021,34 @@ watch(
   { immediate: true }
 )
 
-const startTime = new Date('2025-07-15T08:00:00')
-const endTime = new Date('2025-07-31T18:00:00')
+const startTime = new Date('2025-08-15T09:00:00')
+const endTime = new Date('2025-08-15T18:00:00')
 const now = ref(new Date())
 
 const isInRacePeriod = computed(() => now.value >= startTime && now.value <= endTime)
 
 const tooltipText = computed(() => {
-  // 使用标准格式：年-月-日 小时:分钟
+  // 修改后的 formatDate 函数，使用 24 小时制
   const formatDate = (date) => {
-    const year = date.getFullYear()
-    const month = date.getMonth() + 1
-    const day = date.getDate()
-    const hours = date.getHours()
-    const minutes = date.getMinutes().toString().padStart(2, '0')
-    const ampm = hours >= 12 ? 'PM' : 'AM'
-    const hour12 = hours % 12 || 12
+    const year = date.getFullYear();
+    // 使用 padStart(2, '0') 确保月份和日期是两位数 (例如 07, 09)
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const day = date.getDate().toString().padStart(2, '0');
+    
+    // getHours() 本身就是 24 小时制 (0-23)，直接使用
+    // 同时使用 padStart 确保小时也是两位数 (例如 09:05)
+    const hours = date.getHours().toString().padStart(2, '0');
+    const minutes = date.getMinutes().toString().padStart(2, '0');
 
-    return `${year}-${month}-${day} ${hour12}:${minutes} ${ampm}`
-  }
+    // 拼接成 "年-月-日 小时:分钟" 的 24 小时制格式
+    return `${year}-${month}-${day} ${hours}:${minutes}`;
+  };
 
-  const startStr = formatDate(startTime)
-  const endStr = formatDate(endTime)
+  const startStr = formatDate(startTime);
+  const endStr = formatDate(endTime);
 
-  return t('home.start_tooltip', { start: startStr, end: endStr })
-})
+  return t('home.start_tooltip', { start: startStr, end: endStr });
+});
 
 const practiceTooltip = computed(() => t('home.practice_tooltip'))
 
@@ -1439,6 +1427,29 @@ const handleCountrySelect = (country) => {
 </script>
 
 <style lang="scss" scoped>
+
+.card-item-wrapper {
+  display: flex;
+  flex-direction: column; /* 垂直排列 */
+  align-items: center;    /* 水平居中 */
+}
+
+.card-name {
+  margin-top: 1.25rem; /* 1.25rem = 20px, 文字与卡片的间距 */
+  font-size: 1.125rem; /* 1.125rem = 18px */
+  font-weight: 700;
+  background: linear-gradient(45deg, #2032cf, #76469c, #6834c9);
+
+  /* 2. 关键：将背景裁剪成文字的形状 */
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  /* 3. 关键：将文字颜色设为透明，以显示下方的渐变背景 */
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-align: center;
+}
+
 .outline-btn {
   /* 基础布局和尺寸 - 请确保这些值和你的 .solid-btn 一致！ */
   display: inline-block;

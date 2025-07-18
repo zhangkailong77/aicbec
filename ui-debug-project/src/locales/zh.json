@@ -15,7 +15,10 @@
     "news_notice": "新闻通知",
     "news_tips": "关注大赛最新动态",
     "downloda_race_rules": "下载竞赛相关文件",
-    "Financial_Institution": "金融合作机构"
+    "Financial_Institution": "金融合作机构",
+    "AI_Toolkit": "AI 跨电工具库",
+    "DONGMENG_PRODUCT": "东盟选品库",
+    "AI_SKILL_TRAINING": "AI 跨电技能培训"
   },
   "login": {
     "title": "用户登录",
@@ -52,6 +55,9 @@
     "required_form_notice": "请检查表单并填写所有必填项"
   },
   "formSocial": {
+    "base_info": "基本信息",
+    "manager_info": "项目负责人信息",
+    "member_info": "队员信息",
     "country": "国家/地区",
     "company_name": "企业名称",
     "project_name": "项目名称",
@@ -62,6 +68,7 @@
     "upload_btn": "点击上传",
     "submit_btn": "提交报名",
     "download_template": "下载报名表模板",
+    "cansai_template": "参赛报名表",
     "registration_file_tip": "请先 <a href=\"/社会赛道参赛报名表.xlsx\" download>下载报名表模板</a>，填写后上传 Excel 文件。",
     "required_country": "请选择您的国家或地区",
     "required_company_name": "请输入企业名称",
@@ -70,6 +77,7 @@
     "required_contact": "请输入联系方式",
     "required_email": "请输入电子邮件地址",
     "required_registration_pdf": "请上传佐证材料（PDF）",
+    "registration_pdf_tip": "请下载参赛报名表, 填写并加盖单位公章后, 扫描件上传(PDF格式)",
     "file_type": "仅支持 .pdf 格式，大小不超过 10MB"
   },
   "formInstitution": {

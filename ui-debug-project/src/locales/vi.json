@@ -15,7 +15,10 @@
     "news_notice": "Tin tức & Thông báo",
     "news_tips": "Theo dõi thông tin mới nhất về cuộc thi",
     "downloda_race_rules": "Tải xuống tài liệu liên quan đến cuộc thi",
-    "Financial_Institution": "Tổ chức hợp tác tài chính"
+    "Financial_Institution": "Tổ chức hợp tác tài chính",
+    "AI_Toolkit": "Thư viện Công cụ AI Thương mại Điện tử Xuyên biên giới",
+    "DONGMENG_PRODUCT": "Kho Sản phẩm ASEAN",
+    "AI_SKILL_TRAINING": "Đào tạo AI TMĐT"
   },
   "login": {
     "title": "người dùng đăng nhập",
@@ -62,6 +65,7 @@
     "upload_btn": "Nhấn để tải lên",
     "submit_btn": "Gửi đơn đăng ký",
     "download_template": "tải mẫu phiếu đăng ký",
+    "cansai_template": "Mẫu đơn đăng ký tham gia cuộc thi",
     "registration_file_tip": "Vui lòng <a href=\"/社会赛道参赛报名表.xlsx\" download>tải mẫu phiếu đăng ký</a>，điền xong rồi gửi lên bằng file Excel。",
     "required_country": "Vui lòng chọn quốc gia hoặc khu vực của bạn",
     "required_company_name": "Vui lòng nhập tên doanh nghiệp của bạn",
@@ -70,6 +74,7 @@
     "required_contact": "Vui lòng nhập thông tin liên hệ",
     "required_email": "Vui lòng nhập địa chỉ email",
     "required_registration_pdf": "Vui lòng tải lên tài liệu chứng minh (PDF)",
+    "registration_pdf_tip": "Vui lòng tải xuống mẫu đơn đăng ký, điền thông tin, đóng dấu đơn vị và tải lên bản scan ở định dạng PDF.",
     "file_type": "Chỉ hỗ trợ định dạng .pdf, kích thước tối đa 10MB"
   },
   "formInstitution": {

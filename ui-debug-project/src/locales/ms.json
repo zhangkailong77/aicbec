@@ -15,7 +15,10 @@
     "news_notice": "Berita & Pengumuman",
     "news_tips": "Ikuti Perkembangan Terkini Pertandingan",
     "downloda_race_rules": "Muat Turun Dokumen Berkaitan Pertandingan",
-    "Financial_Institution": "Institusi Kerjasama Kewangan"
+    "Financial_Institution": "Institusi Kerjasama Kewangan",
+    "AI_Toolkit": "Perpustakaan Alat AI E-Dagang Rentas Sempadan",
+    "DONGMENG_PRODUCT": "Pilih Produk ASEAN",
+    "AI_SKILL_TRAINING": "Latihan AI E-Dagang"
   },
   "login": {
     "title": "Log Masuk",
@@ -62,6 +65,7 @@
     "upload_btn": "Klik untuk Muat Naik",
     "submit_btn": "Hantar Pendaftaran",
     "download_template": "Muat Turun Templat Borang Pendaftaran",
+    "cansai_template": "Borang Pendaftaran Pertandingan",
     "registration_file_tip": "Sila <a href=\"/社会赛道参赛报名表.xlsx\" download>Muat turun templat borang pendaftaran</a>，kemudian isi dan muat naik fail Excel anda.",
     "required_country": "Sila pilih negara atau wilayah anda",
     "required_company_name": "Sila masukkan nama syarikat",
@@ -70,6 +74,7 @@
     "required_contact": "Sila masukkan maklumat perhubungan",
     "required_email": "Sila masukkan alamat emel",
     "required_registration_pdf": "Sila muat naik dokumen sokongan (PDF)",
+    "registration_pdf_tip": "Sila muat turun borang pendaftaran, isi maklumat, cop rasmi syarikat, dan muat naik salinan imbasan dalam format PDF.",
     "file_type": "Hanya format .pdf disokong, dengan saiz maksimum 10MB"
   },
   "formInstitution": {

@@ -87,26 +87,24 @@
           </div>
         </div>
 
-        <!-- 文件上传区域 -->
-        <!-- <div class="form-row file-row-restyle">
-          <div class="row-label">{{ t('formSocial.registration_file') }}</div>
+        <!-- ----------- START: 新增的下载链接 ----------- -->
+        <div class="form-row">
+          <!-- 空的label，用于对齐 -->
+          <div class="row-label">{{ t('formSocial.cansai_template') }}</div>
           <div class="row-control">
-            <el-form-item prop="registrationFile" class="inline-form-item">
-              <div v-if="!form.registrationFilePath" class="drag-drop-area" @click="triggerFileInput('registration')">
-                <el-icon class="upload-icon-restyle"><UploadFilled /></el-icon>
-                <p class="upload-main-text">将文件拖放到此处，或<span class="upload-click-link">单击上传</span></p>
-                <p class="upload-sub-text">支持 .xlsx 格式</p>
-              </div>
-              <div v-else class="file-info-display">
-                <el-icon class="file-icon"><Document /></el-icon>
-                <span class="file-name">{{ form.registrationFileName }}</span>
-                <el-button link type="danger" @click="removeFile('registration')" class="remove-link">移除</el-button>
-              </div>
-              <input ref="registrationFileInput" type="file" accept=".xlsx" style="display: none" @change="handleFileSelect($event, 'registration')" />
-            </el-form-item>
-            <div class="el-upload__tip" v-html="t('formSocial.registration_file_tip')"></div>
+            <a
+              href="https://cbec2025.oss-cn-beijing.aliyuncs.com/社会赛道参赛报名表.xlsx"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color: #409eff; text-decoration: underline; font-size: 16px"
+            >
+              {{ t('formSocial.download_template') }}
+            </a>
           </div>
-        </div> -->
+        </div>
+        <!-- ----------- END: 新增的下载链接 ----------- -->
+
 
         <div class="form-row file-row-restyle">
           <div class="row-label">{{ t('formSocial.registration_pdf') }}</div>
@@ -138,7 +136,7 @@
                 @change="handleFileSelect($event, 'pdf')"
               />
             </el-form-item>
-            <!-- <div class="el-upload__tip">{{ t('formSocial.registration_pdf_tip') }}</div> -->
+            <div class="el-upload__tip">{{ t('formSocial.registration_pdf_tip') }}</div>
           </div>
         </div>
       </div>

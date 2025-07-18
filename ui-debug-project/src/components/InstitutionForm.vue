@@ -142,6 +142,25 @@
             </div>
           </div>
         </template>
+
+        <!-- ----------- START: 新增的下载链接 ----------- -->
+        <div class="form-row">
+          <!-- 空的label，用于对齐 -->
+          <div class="row-label">{{ t('formSocial.cansai_template') }}</div>
+          <div class="row-control">
+            <a
+              href="https://cbec2025.oss-cn-beijing.aliyuncs.com/院校赛道参赛报名表.xlsx"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color: #409eff; text-decoration: underline; font-size: 16px"
+            >
+              {{ t('formSocial.download_template') }}
+            </a>
+          </div>
+        </div>
+        <!-- ----------- END: 新增的下载链接 ----------- -->
+
         <!-- 文件上传区域 (保留并移至此) -->
         <div class="form-row file-row-restyle">
           <div class="row-label">{{ t('formInstitution.registration_pdf') }}</div>

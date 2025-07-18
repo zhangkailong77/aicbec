@@ -85,7 +85,7 @@ const getImageUrl = (imagePath) => {
 
 .tool-image {
   width: 100%;
-  height: 180px; /* 可以根据你的设计调整高度 */
+  height: 280px; /* 可以根据你的设计调整高度 */
   object-fit: cover;
   border-bottom: 1px solid #f0f0f0;
   background-color: #f0f0f0;
