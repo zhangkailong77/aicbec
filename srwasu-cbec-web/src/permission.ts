@@ -68,10 +68,9 @@ router.beforeEach(async (to, from, next) => {
             const user = JSON.parse(userInfo)
             const userV = JSON.parse(user.v)
             const roles = userV.roles
-            console.log('用户信息22222', userV.roles)
             for (let i = 0; i < roles.length; i++) {
               if (roles[i] === 'duiyuan') {
-                next('/contestant/index')
+                next('/contestant/practice')
                 break
               }
               if (roles[i] === 'pingwei') {

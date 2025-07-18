@@ -15,8 +15,8 @@
     <div class="content">
       <!-- 标题 -->
       <div class="title-container">
-        <h1 class="nowrap-title">2025面向东盟"AI+跨境电商"</h1>
-        <h1>创新应用大赛</h1>
+          <h1 class="nowrap-title">{{ translations[currentLocale].title1 }}</h1>
+          <h1>{{ translations[currentLocale].title2 }}</h1>
       </div>
 
       <!-- 登录表单区域 -->
@@ -67,6 +67,34 @@ const currentLocale = ref(getInitialLocale())
 // 处理语言变化
 const handleLanguageChange = (newLocale: string) => {
   currentLocale.value = newLocale
+}
+
+
+
+const translations = {
+  zh: {
+    title1: '2025面向东盟"AI+跨境电商"',
+    title2: '创新应用大赛',
+
+  },
+  en: {
+    title1: "2025 ASEAN-Oriented \"AI+Cross-border E-commerce\"",
+    title2: "Innovation Application Competition",
+
+  },
+  vi: {
+    title1: "hướng tới ASEAN năm 2025 “AI+thương mại điển tử quốc tế”",
+    title2: "cuộc thi sáng tạo ứng dụng",
+
+  },
+  th: {
+    title1:  "2025 มุ่งสู่อาเซียน \"AI + อีคอมเมิร์ซข้ามพรมแดน\"",
+    title2: "การประกวดนวัตกรรมแอปพลิเคชัน",
+  },
+  ms: {
+    title1: "Pertandingan Aplikasi Inovatif “AI + E-Dagang Rentas Sempadan” ASEAN 2025",
+    title2: "yang Menyasarkan Pasaran ASEAN",
+  }
 }
 
 // 组件挂载时，如果URL中有locale参数，更新localStorage

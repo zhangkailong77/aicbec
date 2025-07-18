@@ -15,9 +15,15 @@
     </el-breadcrumb>
 
     <div class="page-item">
-      <div class="title-left flex pt-10px pb-20px">
-        <img width="25" height="25" src="@/assets/imgs/contestant/lx_icon.png" />
-        <h2 style="margin: 0" class="pl-10px">竞赛练习</h2>
+      <div class="title-left flex pt-10px pb-20px justify-between items-center">
+        <div class="flex items-center">
+          <img width="25" height="25" src="@/assets/imgs/contestant/lx_icon.png" />
+          <h2 style="margin: 0" class="pl-10px">竞赛练习</h2>
+        </div>
+        <el-button type="primary" link @click="downloadPracticeMaterial">
+          <el-icon class="mr-5px"><Download /></el-icon>
+          下载竞赛练习资料包
+        </el-button>
       </div>
       <el-row :gutter="20">
         <el-col
@@ -46,8 +52,9 @@
 </template>
 
 <script lang="ts" setup>
-import { ArrowRight } from '@element-plus/icons-vue'
+import { ArrowRight, Download } from '@element-plus/icons-vue'
 import { ref } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 import { getTeamInfo as getTeamInfoApi } from '@/api/race/teamMenbers/index'
 import { countsPage, countsCreate } from '@/api/race/counts/index'
@@ -256,6 +263,17 @@ const reset = async (item) => {
 
   } catch (error) {
     ElMessage.info("已取消重置");
+  }
+};
+
+// 下载竞赛练习资料包
+const downloadPracticeMaterial = () => {
+  // TODO: 这里需要替换为实际的文件下载链接
+  const downloadUrl = ''; // 后续提供实际链接
+  if (downloadUrl) {
+    window.open(downloadUrl, '_blank');
+  } else {
+    ElMessage.info('下载链接暂未配置，请联系管理员');
   }
 };
 </script>

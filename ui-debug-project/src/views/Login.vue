@@ -23,12 +23,13 @@
     </div> -->
     <!-- 直接点击下载 -->
     <div class="rules-link-container">
-      <a 
-        href="https://cbec2025.oss-cn-beijing.aliyuncs.com/AI+跨境电商创新应用大赛规则附件.rar" 
+      <a
+        href="https://cbec2025.oss-cn-beijing.aliyuncs.com/AI+跨境电商创新应用大赛规则附件.rar"
         download="AI+跨境电商创新应用大赛规则附件.rar"
         class="outline-btn"
       >
-        <span>{{ t('home.downloda_race_rules') }}</span> <!-- 您可以自定义这里的文字，比如用 '下载竞赛规则' 或 '竞赛规则附件' -->
+        <span>{{ t('home.downloda_race_rules') }}</span>
+        <!-- 您可以自定义这里的文字，比如用 '下载竞赛规则' 或 '竞赛规则附件' -->
       </a>
     </div>
 
@@ -62,7 +63,7 @@
           <!-- START: 新增的三个静态信息卡片 -->
           <!-- <div class="info-card-container">
             <a
-              href="http://192.168.88.57:2027/"
+              href="http://47.121.115.48:2027/"
               target="_blank"
               rel="noopener noreferrer"
               class="news-item news-item--static"
@@ -74,7 +75,7 @@
             </a>
 
             <a
-              href="http://192.168.88.57:2028/"
+              href="http://47.121.115.48:2028/"
               target="_blank"
               rel="noopener noreferrer"
               class="news-item news-item--static"
@@ -97,7 +98,6 @@
           <!-- START: 新增的三个 Logo 链接卡片 (混合功能版) -->
           <div class="info-card-container">
             <template v-for="card in logoLinkCards" :key="card.id">
-              
               <a
                 v-if="card.websiteUrl"
                 :href="card.websiteUrl"
@@ -108,14 +108,9 @@
                 <img :src="card.logo" :alt="card.name" class="partner-logo" />
               </a>
 
-              <div
-                v-else
-                class="partner-card"
-                @click="openNewsDetail(card)"
-              >
+              <div v-else class="partner-card" @click="openNewsDetail(card)">
                 <img :src="card.logo" :alt="card.name" class="partner-logo" />
               </div>
-
             </template>
           </div>
           <!-- END: 新增的三个 Logo 链接卡片 -->
@@ -193,10 +188,8 @@
                 <li v-for="item in newsList" :key="item.id">
                   <!-- START: 修改下面的 <a> 标签 -->
                   <a href="#" @click.prevent="openNewsDetail(item)">
-                  <!-- END: 修改结束 -->
-                    <span class="news-title-text"
-                      >{{ item.region }}{{ item.title }}</span
-                    >
+                    <!-- END: 修改结束 -->
+                    <span class="news-title-text">{{ item.region }}{{ item.title }}</span>
                     <span class="news-date">{{ item.date }}</span>
                   </a>
                 </li>
@@ -234,26 +227,22 @@
               <div class="info-item-list--centered">
                 <div class="info-item">
                   <p class="zh-text">广西壮族自治区商务厅</p>
-                  <p class="en-text">
-                      Department of Commerce of Guangxi Zhuang Autonomous Region
-                  </p>
+                  <p class="en-text">Department of Commerce of Guangxi Zhuang Autonomous Region</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">广西壮族自治区教育厅</p>
-                  <p class="en-text">
-                      Department of Education of Guangxi Zhuang Autonomous Region
-                  </p>
+                  <p class="en-text">Department of Education of Guangxi Zhuang Autonomous Region</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">广西壮族自治区科技厅</p>
                   <p class="en-text">
-                      Department of Science and Technology of Guangxi Zhuang Autonomous Region
+                    Department of Science and Technology of Guangxi Zhuang Autonomous Region
                   </p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">广西壮族自治区大数据发展局</p>
                   <p class="en-text">
-                      Guangxi Zhuang Autonomous Region Big Data Development Bureau
+                    Guangxi Zhuang Autonomous Region Big Data Development Bureau
                   </p>
                 </div>
                 <div class="info-item">
@@ -262,9 +251,7 @@
                 </div>
                 <div class="info-item">
                   <p class="zh-text">崇左市人民政府</p>
-                  <p class="en-text">
-                      Chongzuo Municipal People's Government
-                  </p>
+                  <p class="en-text">Chongzuo Municipal People's Government</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">中国国际电子商务中心</p>
@@ -272,7 +259,9 @@
                 </div>
                 <div class="info-item">
                   <p class="zh-text">全国电子商务职业教育教学指导委员会</p>
-                  <p class="en-text">National Steering Committee for E-commerce Vocational Education and Teaching</p>
+                  <p class="en-text">
+                    National Steering Committee for E-commerce Vocational Education and Teaching
+                  </p>
                 </div>
               </div>
             </div>
@@ -282,20 +271,18 @@
               <div class="info-item-list--centered">
                 <div class="info-item">
                   <p class="zh-text">广西旅游发展集团</p>
-                  <p class="en-text">
-                      Guangxi Tourism Development Group
-                  </p>
+                  <p class="en-text">Guangxi Tourism Development Group</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">广西国际商务职业技术学院</p>
                   <p class="en-text">
-                      Guangxi International Business Vocational and Technical College
+                    Guangxi International Business Vocational and Technical College
                   </p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">颜值立方（厦门）产教融合科技集团有限责任公司</p>
                   <p class="en-text">
-                      Yanzhi Cube (Xiamen) Industry-Education Integration Technology Group Co., Ltd.
+                    Yanzhi Cube (Xiamen) Industry-Education Integration Technology Group Co., Ltd.
                   </p>
                 </div>
               </div>
@@ -307,7 +294,7 @@
                 <div class="info-item">
                   <p class="zh-text">国际仓储与物流联盟 (IFWL)</p>
                   <p class="en-text">
-                      International Federation of Warehousing and Logistics (IFWL)
+                    International Federation of Warehousing and Logistics (IFWL)
                   </p>
                 </div>
                 <div class="info-item">
@@ -321,26 +308,22 @@
                 <div class="info-item">
                   <p class="zh-text">全国电子商务数字教育发展联盟</p>
                   <p class="en-text">
-                      National Alliance for the Development of Digital E-commerce Education
+                    National Alliance for the Development of Digital E-commerce Education
                   </p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">全国跨境电子商务产教融合共同体</p>
                   <p class="en-text">
-                      National Industry-Education Integration Community for Cross-border E-commerce
+                    National Industry-Education Integration Community for Cross-border E-commerce
                   </p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">广西南一智能科技有限公司</p>
-                  <p class="en-text">
-                      Guangxi Nanyi Intelligent Technology Co., Ltd.
-                  </p>
+                  <p class="en-text">Guangxi Nanyi Intelligent Technology Co., Ltd.</p>
                 </div>
                 <div class="info-item">
                   <p class="zh-text">嘉驰英才（上海）信息科技有限公司</p>
-                  <p class="en-text">
-                      Jiachi Yingcai (Shanghai) Information Technology Co., Ltd.
-                  </p>
+                  <p class="en-text">Jiachi Yingcai (Shanghai) Information Technology Co., Ltd.</p>
                 </div>
               </div>
             </div>
@@ -369,7 +352,7 @@
                 <div class="info-item">
                   <p class="zh-text">中央及广西壮族自治区主流媒体</p>
                   <p class="en-text">
-                      Central and Guangxi Zhuang Autonomous Region mainstream media
+                    Central and Guangxi Zhuang Autonomous Region mainstream media
                   </p>
                 </div>
                 <div class="info-item">
@@ -382,58 +365,62 @@
             <div class="info-group--centered">
               <h2 class="info-title--centered">{{ t('home.Financial_Institution') }}</h2>
               <div class="info-item-list--centered">
-                  <div class="info-item">
-                    <p class="zh-text">中金资本运营有限公司</p>
-                    <p class="en-text">China International Capital Corporation Capital Operations Co., Ltd.</p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">中信私募基金管理有限公司</p>
-                    <p class="en-text">CITIC Private Equity Fund Management Co., Ltd.</p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">招商银行股份有限公司南宁分行</p>
-                    <p class="en-text">China Merchants Bank Co., Ltd., Nanning Branch</p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">广西宏桂汇智基金管理有限公司</p>
-                    <p class="en-text">Guangxi Honggui Huizhi Fund Management Co., Ltd.</p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">南宁朱槿资本运营集团有限责任公司</p>
-                    <p class="en-text">Nanning Zhujin Capital Operations Group Co., Ltd.</p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">深圳前海恒邦股权投资有限公司</p>
-                    <p class="en-text">Shenzhen Qianhai Hengbang Equity Investment Co., Ltd.</p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">江苏百联挚高创业投资管理有限公司</p>
-                    <p class="en-text">Jiangsu Bailian Zhigao Venture Capital Management Co., Ltd.</p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">上海用友产业投资管理有限公司</p>
-                    <p class="en-text">Shanghai Yonyou Industrial Investment Management Co., Ltd.</p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">江苏爱骏创业投资管理有限公司</p>
-                    <p class="en-text">Jiangsu Aijun Venture Capital Management Co., Ltd.</p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">厦门我想鼎煜股权投资管理有限公司</p>
-                    <p class="en-text">Xiamen Woxiang Dingyu Equity Investment Management Co., Ltd.</p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">新加坡庭步苏科技创新公司</p>
-                    <p class="en-text">Singapore Patex IP Management Pte. Ltd.</p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">钧山私募股权基金</p>
-                    <p class="en-text">Junshan Private Equity Fund</p>
-                  </div>
-                  <div class="info-item">
-                    <p class="zh-text">共青城元生投资管理有限公司等</p>
-                    <p class="en-text">Gongqingcheng Yuansheng Investment Management Co., Ltd.</p>
-                  </div>
+                <div class="info-item">
+                  <p class="zh-text">中金资本运营有限公司</p>
+                  <p class="en-text">
+                    China International Capital Corporation Capital Operations Co., Ltd.
+                  </p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">中信私募基金管理有限公司</p>
+                  <p class="en-text">CITIC Private Equity Fund Management Co., Ltd.</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">招商银行股份有限公司南宁分行</p>
+                  <p class="en-text">China Merchants Bank Co., Ltd., Nanning Branch</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">广西宏桂汇智基金管理有限公司</p>
+                  <p class="en-text">Guangxi Honggui Huizhi Fund Management Co., Ltd.</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">南宁朱槿资本运营集团有限责任公司</p>
+                  <p class="en-text">Nanning Zhujin Capital Operations Group Co., Ltd.</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">深圳前海恒邦股权投资有限公司</p>
+                  <p class="en-text">Shenzhen Qianhai Hengbang Equity Investment Co., Ltd.</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">江苏百联挚高创业投资管理有限公司</p>
+                  <p class="en-text">Jiangsu Bailian Zhigao Venture Capital Management Co., Ltd.</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">上海用友产业投资管理有限公司</p>
+                  <p class="en-text">Shanghai Yonyou Industrial Investment Management Co., Ltd.</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">江苏爱骏创业投资管理有限公司</p>
+                  <p class="en-text">Jiangsu Aijun Venture Capital Management Co., Ltd.</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">厦门我想鼎煜股权投资管理有限公司</p>
+                  <p class="en-text">
+                    Xiamen Woxiang Dingyu Equity Investment Management Co., Ltd.
+                  </p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">新加坡庭步苏科技创新公司</p>
+                  <p class="en-text">Singapore Patex IP Management Pte. Ltd.</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">钧山私募股权基金</p>
+                  <p class="en-text">Junshan Private Equity Fund</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">共青城元生投资管理有限公司等</p>
+                  <p class="en-text">Gongqingcheng Yuansheng Investment Management Co., Ltd.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -455,7 +442,7 @@
                     <span>院校赛道官方QQ群：1036717366</span>
                     <span>社会赛道官方QQ群：946010645</span>
                   </div>
-                  <span>邮  箱：contact@aicbec.cn</span>
+                  <span>邮 箱：contact@aicbec.cn</span>
                 </div>
               </div>
 
@@ -603,27 +590,64 @@ import LanguageSwitcher from '../components/LanguageSwitcher.vue'
 // START: 在这里添加页脚所需的图片导入
 // import footerLogo from '@/assets/报名网站二维码.png';
 // import policeIcon from '@/assets/报名网站二维码.png';
-import qrCodeDachuang from '@/assets/社会赛道二维码.png';
-import qrCodeCompetition from '@/assets/院校赛道二维码.png';
+import qrCodeDachuang from '@/assets/社会赛道二维码.png'
+import qrCodeCompetition from '@/assets/院校赛道二维码.png'
 // END: 图片导入结束
 
 // 创建包含所有金融机构信息的数组
 const investorPartners = ref([
-  { id: 1, name: '中金资本', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/中金资本.png', websiteUrl: 'https://www.cicc.com/' },
+  {
+    id: 1,
+    name: '中金资本',
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/中金资本.png',
+    websiteUrl: 'https://www.cicc.com/',
+  },
   {
     id: 2,
     name: '中信私募基金',
     logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/中中信私募基金.png',
     websiteUrl: 'https://www.cs.ecitic.com/newsite/',
   },
-  { id: 3, name: '招商银行', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/招商银行.png', websiteUrl: 'https://branch.cmbchina.com/0771.htm' },
-  { id: 4, name: '宏桂汇智基金', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/宏桂汇智基金.png' },
-  { id: 5, name: '南宁金投朱槿资本', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/南宁金投朱槿资本.png' },
-  { id: 6, name: '恒邦资本', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/恒邦资本.png', websiteUrl: 'https://evscap.com/' },
-  { id: 7, name: '百联挚高', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/百联挚高.png', websiteUrl: 'https://www.confitopcapital.cn/' },
-  { id: 8, name: '用友产投', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/用友产投.png', websiteUrl: 'https://www.yonyou.com/' },
+  {
+    id: 3,
+    name: '招商银行',
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/招商银行.png',
+    websiteUrl: 'https://branch.cmbchina.com/0771.htm',
+  },
+  {
+    id: 4,
+    name: '宏桂汇智基金',
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/宏桂汇智基金.png',
+  },
+  {
+    id: 5,
+    name: '南宁金投朱槿资本',
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/南宁金投朱槿资本.png',
+  },
+  {
+    id: 6,
+    name: '恒邦资本',
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/恒邦资本.png',
+    websiteUrl: 'https://evscap.com/',
+  },
+  {
+    id: 7,
+    name: '百联挚高',
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/百联挚高.png',
+    websiteUrl: 'https://www.confitopcapital.cn/',
+  },
+  {
+    id: 8,
+    name: '用友产投',
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/用友产投.png',
+    websiteUrl: 'https://www.yonyou.com/',
+  },
   { id: 9, name: '爱骏资本', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/爱骏资本.png' },
-  { id: 10, name: '厦门鼎煜基金', logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/厦门鼎煜基金.png' },
+  {
+    id: 10,
+    name: '厦门鼎煜基金',
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/厦门鼎煜基金.png',
+  },
   {
     id: 11,
     name: '新加坡庭步苏科技创新投资',
@@ -962,14 +986,13 @@ const competitionRulesContent = ref({
       <p>大赛组委会保留对本规则的最终解释权。</p>
     </div>
   `,
-});
+})
 
 // 2. 创建一个新方法来显示规则弹窗
 const showCompetitionRules = () => {
   // 复用现有的 openNewsDetail 方法，传入规则内容
-  openNewsDetail(competitionRulesContent.value);
-};
-
+  openNewsDetail(competitionRulesContent.value)
+}
 
 const newsList = ref([
   {
@@ -979,12 +1002,12 @@ const newsList = ref([
     title: '敬请期待...',
     // --- 以下是为弹窗新增的内容 ---
     // badgeText: '广西区赛',
-    // badgeColor: '#1976d2', 
+    // badgeColor: '#1976d2',
     fullContent: `
       <h2>敬请期待</h2>
     `,
   },
-]);
+])
 
 const { t } = useI18n()
 const router = useRouter()
@@ -1045,10 +1068,13 @@ const handleRegister = () => {
   router.push('/register')
 }
 
+// 跳转地址
+const redirectUrl = 'http://47.121.115.48:2025/login?redirect=/index&locale='
+
 const handlePractice = () => {
   // loginType.value = 'practice'
   // showLoginForm.value = true
-  window.location.href = 'http://192.168.88.57:2025/login?redirect=/index&locale=' + locale.value
+  window.location.href = redirectUrl + locale.value
 }
 
 const handleStart = () => {
@@ -1058,13 +1084,13 @@ const handleStart = () => {
   }
   // loginType.value = 'start'
   // showLoginForm.value = true
-  window.location.href = 'http://192.168.88.57:2025/login?redirect=/index&locale=' + locale.value
+  window.location.href = redirectUrl + locale.value
 }
 
 const handleJudgeLogin = () => {
   // loginType.value = 'judge'
   // showLoginForm.value = true
-  window.location.href = 'http://192.168.88.57:2025/login?redirect=/index&locale=' + locale.value
+  window.location.href = redirectUrl + locale.value
 }
 
 const goBack = () => {
@@ -1309,7 +1335,8 @@ const newsItems = [
     badgeText: '公告',
     badgeColor: '#d32f2f',
     title: '晋级比例与奖项设置',
-    message: '选拔赛前20名参赛团队晋级决赛，若出现晋级团队主动放弃决赛资格或因不可抗力无法参赛的情况...',
+    message:
+      '选拔赛前20名参赛团队晋级决赛，若出现晋级团队主动放弃决赛资格或因不可抗力无法参赛的情况...',
     fullContent: `
       <h2>晋级比例与奖项设置</h2>
       <p class="news-date">发布日期：2025年7月19日</p>
@@ -1417,7 +1444,7 @@ const handleCountrySelect = (country) => {
   display: inline-block;
   padding: 12px 28px; /* 根据你的 solid-btn 调整 */
   border-radius: 50px; /* 根据你的 solid-btn 调整，使其形状一致 */
-  font-size: 16px;     /* 根据你的 solid-btn 调整 */
+  font-size: 16px; /* 根据你的 solid-btn 调整 */
   font-weight: 500;
   text-align: center;
   text-decoration: none; /* 去除链接下划线 */
@@ -1426,8 +1453,8 @@ const handleCountrySelect = (country) => {
 
   /* 核心样式：白色背景、紫色边框、紫色文字 */
   background-color: #ffffff; /* 或者 transparent，如果背景不是纯白 */
-  border: 2px solid #5A4FCF; /* 一个漂亮的紫色边框 */
-  color: #5A4FCF;           /* 紫色文字 */
+  border: 2px solid #5a4fcf; /* 一个漂亮的紫色边框 */
+  color: #5a4fcf; /* 紫色文字 */
 }
 
 /* 
@@ -1435,8 +1462,8 @@ const handleCountrySelect = (country) => {
  * 当鼠标放上去时，它会变成和旁边按钮一样的实心紫色样式，交互体验统一
  */
 .outline-btn:hover {
-  background-color: #5A4FCF; /* 背景变为紫色 */
-  color: #ffffff;           /* 文字变为白色 */
+  background-color: #5a4fcf; /* 背景变为紫色 */
+  color: #ffffff; /* 文字变为白色 */
   transform: translateY(-2px); /* 轻微上浮效果，和 solid-btn 保持一致 */
   box-shadow: 0 4px 15px rgba(90, 79, 207, 0.3); /* 添加阴影提升效果 */
 }
@@ -1480,7 +1507,7 @@ const handleCountrySelect = (country) => {
   display: flex;
   flex-direction: column;
   gap: 0.75rem; // 信息行之间的间距
-  
+
   .footer-nav {
     display: flex;
     align-items: center;
@@ -1490,7 +1517,7 @@ const handleCountrySelect = (country) => {
       color: #e0e0e0;
       text-decoration: none;
       transition: color 0.3s;
-      
+
       &:hover {
         color: #fff;
       }
@@ -1504,7 +1531,7 @@ const handleCountrySelect = (country) => {
   .copyright {
     margin: 0;
   }
-  
+
   .legals {
     display: flex;
     align-items: center;
@@ -1541,7 +1568,7 @@ const handleCountrySelect = (country) => {
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  
+
   img {
     width: 100px;
     height: 100px;
@@ -1594,10 +1621,10 @@ const handleCountrySelect = (country) => {
   /* 1. 核心修改：使用 CSS Grid 布局 */
   display: grid;
   grid-template-columns: repeat(3, 1fr); /* 创建一个三列等宽的网格 */
-  
+
   /* 2. 设置网格项目之间的间隙 */
   gap: 1rem 5rem; /* 垂直间距为 1rem, 水平间距为 2rem */
-  
+
   /* 3. 继承父元素的字体和颜色设置，无需重复定义 */
   font-size: 16px;
   line-height: 1.8;
@@ -1605,8 +1632,6 @@ const handleCountrySelect = (country) => {
   justify-items: start;
 }
 /* --- END: 新增样式结束 --- */
-
-
 
 /* --- START: 布局和基础样式 --- */
 .content-wrapper {
@@ -1671,7 +1696,7 @@ const handleCountrySelect = (country) => {
     使用负 margin-top 来抵消父容器 .content-wrapper 的部分 gap，
     使链接更靠近主标题，视觉上更协调。
   */
-  margin-top: -1rem; 
+  margin-top: -1rem;
   margin-bottom: 0rem; /* 在链接和下方按钮之间创建一些间距 */
   text-align: center;
 }
@@ -1720,7 +1745,7 @@ const handleCountrySelect = (country) => {
 
 :deep(.modal-download-button svg) {
   /* 确保 SVG 图标颜色正确 */
-  stroke: #fff; 
+  stroke: #fff;
 }
 /* END: 添加新代码结束 */
 
@@ -2625,7 +2650,7 @@ const handleCountrySelect = (country) => {
     padding: 0.5rem 0;
     position: relative;
     transition: all 0.3s;
-    
+
     &::after {
       content: '';
       position: absolute;
@@ -2636,7 +2661,7 @@ const handleCountrySelect = (country) => {
       background-color: #fff;
       transition: width 0.3s ease;
     }
-    
+
     &:hover::after {
       width: 100%;
     }
@@ -2649,7 +2674,7 @@ const handleCountrySelect = (country) => {
   padding: 2rem;
   max-height: 380px; // 与容器最小高度一致
   overflow-y: auto; // 内容超出时显示滚动条
-  
+
   // 美化滚动条
   &::-webkit-scrollbar {
     width: 6px;
@@ -2664,13 +2689,13 @@ const handleCountrySelect = (country) => {
   &::-webkit-scrollbar-thumb:hover {
     background-color: #9ca3af;
   }
-  
+
   ul {
     list-style: none;
     padding: 0;
     margin: 0;
   }
-  
+
   li a {
     display: flex;
     justify-content: space-between;
@@ -2680,17 +2705,17 @@ const handleCountrySelect = (country) => {
     text-decoration: none;
     border-bottom: 1px solid #e5e7eb;
     transition: background-color 0.2s ease;
-    
+
     &:hover {
       background-color: #f3f4f6;
       color: #111827;
     }
   }
-  
+
   li:last-child a {
     border-bottom: none; // 最后一个列表项无下边框
   }
-  
+
   .news-title-text {
     flex: 1;
     white-space: nowrap;
@@ -2698,7 +2723,7 @@ const handleCountrySelect = (country) => {
     text-overflow: ellipsis; // 标题过长时显示省略号
     padding-right: 1.5rem;
   }
-  
+
   .news-date {
     flex-shrink: 0; // 防止日期被压缩
     color: #6b7280;
@@ -2709,7 +2734,6 @@ const handleCountrySelect = (country) => {
 /* =================================
    响应式布局调整 (保持不变)
    ================================= */
-   
 
 @media (max-width: 1920px) {
   .partners-grid {
