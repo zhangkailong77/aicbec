@@ -27,6 +27,10 @@
       <div class="title-left flex">
         <img width="32" height="32" src="@/assets/imgs/contestant/ss_icon.png" />
         <div class="pl-10px">{{ schedules.name }}</div>
+        <el-button type="primary" link @click="downloadPracticeMaterial">
+          <el-icon class="mr-5px"><Download /></el-icon>
+          下载正式竞赛资料包
+        </el-button>
       </div>
       <!-- <div>
         请在完成平台任务后，上传选品pdf，点击"确认完赛"按钮，提交本次竞赛作品，等待系统提示完赛成功。
@@ -178,6 +182,17 @@ const router = useRouter();
 const dialogVisible = ref(false);
 const competitionListShow = ref<any>([]);
 const isButtonDisabled = ref(false);
+
+// 下载竞赛练习资料包
+const downloadPracticeMaterial = () => {
+  const downloadUrl = 'https://cbec2025.oss-cn-beijing.aliyuncs.com/AI+跨境电商”创新应用大赛资料包.rar'; 
+  if (downloadUrl) {
+    window.open(downloadUrl, '_blank');
+  } else {
+    ElMessage.info('下载链接暂未配置，请联系管理员');
+  }
+};
+
 const competitionList = ref([
   {
     id: 0,

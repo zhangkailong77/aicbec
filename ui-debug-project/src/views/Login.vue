@@ -674,14 +674,14 @@ const logoLinkCards = ref([
     id: 'tool-library',
     name: 'AI竞赛工具库',
     logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/AI竞赛工具库.png',
-    websiteUrl: 'http://192.168.88.57:2027/',
+    websiteUrl: 'https://aicbec.yz-cube.com:2027/',
   },
   // 卡片 2: 点击跳转链接
   {
     id: 'expert-list',
     name: '东盟选品库',
     logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/东盟选品库.png',
-    websiteUrl: 'http://192.168.88.57:2028/',
+    websiteUrl: 'https://aicbec.yz-cube.com:2028/',
   },
   // 卡片 3: 点击打开弹窗
   {
@@ -1069,7 +1069,7 @@ const handleRegister = () => {
 }
 
 // 跳转地址
-const redirectUrl = 'http://47.121.115.48:2025/login?redirect=/index&locale='
+const redirectUrl = 'https://aicbec.yz-cube.com:2025/login?redirect=/index&locale='
 
 const handlePractice = () => {
   // loginType.value = 'practice'

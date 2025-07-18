@@ -268,8 +268,7 @@ const reset = async (item) => {
 
 // 下载竞赛练习资料包
 const downloadPracticeMaterial = () => {
-  // TODO: 这里需要替换为实际的文件下载链接
-  const downloadUrl = ''; // 后续提供实际链接
+  const downloadUrl = 'https://cbec2025.oss-cn-beijing.aliyuncs.com/AI+跨境电商”创新应用大赛练习资料包.rar'; 
   if (downloadUrl) {
     window.open(downloadUrl, '_blank');
   } else {

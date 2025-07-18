@@ -33,7 +33,7 @@ const availableLanguages = [
   { code: 'ms', name: 'Bahasa Melayu', nativeName: 'Melayu' },
   { code: 'th', name: 'ภาษาไทย', nativeName: 'ไทย' },
   { code: 'vi', name: 'Tiếng Việt', nativeName: 'Tiếng Việt' },
-];
+]
 
 const switchLanguage = (langCode) => {
   locale.value = langCode
@@ -44,17 +44,17 @@ const switchLanguage = (langCode) => {
 .language-switcher {
   display: flex;
   align-items: center;
-  gap: 16px; 
+  gap: 16px;
 
   position: relative; /* 必须先设置定位，z-index 才会生效 */
-  z-index: 10;      /* 设置一个较高的层级，数字越大越靠上 */
+  z-index: 10; /* 设置一个较高的层级，数字越大越靠上 */
 }
 
 /* --- 样式重构：为纯文本按钮设计的全新样式 --- */
 .lang-button {
   /* 1. 使用内边距代替固定宽高，让按钮尺寸自适应文字内容，更灵活 */
   padding: 8px 16px;
-  
+
   /* 2. 基础外观：定义背景、文字颜色、边框和形状 */
   background-color: #f5f5f5; /* 浅灰色背景 */
   color: #333; /* 深色文字 */
@@ -62,7 +62,7 @@ const switchLanguage = (langCode) => {
   border-radius: 999px; /* 使用大圆角创建胶囊形状 */
   font-size: 14px;
   font-weight: 600;
-  
+
   /* 3. 交互基础 */
   cursor: pointer;
   outline: none;
@@ -80,22 +80,21 @@ const switchLanguage = (langCode) => {
 .lang-button.active {
   /* 1. 核心修改：使用线性渐变替换纯色背景 */
   background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);
-  
+
   /* 2. 边框设为透明，让渐变背景延伸到边缘，效果更佳 */
   border-color: transparent;
-  
+
   /* 3. 文字颜色保持为白色，确保对比度 */
-  color: #fff; 
-  
+  color: #fff;
+
   /* 4. 将阴影颜色从红色辉光改为匹配渐变的蓝色辉光 */
   box-shadow: 0 0 15px rgba(94, 114, 228, 0.6);
 }
 
-
 /* --- 响应式样式调整 --- */
 @media (max-width: 390px) {
   .language-switcher {
-    gap: 8px; 
+    gap: 8px;
   }
 
   /* 在小屏幕上，同步缩小按钮的内边距和字体大小 */
