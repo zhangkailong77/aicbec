@@ -509,13 +509,32 @@ const removeFile = (type) => {
 const onFormSubmit = () => {
   formRef.value.validate((valid) => {
     if (valid) {
-      // 滚动到页面顶部
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      // 滚动到页面最顶部 - 使用多种方法确保成功
+      try {
+        // 方法1: 使用 scrollIntoView 滚动到 html 元素
+        const htmlElement = document.documentElement
+        htmlElement.scrollIntoView({ behavior: 'smooth', block: 'start' })
+
+        // 方法2: 备用方案 - 直接设置 scrollTop
+        setTimeout(() => {
+          document.documentElement.scrollTop = 0
+          document.body.scrollTop = 0
+        }, 100)
+
+        // 方法3: 如果上面都不行，使用 window.scrollTo
+        setTimeout(() => {
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }, 200)
+      } catch (error) {
+        console.error('Scroll error:', error)
+        // 最后的备用方案
+        window.scrollTo(0, 0)
+      }
 
       setTimeout(() => {
         // 显示确认弹窗
         confirmDialogVisible.value = true
-      }, 200)
+      }, 500)
     } else {
       ElMessage.error(t('register.required_form_notice'))
     }
@@ -645,7 +664,9 @@ const resetForm = () => {
     border-bottom: none;
   }
 }
-
+.el-dialog {
+  height: 600px;
+}
 // 表单行
 .form-row {
   display: flex;
