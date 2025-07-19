@@ -2267,9 +2267,13 @@ const handleCountrySelect = (country) => {
   transition: transform 0.3s ease;
 }
 
+.register-button-wrapper .solid-btn {
+  background: linear-gradient(135deg, #c90858 0%, #a22bd1 100%);
+}
+
 .solid-btn.register-active {
   /* 保持放大效果 */
-  transform: scale(1.15);
+  transform: scale(1.3);
 
   /* 
     应用我们刚刚创建的 'glow' 动画:
@@ -2289,18 +2293,19 @@ const handleCountrySelect = (country) => {
 @keyframes glow {
   0% {
     /* 动画开始时，光晕比较收敛 */
-    box-shadow: 0 0 8px rgba(77, 93, 236, 0.5),
-                0 0 12px rgba(111, 66, 193, 0.4);
+    /* 将颜色替换为 rgba(201, 8, 88, ...) 和 rgba(162, 43, 209, ...) */
+    box-shadow: 0 0 8px rgba(201, 8, 88, 0.5),
+                0 0 12px rgba(162, 43, 209, 0.4);
   }
   50% {
-    /* 动画进行到一半时，光晕扩散到最大、最亮 */
-    box-shadow: 0 0 20px rgba(77, 93, 236, 0.8),
-                0 0 30px rgba(111, 66, 193, 0.6);
+    /* 动画进行到一半时，光晕扩散到最大 */
+    box-shadow: 0 0 20px rgba(201, 8, 88, 0.8),
+                0 0 30px rgba(162, 43, 209, 0.6);
   }
   100% {
-    /* 动画结束时，光晕恢复到初始状态，形成循环 */
-    box-shadow: 0 0 8px rgba(77, 93, 236, 0.5),
-                0 0 12px rgba(111, 66, 193, 0.4);
+    /* 动画结束时，光晕恢复到初始状态 */
+    box-shadow: 0 0 8px rgba(201, 8, 88, 0.5),
+                0 0 12px rgba(162, 43, 209, 0.4);
   }
 }
 /* END: 光晕动画结束 */
@@ -2315,7 +2320,7 @@ const handleCountrySelect = (country) => {
   padding: 0;
   font-size: 15px;
   font-weight: 600;
-  background: linear-gradient(135deg, #4d5dec 0%, #6f42c1 100%);
+  background: linear-gradient(135deg, #d41ea7 0%, #6f42c1 100%);
 
   /* 2. 将背景的渲染区域裁剪成文字的形状 */
   -webkit-background-clip: text;  /* 兼容 WebKit 内核的浏览器 (如 Chrome, Safari) */
