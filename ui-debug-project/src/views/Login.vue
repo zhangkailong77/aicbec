@@ -1,5 +1,5 @@
 <template>
-  <img src="../assets/bg.png" alt="" class="bg-image" />
+  <img src="../assets/new_bg.png" alt="" class="bg-image" />
   <div class="language-switcher-container">
     <LanguageSwitcher />
   </div>
@@ -22,25 +22,42 @@
       </a>
     </div> -->
     <!-- 直接点击下载 -->
-    <div class="rules-link-container">
+    <div class="top-buttons-container">
+      <!-- 您原有的下载按钮 -->
       <a
         href="https://cbec2025.oss-cn-beijing.aliyuncs.com/2025面向东盟AI+跨境电商创新应用大赛参赛手册.pdf"
         download="AI+跨境电商创新应用大赛规则附件.rar"
         class="outline-btn"
       >
         <span>{{ t('home.downloda_race_rules') }}</span>
-        <!-- 您可以自定义这里的文字，比如用 '下载竞赛规则' 或 '竞赛规则附件' -->
       </a>
+      
+      <!-- 新增的“联系我们”按钮，点击后调用我们刚创建的方法 -->
+      <button class="outline-btn" @click="showContactInfo">
+        <span>{{ t('home.lianxifangshi') }}</span>
+      </button>
     </div>
 
     <!-- Container for transitioning content -->
     <div class="dynamic-content">
-      <!-- Transition for the initial view (buttons and info) -->
       <Transition name="fade-slide-down">
         <div v-if="!showLoginForm" class="initial-view">
-          <!-- 按钮 -->
           <div class="action-buttons">
-            <button class="solid-btn" @click="handleRegister">{{ $t('home.btn_register') }}</button>
+            <!-- START: 修改后的竞赛报名按钮 -->
+            <div class="register-button-wrapper">
+              <button
+                class="solid-btn"
+                :class="{ 'register-active': isRegistrationActive }"
+                @click="handleRegister"
+              >
+                {{ $t('home.btn_register') }}
+              </button>
+              <p v-if="isRegistrationActive" class="register-status-text">
+                {{ t('home.ing') }}
+              </p>
+            </div>
+            <!-- END: 修改结束 -->
+
             <div class="tooltip-wrapper">
               <button class="solid-btn" @click="handlePractice" :data-tooltip="practiceTooltip">
                 {{ $t('home.btn_practice') }}
@@ -290,6 +307,8 @@
                 </div>
                 <div class="info-item">
                   <p class="zh-text">全国电子商务职业教育教学指导委员会</p>
+                  <p class="en-text">National E-Commerce  Vocational Education Teaching Instruction Committee</p>
+
                 </div>
               </div>
             </div>
@@ -336,7 +355,7 @@
               </div>
             </div>
 
-            <div class="info-group--centered">
+            <!-- <div class="info-group--centered">
               <h2 class="info-title--centered">{{ $t('info.support_unit_title') }}</h2>
               <div class="info-item-list--centered">
                 <div class="info-item">
@@ -349,9 +368,9 @@
                   <p class="zh-text">Shopee</p>
                 </div>
               </div>
-            </div>
+            </div> -->
 
-            <div class="info-group--centered">
+            <!-- <div class="info-group--centered">
               <h2 class="info-title--centered">{{ $t('info.support_media_title') }}</h2>
               <div class="info-item-list--centered">
                 <div class="info-item">
@@ -361,7 +380,7 @@
                   <p class="zh-text">网络媒体、商业媒体及其海外渠道等</p>
                 </div>
               </div>
-            </div>
+            </div> -->
 
             <div class="info-group--centered">
               <h2 class="info-title--centered">{{ t('home.Financial_Institution') }}</h2>
@@ -579,6 +598,7 @@ import qrCodeCompetition from '@/assets/院校赛道二维码.png'
 // END: 图片导入结束
 
 const { t } = useI18n()
+const isRegistrationActive = ref(true); // 或者根据您的竞赛日期逻辑来计算
 
 // 创建包含所有金融机构信息的数组
 const investorPartners = ref([
@@ -979,6 +999,65 @@ const showCompetitionRules = () => {
   // 复用现有的 openNewsDetail 方法，传入规则内容
   openNewsDetail(competitionRulesContent.value)
 }
+
+
+const contactInfoContent = ref({
+  title: '联系方式 / Contact Us',
+  fullContent: `
+    <div class="contact-modal-content">
+      <!-- 联系人及电话 -->
+      <div class="contact-group">
+        <h3>(一) 联系人及电话 / Contacts & Phone</h3>
+        <div class="contact-item">
+          <p class="zh-text">苏老师 +86 18459195146 (院校赛道)</p>
+          <p class="en-text">Teacher Su: +86 18459195146 (University/College Track)</p>
+        </div>
+        <div class="contact-item">
+          <p class="zh-text">徐老师 +86 19942716396 (院校赛道)</p>
+          <p class="en-text">Teacher Xu: +86 19942716396 (University/College Track)</p>
+        </div>
+        <div class="contact-item">
+          <p class="zh-text">张老师 +86 13950194765 (社会赛道)</p>
+          <p class="en-text">Teacher Zhang: +86 13950194765 (Public/Social Track)</p>
+        </div>
+        <div class="contact-item">
+          <p class="zh-text">陆老师 +86 18950921187 (社会赛道)</p>
+          <p class="en-text">Teacher Lu: +86 18950921187 (Public/Social Track)</p>
+        </div>
+      </div>
+
+      <!-- 邮箱 -->
+      <div class="contact-group">
+        <h3>(二) 邮 箱 / E-mail</h3>
+        <div class="contact-item">
+          <p class="zh-text">contact@aicbec.cn</p>
+        </div>
+      </div>
+
+      <!-- 官方QQ群 -->
+      <div class="contact-group">
+        <h3>(三) 官方 QQ 群 / Official QQ Group</h3>
+        <div class="contact-item">
+          <p class="zh-text">院校赛道官方 QQ 群：1036717366</p>
+          <p class="en-text">University/College Track Official QQ Group: 1036717366</p>
+        </div>
+        <div class="contact-item">
+          <p class="zh-text">社会赛道官方 QQ 群：946010645</p>
+          <p class="en-text">Public/Social Track Official QQ Group: 946010645</p>
+        </div>
+      </div>
+    </div>
+  `,
+});
+
+// 2. 创建一个新方法来显示联系方式弹窗
+const showContactInfo = () => {
+  // 复用您项目中已有的 openNewsDetail 方法，传入新的内容对象
+  openNewsDetail(contactInfoContent.value);
+};
+
+// END: 新增代码结束
+
 
 const newsList = ref([
   {
@@ -1701,6 +1780,83 @@ const handleCountrySelect = (country) => {
   overflow: visible;
 }
 
+/* 1. 顶部两个按钮的容器样式 */
+.top-buttons-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem; /* 两个按钮之间的间距 */
+  margin-top: -1rem;
+  // margin-bottom: 2rem;
+}
+
+.news-modal-body :deep(.contact-modal-content) {
+  color: #333;
+  text-align: left;
+  margin: 0.5rem 0 1.2rem 0.5rem; /* 增加了底部间距，让每个条目更清晰 */
+}
+
+.news-modal-body :deep(.contact-item p) {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.news-modal-body :deep(.contact-item .zh-text) {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333; /* 主要颜色，深一些 */
+}
+
+/* 
+ * 定义英文文本（次要文本）的样式，使其更小、更浅，
+ * 形成视觉上的主次关系。
+*/
+.news-modal-body :deep(.contact-item .en-text) {
+  font-size: 0.875rem; /* 字体比中文小一点 */
+  color: #6c757d;    /* 颜色更浅一些（灰色） */
+  margin-top: 4px;    /* 与上方的中文文本拉开一点点间距 */
+}
+
+.news-modal-body :deep(.contact-item a) {
+    color: #1976d2;
+    text-decoration: none;
+}
+
+.news-modal-body :deep(.contact-item a:hover) {
+    text-decoration: underline;
+}
+
+.news-modal-body :deep(.contact-group) {
+  margin-bottom: 1.5rem;
+}
+
+.news-modal-body :deep(.contact-group:last-child) {
+  margin-bottom: 0;
+}
+
+.news-modal-body :deep(.contact-group h3) {
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.news-modal-body :deep(.contact-item) {
+  margin: 0.5rem 0 0.5rem 0.5rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.news-modal-body :deep(.contact-item a) {
+  color: #1976d2;
+  text-decoration: none;
+}
+
+.news-modal-body :deep(.contact-item a:hover) {
+  text-decoration: underline;
+}
+
 /* START: 竞赛规则样式 */
 .rules-link-container {
   /* 
@@ -2062,6 +2218,13 @@ const handleCountrySelect = (country) => {
 /* --- END: 登录框美化样式 --- */
 
 /* --- START: 其他和动画样式 --- */
+/* 为报名按钮添加的样式 */
+.register-button-wrapper {
+  position: relative;
+  /* 增加一些底部外边距，为下方的“正在进行中”文字预留空间 */
+  // margin-bottom: 25px;
+}
+
 .action-buttons {
   display: flex;
   gap: 40px;
@@ -2095,6 +2258,73 @@ const handleCountrySelect = (country) => {
     cursor: not-allowed;
     transform: none;
   }
+}
+
+/* 报名活动期间，按钮变大的样式 */
+.solid-btn.register-active {
+  /* 通过 transform 放大按钮，视觉效果更平滑 */
+  transform: scale(1.15);
+  transition: transform 0.3s ease;
+}
+
+.solid-btn.register-active {
+  /* 保持放大效果 */
+  transform: scale(1.15);
+
+  /* 
+    应用我们刚刚创建的 'glow' 动画:
+    - 2.5s: 动画完整循环一次需要2.5秒
+    - ease-in-out: 动画速度曲线，两头慢中间快，效果更自然
+    - infinite: 无限循环播放
+  */
+  animation: glow 2.5s ease-in-out infinite;
+  
+  /* 
+    因为动画会持续改变 box-shadow，
+    所以这里的 transition 不再是必需的了。
+  */
+}
+
+/* START: 为按钮添加的呼吸光晕动画 */
+@keyframes glow {
+  0% {
+    /* 动画开始时，光晕比较收敛 */
+    box-shadow: 0 0 8px rgba(77, 93, 236, 0.5),
+                0 0 12px rgba(111, 66, 193, 0.4);
+  }
+  50% {
+    /* 动画进行到一半时，光晕扩散到最大、最亮 */
+    box-shadow: 0 0 20px rgba(77, 93, 236, 0.8),
+                0 0 30px rgba(111, 66, 193, 0.6);
+  }
+  100% {
+    /* 动画结束时，光晕恢复到初始状态，形成循环 */
+    box-shadow: 0 0 8px rgba(77, 93, 236, 0.5),
+                0 0 12px rgba(111, 66, 193, 0.4);
+  }
+}
+/* END: 光晕动画结束 */
+
+/* “正在进行中”文字的样式 */
+.register-status-text {
+  position: absolute;
+  bottom: -35px; /* 将文字定位到按钮的下方 */
+  left: 50%;
+  transform: translateX(-50%); /* 水平居中 */
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #4d5dec 0%, #6f42c1 100%);
+
+  /* 2. 将背景的渲染区域裁剪成文字的形状 */
+  -webkit-background-clip: text;  /* 兼容 WebKit 内核的浏览器 (如 Chrome, Safari) */
+  background-clip: text;
+
+  /* 3. 将文字颜色设置为透明，这样背景的渐变色才能透过文字显示出来 */
+  color: transparent;
+  white-space: nowrap; /* 防止文字换行 */
+  animation: fadeIn 0.5s ease; /* 添加一个简单的淡入动画 */
 }
 
 .tooltip-wrapper {
@@ -2795,13 +3025,40 @@ const handleCountrySelect = (country) => {
     gap: 5rem; /* 减小标题和按钮之间的间距 */
   }
 
-  .language-switcher-container {
+  /* 1. 让包裹大按钮的容器也占满宽度 */
+  .register-button-wrapper {
+    width: 100%;
     /* 
-     * 1. 调整与顶部的距离
-     * 例如，从默认的 15px 减小到 10px，让它更贴近顶部。
+     * 为下方的 "正在进行中" 文字创造额外的空间，
+     * 防止它与下面的按钮重叠。
+     * 您可以调整这个值，确保它看起来舒适。
      */
-    top: 15px;
+    margin-bottom: 1.5rem; 
+  }
 
+  /* 2. 在小屏幕上，不再通过 transform 放大按钮，只保留光晕 */
+  .solid-btn.register-active {
+    /* 
+     * 关键一步：重置 transform 属性。
+     * 因为按钮已经是 width: 100%，再放大就会导致布局错乱。
+     * 'none' 会移除所有变换效果（如此处的 scale）。
+     */
+    transform: none;
+  }
+
+  /* 3. 同样，在悬停时也移除缩放效果 */
+  .solid-btn.register-active:hover {
+      transform: none;
+      /* 
+       * 我们可以保留一个更强的光晕作为悬停反馈，
+       * 这在移动设备上虽然不常用，但在桌面浏览器缩窄到此尺寸时依然有效。
+      */
+      box-shadow: 0 0 25px rgba(77, 93, 236, 0.9),
+                  0 0 40px rgba(111, 66, 193, 0.7);
+  }
+
+  .language-switcher-container {
+    top: 15px;
     /* 
      * 2. 调整与屏幕右侧边缘的距离
      * 例如，从默认的 100px 大幅减小到 15px，以适应窄屏幕。
@@ -2897,6 +3154,30 @@ const handleCountrySelect = (country) => {
   .info-column {
     gap: 1.5rem; /* 减小组内的间距 */
   }
+
+  /* --- START: 顶部下载/联系按钮的适配 --- */
+
+  .top-buttons-container {
+    /* 1. 将主轴方向从默认的横向 (row) 改为纵向 (column) */
+    flex-direction: column;
+
+    /* 2. 调整垂直布局下的按钮间距，可以比横向时小一些 */
+    gap: 1rem;
+
+    /* 3. 让容器占满可用宽度，以便内部按钮可以撑开 */
+    width: 100%;
+    
+    /* 4. 给左右两边留出一些边距，避免按钮紧贴屏幕边缘 */
+    padding: 0 1rem; 
+  }
+
+  /* 如果按钮本身没有占满宽度，可以额外添加以下规则 */
+  /* 通常 outline-btn 样式可能需要调整 */
+  .top-buttons-container .outline-btn {
+      width: 100%; /* 让按钮宽度撑满其父容器 */
+  }
+
+  /* --- END: 适配结束 --- */
 }
 </style>
 
