@@ -63,7 +63,7 @@
     "country": "国家/地区",
     "company_name": "企业名称",
     "project_name": "项目名称",
-    "project_manager": "项目负责人",
+    "project_manager": "项目负责人姓名",
     "contact": "联系方式(手机号)",
     "email": "电子邮件",
     "registration_pdf": "佐证材料（PDF）",
@@ -76,10 +76,12 @@
     "required_company_name": "请输入企业名称",
     "required_project_name": "请输入项目名称",
     "required_project_manager": "请输入项目负责人姓名",
+    "required_member_name_index": "请输入队员 1 的姓名",
+    "required_member_country": "请选择队员1的国籍",
     "required_contact": "请输入联系方式",
     "required_email": "请输入电子邮件地址",
     "required_registration_pdf": "请上传佐证材料（PDF）",
-    "registration_pdf_tip": "请下载参赛报名表, 填写并加盖单位公章后, 扫描件上传(PDF格式)",
+    "registration_pdf_tip": "请下载参赛报名表, 填写并加盖单位公章后(若为跨单位团队，仅需队长所在单位审核并加盖公章即可), 扫描件上传(PDF格式)",
     "file_type": "仅支持 .pdf 格式，大小不超过 10MB"
   },
   "formInstitution": {
@@ -120,7 +122,7 @@
     "required_contact": "请输入手机号",
     "required_registration_pdf": "请上传佐证材料（PDF）",
     "file_type": "仅支持 .pdf 格式，大小不超过 10MB",
-    "registration_pdf_tip": "学生证扫描件或学信网学籍证明，所有队员的材料合并为一个PDF文件"
+    "registration_pdf_tip": "请下载参赛报名表，填写后加盖队长所在学校或二级学院的公章，同时附上学生证扫描件或学信网学籍证明。请将所有队员的材料整合为一个 PDF 文件并上传。"
   },
   "common": {
     "lang_zh": "中文",

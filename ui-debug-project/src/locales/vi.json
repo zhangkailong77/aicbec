@@ -57,27 +57,32 @@
     "required_form_notice": "Vui lòng kiểm tra biểu mẫu và điền tất cả các trường bắt buộc"
   },
   "formSocial": {
+    "base_info": "Thông tin cơ bản",
+    "manager_info": "Thông tin người phụ trách dự án",
+    "member_info": "Thông tin thành viên nhóm",
     "country": "Quốc gia/Khu vực",
     "company_name": "Tên doanh nghiệp",
     "project_name": "Tên dự án",
-    "project_manager": "Người phụ trách dự án",
-    "contact": "Thông tin liên hệ (Số điện thoại di động)",
+    "project_manager": "Tên người phụ trách dự án",
+    "contact": "Số điện thoại liên hệ (di động)",
     "email": "Email",
-    "registration_pdf": "Tài liệu chứng minh (PDF)",
+    "registration_pdf": "Tài liệu hỗ trợ (PDF)",
     "upload_btn": "Nhấn để tải lên",
-    "submit_btn": "Gửi đơn đăng ký",
-    "download_template": "tải mẫu phiếu đăng ký",
+    "submit_btn": "Gửi đăng ký",
+    "download_template": "Tải mẫu đơn đăng ký",
     "cansai_template": "Mẫu đơn đăng ký tham gia cuộc thi",
-    "registration_file_tip": "Vui lòng <a href=\"/社会赛道参赛报名表.xlsx\" download>tải mẫu phiếu đăng ký</a>，điền xong rồi gửi lên bằng file Excel。",
+    "registration_file_tip": "Vui lòng <a href=\"/社会赛道参赛报名表.xlsx\" download>tải mẫu đơn đăng ký</a>, điền đầy đủ và tải lên dưới dạng tệp Excel.",
     "required_country": "Vui lòng chọn quốc gia hoặc khu vực của bạn",
-    "required_company_name": "Vui lòng nhập tên doanh nghiệp của bạn",
+    "required_company_name": "Vui lòng nhập tên doanh nghiệp",
     "required_project_name": "Vui lòng nhập tên dự án",
     "required_project_manager": "Vui lòng nhập tên người phụ trách dự án",
-    "required_contact": "Vui lòng nhập thông tin liên hệ",
+    "required_member_name_index": "Vui lòng nhập tên thành viên số 1",
+    "required_member_country": "Vui lòng chọn quốc tịch của thành viên số 1",
+    "required_contact": "Vui lòng nhập số điện thoại",
     "required_email": "Vui lòng nhập địa chỉ email",
-    "required_registration_pdf": "Vui lòng tải lên tài liệu chứng minh (PDF)",
-    "registration_pdf_tip": "Vui lòng tải xuống mẫu đơn đăng ký, điền thông tin, đóng dấu đơn vị và tải lên bản scan ở định dạng PDF.",
-    "file_type": "Chỉ hỗ trợ định dạng .pdf, kích thước tối đa 10MB"
+    "required_registration_pdf": "Vui lòng tải lên tài liệu hỗ trợ (PDF)",
+    "registration_pdf_tip": "Vui lòng tải mẫu đơn đăng ký, điền thông tin và đóng dấu xác nhận của đơn vị. Đối với đội thi từ nhiều đơn vị, chỉ cần đơn vị của đội trưởng xác nhận và đóng dấu. Sau đó tải lên bản scan dưới định dạng PDF.",
+    "file_type": "Chỉ hỗ trợ định dạng .pdf, dung lượng không vượt quá 10MB"
   },
   "formInstitution": {
     "base_info": "Thông tin cơ bản",
@@ -117,7 +122,7 @@
     "required_contact": "Vui lòng nhập số điện thoại",
     "required_registration_pdf": "Vui lòng tải lên tài liệu chứng minh (PDF)",
     "file_type": "Chỉ hỗ trợ định dạng .pdf, kích thước tối đa 10MB",
-    "registration_pdf_tip": "Ảnh scan thẻ sinh viên hoặc chứng nhận từ hệ thống giáo dục của Trung Quốc, gộp tất cả tài liệu của thành viên đội thành một file PDF"
+    "registration_pdf_tip": "Vui lòng tải mẫu đơn đăng ký, điền đầy đủ thông tin và đóng dấu xác nhận từ trường hoặc khoa của đội trưởng. Đính kèm bản scan thẻ sinh viên hoặc giấy xác nhận tình trạng sinh viên (CHSI). Gộp toàn bộ tài liệu của các thành viên trong đội thành một tệp PDF duy nhất và tải lên."
   },
   "common": {
     "lang_zh": "中文",

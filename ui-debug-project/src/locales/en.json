@@ -57,27 +57,32 @@
     "required_form_notice": "Please check the form and fill in all required fields."
   },
   "formSocial": {
+    "base_info": "Basic Information",
+    "manager_info": "Project Manager Information",
+    "member_info": "Team Member Information",
     "country": "Country/Region",
     "company_name": "Company Name",
     "project_name": "Project Name",
-    "project_manager": "Project Leader",
-    "contact": "Contact Information (Mobile Number)",
-    "email": "Email",   
-    "registration_pdf": "Supporting Documents (PDF)",
+    "project_manager": "Project Manager Name",
+    "contact": "Contact Number (Mobile)",
+    "email": "Email",
+    "registration_pdf": "Supporting Materials (PDF)",
     "upload_btn": "Click to Upload",
     "submit_btn": "Submit Registration",
     "download_template": "Download Registration Template",
     "cansai_template": "Competition Registration Form",
-    "registration_file_tip": "Please <a href=\"/社会赛道参赛报名表.xlsx\" download>download the registration form template</a>, fill it out and upload.",
+    "registration_file_tip": "Please <a href=\"/社会赛道参赛报名表.xlsx\" download>download the registration form template</a>, fill it out, and upload the Excel file.",
     "required_country": "Please select your country or region",
-    "required_company_name": "Please enter your company name",
+    "required_company_name": "Please enter the company name",
     "required_project_name": "Please enter the project name",
-    "required_project_manager": "Please enter the project leader's name",
-    "required_contact": "Please enter contact information",
+    "required_project_manager": "Please enter the project manager's name",
+    "required_member_name_index": "Please enter the name of team member 1",
+    "required_member_country": "Please select the nationality of team member 1",
+    "required_contact": "Please enter the contact number",
     "required_email": "Please enter your email address",
-    "required_registration_pdf": "Please upload the supporting documents (PDF)",
-    "registration_pdf_tip": "Please download the registration form, fill it out, affix your organization's official seal, and upload a scanned copy in PDF format.",
-    "file_type": "Only .pdf format is supported, with a maximum size of 10MB"
+    "required_registration_pdf": "Please upload the supporting materials (PDF)",
+    "registration_pdf_tip": "Please download the registration form, fill it out, and have it stamped by your organization. For cross-organization teams, only the captain’s organization needs to review and stamp the form. Upload a scanned copy in PDF format.",
+    "file_type": "Only .pdf format is supported, and the file must not exceed 10MB"
   },
   "formInstitution": {
     "base_info": "Basic Information",
@@ -117,7 +122,7 @@
     "required_contact": "Please enter the phone number",
     "required_registration_pdf": "Please upload supporting documents (PDF)",
     "file_type": "Only .pdf format is supported, with a maximum size of 10MB.",
-    "registration_pdf_tip": "Scan of student ID or academic certificate from the China Higher Education Student Information and Career Center (CHESICC). Combine all team members' documents into one PDF file."
+    "registration_pdf_tip": "Please download the registration form, fill it out, and have it stamped by the captain's school or department. Also include scanned copies of student ID cards or official enrollment verification (CHSI). Combine all team members’ documents into a single PDF file and upload it."
 },
   "common": {
     "lang_zh": "中文",

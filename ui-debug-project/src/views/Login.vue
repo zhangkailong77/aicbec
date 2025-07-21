@@ -595,7 +595,9 @@ import LanguageSwitcher from '../components/LanguageSwitcher.vue'
 // import policeIcon from '@/assets/报名网站二维码.png';
 import qrCodeDachuang from '@/assets/社会赛道二维码.png'
 import qrCodeCompetition from '@/assets/院校赛道二维码.png'
-// END: 图片导入结束
+
+import axios from 'axios';
+
 
 const { t } = useI18n()
 const isRegistrationActive = ref(true); // 或者根据您的竞赛日期逻辑来计算
@@ -671,6 +673,11 @@ const investorPartners = ref([
     name: '共青城元生',
     logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/共青城元生.png',
   },
+  {
+    id: 14,
+    name: '青蓝投资',
+    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/青蓝投资.png',
+  }
 ])
 
 // --- START: 新增的三个 Logo 链接卡片数据 (混合版) ---
@@ -1059,20 +1066,57 @@ const showContactInfo = () => {
 // END: 新增代码结束
 
 
-const newsList = ref([
-  {
-    id: 1,
-    date: '2025-07-19',
-    // region: '竞赛通知',
-    title: '敬请期待...',
-    // --- 以下是为弹窗新增的内容 ---
-    // badgeText: '广西区赛',
-    // badgeColor: '#1976d2',
-    fullContent: `
-      <h2>敬请期待</h2>
-    `,
-  },
-])
+// const newsList = ref([
+//   {
+//     id: 1,
+//     date: '2025-07-19',
+//     title: '敬请期待...',
+//     fullContent: `
+//       <h2>敬请期待</h2>
+//     `,
+//   },
+// ])
+
+// --- START: 请用此代码块替换您写死的 newsList ---
+
+// 1. 将 newsList 初始化为空数组，等待网络请求填充
+const newsList = ref([]);
+
+// 2. 添加一个加载状态，用于在数据返回前显示提示
+const isLoadingNews = ref(true);
+
+// 3. 创建一个异步函数，从您的 OSS 链接获取数据
+const fetchNewsList = async () => {
+  // ‼️ 请务必将这里的 URL 替换为您自己真实的 OSS 文件链接
+  const newsUrl = 'https://cbec2025.oss-cn-beijing.aliyuncs.com/news.json';
+
+  try {
+    const response = await axios.get(newsUrl);
+    
+    // 检查返回的数据是否是我们期望的数组格式
+    if (response.data && Array.isArray(response.data)) {
+      newsList.value = response.data;
+    } else {
+      // 如果格式不正确，进行错误处理
+      console.error('从 OSS 获取的新闻数据格式不正确:', response.data);
+      newsList.value = [{ id: -1, title: '新闻数据加载异常', date: '' }];
+    }
+  } catch (error) {
+    // 如果网络请求失败 (例如 CORS 问题或链接错误)
+    console.error('从 OSS 获取新闻列表失败:', error);
+    newsList.value = [{ id: -1, title: '网络错误，请稍后重试', date: '' }];
+  } finally {
+    // 无论成功与否，都结束加载状态
+    isLoadingNews.value = false;
+  }
+};
+
+// 4. 使用 onMounted 生命周期钩子，在组件加载后自动执行数据获取函数
+onMounted(() => {
+  fetchNewsList();
+});
+
+// --- END: 动态获取新闻的逻辑结束 ---
 
 const router = useRouter()
 const route = useRoute()
@@ -1101,7 +1145,7 @@ watch(
 )
 
 const startTime = new Date('2025-08-15T09:00:00')
-const endTime = new Date('2025-08-15T18:00:00')
+const endTime = new Date('2025-08-15T17:00:00')
 const now = ref(new Date())
 
 const isInRacePeriod = computed(() => now.value >= startTime && now.value <= endTime)
@@ -1506,6 +1550,87 @@ const handleCountrySelect = (country) => {
 </script>
 
 <style lang="scss" scoped>
+
+/* --- START: 为新闻弹窗内文章样式新增的代码 --- */
+
+/* 我们从您弹窗的主体 .news-modal-body 开始，确保 :deep() 生效 */
+
+.news-modal-body :deep(.news-article-container) {
+  padding: 0 8px; /* 给文章左右留一点边距 */
+  line-height: 1.8;
+  color: #333;
+}
+
+.news-modal-body :deep(.news-article-title) {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 16px 0;
+  line-height: 1.5;
+  color: #222;
+}
+
+.news-modal-body :deep(.news-article-meta) {
+  font-size: 13px;
+  color: #888;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.news-modal-body :deep(.news-article-meta span) {
+  margin-right: 12px;
+}
+
+.news-modal-body :deep(.news-article-banner),
+.news-modal-body :deep(.news-article-image) {
+  display: block;
+  max-width: 100%;
+  margin: 24px auto; /* 让图片上下有间距并居中 */
+  border-radius: 4px;
+}
+
+.news-modal-body :deep(.news-article-original-title-section) {
+  background-color: #f7f7f7;
+  border-left: 3px solid #1976d2;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.news-modal-body :deep(.original-title-label) {
+  font-size: 14px;
+  color: #555;
+  margin: 0 0 8px 0;
+}
+
+.news-modal-body :deep(.original-title-link) {
+  font-size: 16px;
+  font-weight: 500;
+  color: #1976d2;
+  margin: 4px 0;
+}
+
+.news-modal-body :deep(.news-article-body) {
+  font-size: 16px;
+  text-indent: 2em; /* 首行缩进两个字符，符合中文阅读习惯 */
+  margin-bottom: 24px;
+}
+
+.news-modal-body :deep(.news-image-figure) {
+  margin: 24px auto; /* 保持和普通图片一样的垂直间距并居中 */
+  padding: 0;
+  max-width: 100%;
+}
+
+/* 为 <figcaption> (图片说明) 设置样式 */
+.news-modal-body :deep(.news-image-caption) {
+  margin-top: 8px; /* 与上方的图片拉开一点距离 */
+  // text-align: center; 
+  font-size: 13px; /* 字体比正文小 */
+  color: #888; /* 使用灰色文字，不抢眼 */
+  line-height: 1.6; /* 设置合适的行高 */
+}
+
+/* --- END: 新增代码结束 --- */
 
 .card-item-wrapper {
   display: flex;
@@ -2221,14 +2346,19 @@ const handleCountrySelect = (country) => {
 /* 为报名按钮添加的样式 */
 .register-button-wrapper {
   position: relative;
+  padding: 0 35px; /* 上下为0, 左右各35px。请根据需要调整此值。 */
   /* 增加一些底部外边距，为下方的“正在进行中”文字预留空间 */
   // margin-bottom: 25px;
 }
 
 .action-buttons {
   display: flex;
-  gap: 40px;
+  // gap: 40px;
   align-items: center;
+}
+
+.action-buttons > * + * {
+  margin-left: 25px; /* 您可以微调这个值，以达到您想要的普通间距 */
 }
 
 .solid-btn {
@@ -3039,6 +3169,19 @@ const handleCountrySelect = (country) => {
      * 您可以调整这个值，确保它看起来舒适。
      */
     margin-bottom: 1.5rem; 
+  }
+
+  .action-buttons > * + * {
+    margin-left: 0;      /* 关键: 将桌面端的水平外边距重置为0 */
+    margin-top: 1.2rem;  /* 恢复之前用 gap 实现的垂直间距 */
+  }
+
+  /* 
+    2. 重置“竞赛报名”按钮包裹容器的水平内边距
+  */
+  .register-button-wrapper {
+    padding-left: 0;   /* 关键: 重置左内边距 */
+    padding-right: 0;  /* 关键: 重置右内边距 */
   }
 
   /* 2. 在小屏幕上，不再通过 transform 放大按钮，只保留光晕 */

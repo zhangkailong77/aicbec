@@ -2,82 +2,60 @@
   <!-- 主容器，采用新的样式类 -->
   <div class="google-style-container">
     <el-form :model="form" ref="formRef" :rules="rules" class="google-style-form">
-      <!-- 1. 表单头部 -->
-      <!-- <div class="form-header">
-        <p class="form-subtitle">{{ t('register.form_notice') }}</p>
-      </div> -->
-
-      <!-- 2. 表单内容区 -->
+      <!-- 1. 基本信息 -->
+      <div class="form-header">
+        <h2 class="form-subtitle">{{ t('formSocial.base_info') }}</h2>
+      </div>
       <div class="form-content">
-        <!-- 国家/地区 -->
-        <div class="form-row">
-          <div class="row-label">{{ t('formSocial.country') }}</div>
-          <div class="row-control">
-            <el-form-item prop="country" class="inline-form-item">
-              <el-select-v2
-                v-model="form.country"
-                :options="countryOptions"
-                :placeholder="t('formSocial.required_country')"
-                filterable
-              />
-            </el-form-item>
-          </div>
-        </div>
-
-        <!-- 企业名称 -->
         <div class="form-row">
           <div class="row-label">{{ t('formSocial.company_name') }}</div>
           <div class="row-control">
             <el-form-item prop="companyName" class="inline-form-item">
-              <el-input
-                v-model="form.companyName"
-                :placeholder="t('formSocial.required_company_name')"
-              />
+              <el-input v-model="form.companyName" :placeholder="t('formSocial.required_company_name')" />
             </el-form-item>
           </div>
         </div>
-
-        <!-- 项目名称 -->
         <div class="form-row">
           <div class="row-label">{{ t('formSocial.project_name') }}</div>
           <div class="row-control">
             <el-form-item prop="projectName" class="inline-form-item">
-              <el-input
-                v-model="form.projectName"
-                :placeholder="t('formSocial.required_project_name')"
-              />
+              <el-input v-model="form.projectName" :placeholder="t('formSocial.required_project_name')" />
             </el-form-item>
           </div>
         </div>
+      </div>
 
-        <!-- 项目负责人 -->
+      <!-- 2. 负责人信息 -->
+      <div class="form-header">
+        <h2 class="form-subtitle">{{ t('formSocial.manager_info') }}</h2>
+      </div>
+      <div class="form-content">
+        <div class="form-row">
+          <div class="row-label">{{ t('formSocial.country') }}</div>
+          <div class="row-control">
+            <el-form-item prop="country" class="inline-form-item">
+              <el-select-v2 v-model="form.country" :options="countryOptions" placeholder="请选择国家/地区" filterable />
+            </el-form-item>
+          </div>
+        </div>
         <div class="form-row">
           <div class="row-label">{{ t('formSocial.project_manager') }}</div>
           <div class="row-control">
-            <el-form-item prop="projectManager" class="inline-form-item">
-              <el-input
-                v-model="form.projectManager"
-                :placeholder="t('formSocial.required_project_manager')"
-              />
+            <el-form-item prop="leaderName" class="inline-form-item">
+              <el-input v-model="form.leaderName" :placeholder="t('formSocial.required_project_manager')" />
             </el-form-item>
           </div>
         </div>
-
-        <!-- 联系方式 -->
         <div class="form-row">
           <div class="row-label">{{ t('formSocial.contact') }}</div>
           <div class="row-control">
             <el-form-item prop="contact" class="inline-form-item">
               <el-input v-model="form.contact" :placeholder="t('formSocial.required_contact')">
-                <template #prepend
-                  ><span>{{ selectedCountryDialCode }}</span></template
-                >
+                <template #prepend><span>{{ selectedCountryDialCode }}</span></template>
               </el-input>
             </el-form-item>
           </div>
         </div>
-
-        <!-- 邮箱 -->
         <div class="form-row">
           <div class="row-label">{{ t('formSocial.email') }}</div>
           <div class="row-control">
@@ -86,58 +64,89 @@
             </el-form-item>
           </div>
         </div>
+      </div>
 
-        <!-- ----------- START: 新增的下载链接 ----------- -->
-        <div class="form-row">
-          <!-- 空的label，用于对齐 -->
-          <div class="row-label">{{ t('formSocial.cansai_template') }}</div>
-          <div class="row-control">
-            <a
-              href="https://cbec2025.oss-cn-beijing.aliyuncs.com/社会赛道参赛报名表.xlsx"
-              download
-              target="_blank"
-              rel="noopener noreferrer"
-              style="color: #409eff; text-decoration: underline; font-size: 16px"
-            >
-              {{ t('formSocial.download_template') }}
-            </a>
+      <!-- 3. 队员信息 -->
+      <div class="form-header">
+        <h2 class="form-subtitle">{{ t('formSocial.member_info') }}</h2>
+      </div>
+      <div class="form-content">
+        <!-- 表头，与院校赛道样式一致 -->
+        <div class="form-row" style="background-color: #f8f9fa;">
+          <div class="row-label"></div>
+          <div class="row-control multi-col-row">
+            <div class="col-header">{{ t('formInstitution.member_name') }}</div>
+            <div class="col-header">{{ t('formInstitution.member_country') }}</div>
           </div>
         </div>
-        <!-- ----------- END: 新增的下载链接 ----------- -->
-
-
-        <div class="form-row file-row-restyle">
-          <div class="row-label">{{ t('formSocial.registration_pdf') }}</div>
-          <div class="row-control">
-            <el-form-item prop="registrationPdf" class="inline-form-item">
-              <div
-                v-if="!form.registrationPdfPath"
-                class="drag-drop-area"
-                @click="triggerFileInput('pdf')"
-              >
-                <el-icon class="upload-icon-restyle"><UploadFilled /></el-icon>
-                <p class="upload-main-text">
-                  <span class="upload-click-link">{{ t('formSocial.upload_btn') }}</span>
-                </p>
-                <p class="upload-sub-text">{{ t('formSocial.file_type') }}</p>
-              </div>
-              <div v-else class="file-info-display">
-                <el-icon class="file-icon"><Document /></el-icon>
-                <span class="file-name">{{ form.registrationPdfName }}</span>
-                <el-button link type="danger" @click="removeFile('pdf')" class="remove-link"
-                  >移除</el-button
-                >
-              </div>
-              <input
-                ref="pdfFileInput"
-                type="file"
-                accept=".pdf"
-                style="display: none"
-                @change="handleFileSelect($event, 'pdf')"
-              />
-            </el-form-item>
-            <div class="el-upload__tip">{{ t('formSocial.registration_pdf_tip') }}</div>
+        <!-- 队员列表 -->
+        <template v-for="(member, index) in form.members" :key="index">
+          <div class="form-row">
+            <div class="row-label">
+              {{ t('formInstitution.member_order') }} {{ index + 1 }}
+              <span v-if="index === 0" class="required-asterisk"> *</span>
+              <span v-else></span>
+            </div>
+            <div class="row-control multi-col-row">
+              <el-form-item :prop="'members.' + index + '.name'" :rules="rules.memberName" class="inline-form-item col">
+                <el-input v-model="member.name" :placeholder="t('formInstitution.member_name')" />
+              </el-form-item>
+              <el-form-item :prop="'members.' + index + '.nationality'" :rules="rules.memberNationality" class="inline-form-item col">
+                <el-select-v2 v-model="member.nationality" :options="countryOptions" :placeholder="t('formInstitution.member_country')" filterable clearable />
+              </el-form-item>
+            </div>
           </div>
+        </template>
+      </div>
+
+      <div class="form-content">
+          <div class="form-row">
+              <div class="row-label">{{ t('formSocial.cansai_template') }}</div>
+              <div class="row-control">
+                <a
+                href="https://cbec2025.oss-cn-beijing.aliyuncs.com/社会赛道参赛报名表.xlsx"
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                style="color: #409eff; text-decoration: underline; font-size: 16px"
+              >
+                {{ t('formSocial.download_template') }}
+              </a>
+              </div>
+          </div>
+      </div>
+      
+      <div class="form-row file-row-restyle">
+        <div class="row-label">{{ t('formSocial.registration_pdf') }}</div>
+        <div class="row-control">
+          <el-form-item prop="registrationPdf" class="inline-form-item">
+            <div
+              v-if="!form.registrationPdfPath"
+              class="drag-drop-area"
+              @click="triggerFileInput('pdf')"
+            >
+              <el-icon class="upload-icon-restyle"><UploadFilled /></el-icon>
+              <p class="upload-main-text">
+                <span class="upload-click-link">{{ t('formSocial.upload_btn') }}</span>
+              </p>
+              <p class="upload-sub-text">{{ t('formSocial.file_type') }}</p>
+            </div>
+            <div v-else class="file-info-display">
+              <el-icon class="file-icon"><Document /></el-icon>
+              <span class="file-name">{{ form.registrationPdfName }}</span>
+              <el-button link type="danger" @click="removeFile('pdf')" class="remove-link"
+                >移除</el-button
+              >
+            </div>
+            <input
+              ref="pdfFileInput"
+              type="file"
+              accept=".pdf"
+              style="display: none"
+              @change="handleFileSelect($event, 'pdf')"
+            />
+          </el-form-item>
+          <div class="el-upload__tip">{{ t('formSocial.registration_pdf_tip') }}</div>
         </div>
       </div>
 
@@ -223,18 +232,16 @@ const getCountryListFunc = async () => {
 getCountryListFunc()
 
 const form = reactive({
-  country: 'CN',
   companyName: '',
   projectName: '',
-  serviceField: '',
-  projectManager: '',
+  country: 'CN',
+  leaderName: '', // 使用 leaderName
   contact: '',
   email: '',
-  // registrationFilePath: '',
-  // registrationFileName: '',
   registrationPdfPath: '',
   registrationPdfName: '',
-})
+  members: Array(4).fill(null).map(() => ({ name: '', nationality: '' })), // 队员信息，与院校赛道结构一致
+});
 
 const selectedCountryDialCode = computed(() => {
   const selected = countryOptions.value.find((c) => c.value === form.country)
@@ -263,7 +270,7 @@ const handleFileSelect = async (event, type) => {
 
   // if (type === 'registration' && !isXlsx) return ElMessage.error('请选择 Excel 文件 (.xlsx)');
   if (type === 'pdf' && !isPdf) return ElMessage.error('请选择 PDF 文件 (.pdf)')
-  if (!isSizeOk) return ElMessage.error('文件大小不能超过 10MB')
+  if (!isSizeOk) return ElMessage.error(t('formSocial.file_type'))
 
   try {
     await uploadFile(file, type)
@@ -289,7 +296,6 @@ const uploadFile = async (file, type) => {
       },
     })
     const filePath = res.data.data || res.data.filePath || res.data.url
-    // const filePath = 'https://www.baidu.com'
     if (type === 'pdf') {
       form.registrationPdfPath = filePath
       form.registrationPdfName = file.name
@@ -323,34 +329,40 @@ const removeFile = (type) => {
   }
 }
 
-const rules = {
-  country: [{ required: true, message: t('formSocial.required_country'), trigger: 'change' }],
-  companyName: [
-    { required: true, message: t('formSocial.required_company_name'), trigger: 'blur' },
-  ],
-  projectName: [
-    { required: true, message: t('formSocial.required_project_name'), trigger: 'blur' },
-  ],
-  projectManager: [
-    { required: true, message: t('formSocial.required_project_manager'), trigger: 'blur' },
-  ],
+const rules = reactive({
+  companyName: [{ required: true, message: t('formSocial.required_company_name'), trigger: 'blur' }],
+  projectName: [{ required: true, message: t('formSocial.required_project_name'), trigger: 'blur' }],
+  country: [{ required: true, message: '请选择国家/地区', trigger: 'change' }],
+  leaderName: [{ required: true, message: t('formSocial.required_project_manager'), trigger: 'blur' }],
   contact: [{ required: true, message: t('formSocial.required_contact'), trigger: 'blur' }],
   email: [
     { required: true, message: t('formSocial.required_email'), trigger: 'blur' },
-    { type: 'email', message: t('formSocial.invalid_email'), trigger: ['blur', 'change'] },
+    { type: 'email', message: t('formInstitution.required_right_email'), trigger: ['blur', 'change'] },
   ],
-  // registrationFile: [{ required: true, validator: (rule, value, callback) => form.registrationFilePath ? callback() : callback(new Error(t('formSocial.required_registration_file'))), trigger: 'change' }],
+  // 队员1姓名为必填（动态校验）
+  memberName: [{ validator: (rule, value, callback) => {
+      const index = parseInt(rule.field.split('.')[1]);
+      if (index === 0 && !value) {
+        callback(new Error(t('formSocial.required_member_name_index')));
+      } else {
+        callback();
+      }
+    }, trigger: 'blur' }],
+  // 队员1国籍为必填（动态校验）
+  memberNationality: [{ validator: (rule, value, callback) => {
+      const index = parseInt(rule.field.split('.')[1]);
+      if (index === 0 && !value) {
+        callback(new Error(t('formSocial.required_member_country')));
+      } else {
+        callback();
+      }
+    }, trigger: 'change' }],
   registrationPdf: [
-    {
-      required: true,
-      validator: (rule, value, callback) =>
-        form.registrationPdfPath
-          ? callback()
-          : callback(new Error(t('formSocial.required_registration_pdf'))),
-      trigger: 'change',
-    },
+    { required: true, validator: (rule, value, callback) =>
+        form.registrationPdfPath ? callback() : callback(new Error(t('formInstitution.required_registration_pdf'))),
+      trigger: 'change' },
   ],
-}
+});
 
 const onFormSubmit = () => {
   formRef.value.validate((valid) => {
@@ -363,47 +375,47 @@ const onFormSubmit = () => {
 }
 
 const confirmSubmit = async () => {
-  submitting.value = true
+  submitting.value = true;
   try {
     const data = {
       companyName: form.companyName,
       projectName: form.projectName,
-      projectLeader: form.projectManager,
+      projectLeader: form.leaderName, // 使用 leaderName
       phone: form.contact,
       email: form.email,
       country: form.country,
       certificateUrl: form.registrationPdfPath,
-    }
-    await createSocialTeam(data)
-    resetForm()
-    confirmDialogVisible.value = false
-    ElMessage.success(t('register.submit_success'))
+      teamMembers: form.members
+        .filter(m => m.name && m.nationality)
+        .map(m => ({ name: m.name, nationality: m.nationality })),
+    };
+    await createSocialTeam(data);
+    resetForm();
+    confirmDialogVisible.value = false;
+    ElMessage.success(t('register.submit_success'));
   } catch (error) {
-    console.error('Submit error:', error)
-    ElMessage.error(t('register.submit_fail'))
+    console.error('Submit error:', error);
+    ElMessage.error(t('register.submit_fail'));
   } finally {
-    submitting.value = false
+    submitting.value = false;
   }
-}
+};
 
 const resetForm = () => {
-  formRef.value.resetFields()
+  formRef.value.resetFields();
   Object.assign(form, {
-    country: 'CN',
     companyName: '',
     projectName: '',
-    serviceField: '',
-    projectManager: '',
+    country: 'CN',
+    leaderName: '',
     contact: '',
     email: '',
-    // registrationFilePath: '',
-    // registrationFileName: '',
     registrationPdfPath: '',
     registrationPdfName: '',
-  })
-  // if (registrationFileInput.value) registrationFileInput.value.value = '';
-  if (pdfFileInput.value) pdfFileInput.value.value = ''
-}
+    members: Array(4).fill(null).map(() => ({ name: '', nationality: '' })),
+  });
+  if (pdfFileInput.value) pdfFileInput.value.value = '';
+};
 </script>
 
 <style scoped lang="scss">
@@ -463,6 +475,30 @@ const resetForm = () => {
     font-size: 15px;
     color: #202124;
   }
+}
+
+/* 多列布局核心样式，从院校赛道迁移 */
+.multi-col-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+.multi-col-row .col-header {
+  font-size: 14px;
+  color: #202124;
+  font-weight: 500;
+  flex: 1;
+}
+.multi-col-row .col {
+  flex: 1;
+  min-width: 0;
+}
+
+.required-asterisk {
+  color: #d93025;
+  font-weight: bold;
+  margin-left: 2px;
 }
 
 // 隐藏 el-form-item 默认布局

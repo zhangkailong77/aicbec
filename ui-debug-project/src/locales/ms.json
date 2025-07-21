@@ -57,27 +57,32 @@
     "required_form_notice": "Sila semak borang dan lengkapkan semua medan yang wajib"
   },
   "formSocial": {
+    "base_info": "Maklumat Asas",
+    "manager_info": "Maklumat Ketua Projek",
+    "member_info": "Maklumat Ahli Pasukan",
     "country": "Negara/Wilayah",
     "company_name": "Nama Syarikat",
     "project_name": "Nama Projek",
-    "project_manager": "Ketua Projek",
-    "contact": "Maklumat perhubungan (Nombor.HP)",
-    "email": "Emel",
-    "registration_pdf": "Dokumen Sokongan (PDF)",
+    "project_manager": "Nama Ketua Projek",
+    "contact": "Nombor Telefon (Bimbit)",
+    "email": "E-mel",
+    "registration_pdf": "Bahan Sokongan (PDF)",
     "upload_btn": "Klik untuk Muat Naik",
     "submit_btn": "Hantar Pendaftaran",
-    "download_template": "Muat Turun Templat Borang Pendaftaran",
+    "download_template": "Muat Turun Templat Pendaftaran",
     "cansai_template": "Borang Pendaftaran Pertandingan",
-    "registration_file_tip": "Sila <a href=\"/社会赛道参赛报名表.xlsx\" download>Muat turun templat borang pendaftaran</a>，kemudian isi dan muat naik fail Excel anda.",
+    "registration_file_tip": "Sila <a href=\"/社会赛道参赛报名表.xlsx\" download>muat turun templat borang pendaftaran</a>, lengkapkan dan muat naik fail Excel.",
     "required_country": "Sila pilih negara atau wilayah anda",
     "required_company_name": "Sila masukkan nama syarikat",
     "required_project_name": "Sila masukkan nama projek",
     "required_project_manager": "Sila masukkan nama ketua projek",
-    "required_contact": "Sila masukkan maklumat perhubungan",
-    "required_email": "Sila masukkan alamat emel",
-    "required_registration_pdf": "Sila muat naik dokumen sokongan (PDF)",
-    "registration_pdf_tip": "Sila muat turun borang pendaftaran, isi maklumat, cop rasmi syarikat, dan muat naik salinan imbasan dalam format PDF.",
-    "file_type": "Hanya format .pdf disokong, dengan saiz maksimum 10MB"
+    "required_member_name_index": "Sila masukkan nama ahli pasukan 1",
+    "required_member_country": "Sila pilih kewarganegaraan ahli pasukan 1",
+    "required_contact": "Sila masukkan nombor telefon",
+    "required_email": "Sila masukkan alamat e-mel",
+    "required_registration_pdf": "Sila muat naik bahan sokongan (PDF)",
+    "registration_pdf_tip": "Sila muat turun borang pendaftaran, lengkapkan dan dapatkan cop rasmi daripada organisasi anda. Bagi pasukan rentas organisasi, hanya organisasi ketua pasukan perlu menyemak dan mengecop. Muat naik salinan imbasan dalam format PDF.",
+    "file_type": "Hanya format .pdf disokong, dan saiz tidak melebihi 10MB"
   },
   "formInstitution": {
     "base_info": "Maklumat Asas",
@@ -117,7 +122,7 @@
     "required_contact": "Sila masukkan nombor telefon",
     "required_registration_pdf": "Sila muat naik dokumen sokongan (PDF)",
     "file_type": "Hanya format .pdf disokong, dengan saiz maksimum 10MB",
-    "registration_pdf_tip": "Salinan kad pelajar atau sijil pengesahan dari sistem pendidikan tinggi, gabungkan semua dokumen ahli pasukan ke dalam satu fail PDF"
+    "registration_pdf_tip": "Sila muat turun borang pendaftaran, lengkapkan maklumat, dan dapatkan cop rasmi daripada institusi atau fakulti tempat ketua pasukan belajar. Sertakan juga salinan imbasan kad pelajar atau pengesahan pendaftaran daripada sistem rasmi (CHSI). Gabungkan semua dokumen ahli pasukan ke dalam satu fail PDF dan muat naik."
   },
   "common": {
     "lang_zh": "中文",
