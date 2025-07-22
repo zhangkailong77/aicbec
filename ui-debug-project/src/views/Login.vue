@@ -24,14 +24,14 @@
     <!-- 直接点击下载 -->
     <div class="top-buttons-container">
       <!-- 您原有的下载按钮 -->
-      <a
+      <!-- <a
         href="https://cbec2025.oss-cn-beijing.aliyuncs.com/2025面向东盟AI+跨境电商创新应用大赛参赛手册.pdf"
         download="AI+跨境电商创新应用大赛规则附件.rar"
         class="outline-btn"
       >
         <span>{{ t('home.downloda_race_rules') }}</span>
-      </a>
-      
+      </a> -->
+
       <!-- 新增的“联系我们”按钮，点击后调用我们刚创建的方法 -->
       <button class="outline-btn" @click="showContactInfo">
         <span>{{ t('home.lianxifangshi') }}</span>
@@ -307,8 +307,9 @@
                 </div>
                 <div class="info-item">
                   <p class="zh-text">全国电子商务职业教育教学指导委员会</p>
-                  <p class="en-text">National E-Commerce  Vocational Education Teaching Instruction Committee</p>
-
+                  <p class="en-text">
+                    National E-Commerce Vocational Education Teaching Instruction Committee
+                  </p>
                 </div>
               </div>
             </div>
@@ -596,11 +597,10 @@ import LanguageSwitcher from '../components/LanguageSwitcher.vue'
 import qrCodeDachuang from '@/assets/社会赛道二维码.png'
 import qrCodeCompetition from '@/assets/院校赛道二维码.png'
 
-import axios from 'axios';
-
+import axios from 'axios'
 
 const { t } = useI18n()
-const isRegistrationActive = ref(true); // 或者根据您的竞赛日期逻辑来计算
+const isRegistrationActive = ref(true) // 或者根据您的竞赛日期逻辑来计算
 
 // 创建包含所有金融机构信息的数组
 const investorPartners = ref([
@@ -677,7 +677,7 @@ const investorPartners = ref([
     id: 14,
     name: '青蓝投资',
     logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/青蓝投资.png',
-  }
+  },
 ])
 
 // --- START: 新增的三个 Logo 链接卡片数据 (混合版) ---
@@ -1007,7 +1007,6 @@ const showCompetitionRules = () => {
   openNewsDetail(competitionRulesContent.value)
 }
 
-
 const contactInfoContent = ref({
   title: '联系方式 / Contact Us',
   fullContent: `
@@ -1055,16 +1054,15 @@ const contactInfoContent = ref({
       </div>
     </div>
   `,
-});
+})
 
 // 2. 创建一个新方法来显示联系方式弹窗
 const showContactInfo = () => {
   // 复用您项目中已有的 openNewsDetail 方法，传入新的内容对象
-  openNewsDetail(contactInfoContent.value);
-};
+  openNewsDetail(contactInfoContent.value)
+}
 
 // END: 新增代码结束
-
 
 // const newsList = ref([
 //   {
@@ -1080,41 +1078,41 @@ const showContactInfo = () => {
 // --- START: 请用此代码块替换您写死的 newsList ---
 
 // 1. 将 newsList 初始化为空数组，等待网络请求填充
-const newsList = ref([]);
+const newsList = ref([])
 
 // 2. 添加一个加载状态，用于在数据返回前显示提示
-const isLoadingNews = ref(true);
+const isLoadingNews = ref(true)
 
 // 3. 创建一个异步函数，从您的 OSS 链接获取数据
 const fetchNewsList = async () => {
   // ‼️ 请务必将这里的 URL 替换为您自己真实的 OSS 文件链接
-  const newsUrl = 'https://cbec2025.oss-cn-beijing.aliyuncs.com/news.json';
+  const newsUrl = 'https://cbec2025.oss-cn-beijing.aliyuncs.com/news.json'
 
   try {
-    const response = await axios.get(newsUrl);
-    
+    const response = await axios.get(newsUrl)
+
     // 检查返回的数据是否是我们期望的数组格式
     if (response.data && Array.isArray(response.data)) {
-      newsList.value = response.data;
+      newsList.value = response.data
     } else {
       // 如果格式不正确，进行错误处理
-      console.error('从 OSS 获取的新闻数据格式不正确:', response.data);
-      newsList.value = [{ id: -1, title: '新闻数据加载异常', date: '' }];
+      console.error('从 OSS 获取的新闻数据格式不正确:', response.data)
+      newsList.value = [{ id: -1, title: '新闻数据加载异常', date: '' }]
     }
   } catch (error) {
     // 如果网络请求失败 (例如 CORS 问题或链接错误)
-    console.error('从 OSS 获取新闻列表失败:', error);
-    newsList.value = [{ id: -1, title: '网络错误，请稍后重试', date: '' }];
+    console.error('从 OSS 获取新闻列表失败:', error)
+    newsList.value = [{ id: -1, title: '网络错误，请稍后重试', date: '' }]
   } finally {
     // 无论成功与否，都结束加载状态
-    isLoadingNews.value = false;
+    isLoadingNews.value = false
   }
-};
+}
 
 // 4. 使用 onMounted 生命周期钩子，在组件加载后自动执行数据获取函数
 onMounted(() => {
-  fetchNewsList();
-});
+  fetchNewsList()
+})
 
 // --- END: 动态获取新闻的逻辑结束 ---
 
@@ -1153,25 +1151,25 @@ const isInRacePeriod = computed(() => now.value >= startTime && now.value <= end
 const tooltipText = computed(() => {
   // 修改后的 formatDate 函数，使用 24 小时制
   const formatDate = (date) => {
-    const year = date.getFullYear();
+    const year = date.getFullYear()
     // 使用 padStart(2, '0') 确保月份和日期是两位数 (例如 07, 09)
-    const month = (date.getMonth() + 1).toString().padStart(2, '0');
-    const day = date.getDate().toString().padStart(2, '0');
-    
+    const month = (date.getMonth() + 1).toString().padStart(2, '0')
+    const day = date.getDate().toString().padStart(2, '0')
+
     // getHours() 本身就是 24 小时制 (0-23)，直接使用
     // 同时使用 padStart 确保小时也是两位数 (例如 09:05)
-    const hours = date.getHours().toString().padStart(2, '0');
-    const minutes = date.getMinutes().toString().padStart(2, '0');
+    const hours = date.getHours().toString().padStart(2, '0')
+    const minutes = date.getMinutes().toString().padStart(2, '0')
 
     // 拼接成 "年-月-日 小时:分钟" 的 24 小时制格式
-    return `${year}-${month}-${day} ${hours}:${minutes}`;
-  };
+    return `${year}-${month}-${day} ${hours}:${minutes}`
+  }
 
-  const startStr = formatDate(startTime);
-  const endStr = formatDate(endTime);
+  const startStr = formatDate(startTime)
+  const endStr = formatDate(endTime)
 
-  return t('home.start_tooltip', { start: startStr, end: endStr });
-});
+  return t('home.start_tooltip', { start: startStr, end: endStr })
+})
 
 const practiceTooltip = computed(() => t('home.practice_tooltip'))
 
@@ -1470,7 +1468,6 @@ const newsItems = [
         <p><strong>院校赛道</strong>设置：</p >
         <ul>
             <li>最佳AI原创开发奖、最佳视觉设计奖、最佳媒体营销奖 各1名，颁发获奖证书、奖牌及奖金。</li>
-            <li>最佳指导教师奖、优秀组织奖、跨境组织奖，颁发获奖证书、奖牌。</li>
         </ul>
         <p><strong>社会赛道</strong>设置：</p >
         <ul>
@@ -1550,7 +1547,6 @@ const handleCountrySelect = (country) => {
 </script>
 
 <style lang="scss" scoped>
-
 /* --- START: 为新闻弹窗内文章样式新增的代码 --- */
 
 /* 我们从您弹窗的主体 .news-modal-body 开始，确保 :deep() 生效 */
@@ -1624,7 +1620,7 @@ const handleCountrySelect = (country) => {
 /* 为 <figcaption> (图片说明) 设置样式 */
 .news-modal-body :deep(.news-image-caption) {
   margin-top: 8px; /* 与上方的图片拉开一点距离 */
-  // text-align: center; 
+  // text-align: center;
   font-size: 13px; /* 字体比正文小 */
   color: #888; /* 使用灰色文字，不抢眼 */
   line-height: 1.6; /* 设置合适的行高 */
@@ -1635,7 +1631,7 @@ const handleCountrySelect = (country) => {
 .card-item-wrapper {
   display: flex;
   flex-direction: column; /* 垂直排列 */
-  align-items: center;    /* 水平居中 */
+  align-items: center; /* 水平居中 */
 }
 
 .card-name {
@@ -1938,17 +1934,17 @@ const handleCountrySelect = (country) => {
 */
 .news-modal-body :deep(.contact-item .en-text) {
   font-size: 0.875rem; /* 字体比中文小一点 */
-  color: #6c757d;    /* 颜色更浅一些（灰色） */
-  margin-top: 4px;    /* 与上方的中文文本拉开一点点间距 */
+  color: #6c757d; /* 颜色更浅一些（灰色） */
+  margin-top: 4px; /* 与上方的中文文本拉开一点点间距 */
 }
 
 .news-modal-body :deep(.contact-item a) {
-    color: #1976d2;
-    text-decoration: none;
+  color: #1976d2;
+  text-decoration: none;
 }
 
 .news-modal-body :deep(.contact-item a:hover) {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
 .news-modal-body :deep(.contact-group) {
@@ -2412,7 +2408,7 @@ const handleCountrySelect = (country) => {
     - infinite: 无限循环播放
   */
   animation: glow 2.5s ease-in-out infinite;
-  
+
   /* 
     因为动画会持续改变 box-shadow，
     所以这里的 transition 不再是必需的了。
@@ -2424,18 +2420,15 @@ const handleCountrySelect = (country) => {
   0% {
     /* 动画开始时，光晕比较收敛 */
     /* 将颜色替换为 rgba(201, 8, 88, ...) 和 rgba(162, 43, 209, ...) */
-    box-shadow: 0 0 8px rgba(201, 8, 88, 0.5),
-                0 0 12px rgba(162, 43, 209, 0.4);
+    box-shadow: 0 0 8px rgba(201, 8, 88, 0.5), 0 0 12px rgba(162, 43, 209, 0.4);
   }
   50% {
     /* 动画进行到一半时，光晕扩散到最大 */
-    box-shadow: 0 0 20px rgba(201, 8, 88, 0.8),
-                0 0 30px rgba(162, 43, 209, 0.6);
+    box-shadow: 0 0 20px rgba(201, 8, 88, 0.8), 0 0 30px rgba(162, 43, 209, 0.6);
   }
   100% {
     /* 动画结束时，光晕恢复到初始状态 */
-    box-shadow: 0 0 8px rgba(201, 8, 88, 0.5),
-                0 0 12px rgba(162, 43, 209, 0.4);
+    box-shadow: 0 0 8px rgba(201, 8, 88, 0.5), 0 0 12px rgba(162, 43, 209, 0.4);
   }
 }
 /* END: 光晕动画结束 */
@@ -2453,7 +2446,7 @@ const handleCountrySelect = (country) => {
   background: linear-gradient(135deg, #d41ea7 0%, #6f42c1 100%);
 
   /* 2. 将背景的渲染区域裁剪成文字的形状 */
-  -webkit-background-clip: text;  /* 兼容 WebKit 内核的浏览器 (如 Chrome, Safari) */
+  -webkit-background-clip: text; /* 兼容 WebKit 内核的浏览器 (如 Chrome, Safari) */
   background-clip: text;
 
   /* 3. 将文字颜色设置为透明，这样背景的渐变色才能透过文字显示出来 */
@@ -3168,20 +3161,20 @@ const handleCountrySelect = (country) => {
      * 防止它与下面的按钮重叠。
      * 您可以调整这个值，确保它看起来舒适。
      */
-    margin-bottom: 1.5rem; 
+    margin-bottom: 1.5rem;
   }
 
   .action-buttons > * + * {
-    margin-left: 0;      /* 关键: 将桌面端的水平外边距重置为0 */
-    margin-top: 1.2rem;  /* 恢复之前用 gap 实现的垂直间距 */
+    margin-left: 0; /* 关键: 将桌面端的水平外边距重置为0 */
+    margin-top: 1.2rem; /* 恢复之前用 gap 实现的垂直间距 */
   }
 
   /* 
     2. 重置“竞赛报名”按钮包裹容器的水平内边距
   */
   .register-button-wrapper {
-    padding-left: 0;   /* 关键: 重置左内边距 */
-    padding-right: 0;  /* 关键: 重置右内边距 */
+    padding-left: 0; /* 关键: 重置左内边距 */
+    padding-right: 0; /* 关键: 重置右内边距 */
   }
 
   /* 2. 在小屏幕上，不再通过 transform 放大按钮，只保留光晕 */
@@ -3196,13 +3189,12 @@ const handleCountrySelect = (country) => {
 
   /* 3. 同样，在悬停时也移除缩放效果 */
   .solid-btn.register-active:hover {
-      transform: none;
-      /* 
+    transform: none;
+    /* 
        * 我们可以保留一个更强的光晕作为悬停反馈，
        * 这在移动设备上虽然不常用，但在桌面浏览器缩窄到此尺寸时依然有效。
       */
-      box-shadow: 0 0 25px rgba(77, 93, 236, 0.9),
-                  0 0 40px rgba(111, 66, 193, 0.7);
+    box-shadow: 0 0 25px rgba(77, 93, 236, 0.9), 0 0 40px rgba(111, 66, 193, 0.7);
   }
 
   .language-switcher-container {
@@ -3314,15 +3306,15 @@ const handleCountrySelect = (country) => {
 
     /* 3. 让容器占满可用宽度，以便内部按钮可以撑开 */
     width: 100%;
-    
+
     /* 4. 给左右两边留出一些边距，避免按钮紧贴屏幕边缘 */
-    padding: 0 1rem; 
+    padding: 0 1rem;
   }
 
   /* 如果按钮本身没有占满宽度，可以额外添加以下规则 */
   /* 通常 outline-btn 样式可能需要调整 */
   .top-buttons-container .outline-btn {
-      width: 100%; /* 让按钮宽度撑满其父容器 */
+    width: 100%; /* 让按钮宽度撑满其父容器 */
   }
 
   /* --- END: 适配结束 --- */

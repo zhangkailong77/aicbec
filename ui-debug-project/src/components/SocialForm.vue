@@ -11,7 +11,10 @@
           <div class="row-label">{{ t('formSocial.company_name') }}</div>
           <div class="row-control">
             <el-form-item prop="companyName" class="inline-form-item">
-              <el-input v-model="form.companyName" :placeholder="t('formSocial.required_company_name')" />
+              <el-input
+                v-model="form.companyName"
+                :placeholder="t('formSocial.required_company_name')"
+              />
             </el-form-item>
           </div>
         </div>
@@ -19,7 +22,10 @@
           <div class="row-label">{{ t('formSocial.project_name') }}</div>
           <div class="row-control">
             <el-form-item prop="projectName" class="inline-form-item">
-              <el-input v-model="form.projectName" :placeholder="t('formSocial.required_project_name')" />
+              <el-input
+                v-model="form.projectName"
+                :placeholder="t('formSocial.required_project_name')"
+              />
             </el-form-item>
           </div>
         </div>
@@ -34,7 +40,12 @@
           <div class="row-label">{{ t('formSocial.country') }}</div>
           <div class="row-control">
             <el-form-item prop="country" class="inline-form-item">
-              <el-select-v2 v-model="form.country" :options="countryOptions" placeholder="请选择国家/地区" filterable />
+              <el-select-v2
+                v-model="form.country"
+                :options="countryOptions"
+                placeholder="请选择国家/地区"
+                filterable
+              />
             </el-form-item>
           </div>
         </div>
@@ -42,7 +53,10 @@
           <div class="row-label">{{ t('formSocial.project_manager') }}</div>
           <div class="row-control">
             <el-form-item prop="leaderName" class="inline-form-item">
-              <el-input v-model="form.leaderName" :placeholder="t('formSocial.required_project_manager')" />
+              <el-input
+                v-model="form.leaderName"
+                :placeholder="t('formSocial.required_project_manager')"
+              />
             </el-form-item>
           </div>
         </div>
@@ -51,7 +65,9 @@
           <div class="row-control">
             <el-form-item prop="contact" class="inline-form-item">
               <el-input v-model="form.contact" :placeholder="t('formSocial.required_contact')">
-                <template #prepend><span>{{ selectedCountryDialCode }}</span></template>
+                <template #prepend
+                  ><span>{{ selectedCountryDialCode }}</span></template
+                >
               </el-input>
             </el-form-item>
           </div>
@@ -72,7 +88,7 @@
       </div>
       <div class="form-content">
         <!-- 表头，与院校赛道样式一致 -->
-        <div class="form-row" style="background-color: #f8f9fa;">
+        <div class="form-row" style="background-color: #f8f9fa">
           <div class="row-label"></div>
           <div class="row-control multi-col-row">
             <div class="col-header">{{ t('formInstitution.member_name') }}</div>
@@ -88,11 +104,25 @@
               <span v-else></span>
             </div>
             <div class="row-control multi-col-row">
-              <el-form-item :prop="'members.' + index + '.name'" :rules="rules.memberName" class="inline-form-item col">
+              <el-form-item
+                :prop="'members.' + index + '.name'"
+                :rules="rules.memberName"
+                class="inline-form-item col"
+              >
                 <el-input v-model="member.name" :placeholder="t('formInstitution.member_name')" />
               </el-form-item>
-              <el-form-item :prop="'members.' + index + '.nationality'" :rules="rules.memberNationality" class="inline-form-item col">
-                <el-select-v2 v-model="member.nationality" :options="countryOptions" :placeholder="t('formInstitution.member_country')" filterable clearable />
+              <el-form-item
+                :prop="'members.' + index + '.nationality'"
+                :rules="rules.memberNationality"
+                class="inline-form-item col"
+              >
+                <el-select-v2
+                  v-model="member.nationality"
+                  :options="countryOptions"
+                  :placeholder="t('formInstitution.member_country')"
+                  filterable
+                  clearable
+                />
               </el-form-item>
             </div>
           </div>
@@ -100,22 +130,22 @@
       </div>
 
       <div class="form-content">
-          <div class="form-row">
-              <div class="row-label">{{ t('formSocial.cansai_template') }}</div>
-              <div class="row-control">
-                <a
-                href="https://cbec2025.oss-cn-beijing.aliyuncs.com/社会赛道参赛报名表.xlsx"
-                download
-                target="_blank"
-                rel="noopener noreferrer"
-                style="color: #409eff; text-decoration: underline; font-size: 16px"
-              >
-                {{ t('formSocial.download_template') }}
-              </a>
-              </div>
+        <div class="form-row">
+          <div class="row-label">{{ t('formSocial.cansai_template') }}</div>
+          <div class="row-control">
+            <a
+              href="https://cbec2025.oss-cn-beijing.aliyuncs.com/社会赛道参赛报名表.xlsx"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color: #409eff; text-decoration: underline; font-size: 16px"
+            >
+              {{ t('formSocial.download_template') }}
+            </a>
           </div>
+        </div>
       </div>
-      
+
       <div class="form-row file-row-restyle">
         <div class="row-label">{{ t('formSocial.registration_pdf') }}</div>
         <div class="row-control">
@@ -240,8 +270,10 @@ const form = reactive({
   email: '',
   registrationPdfPath: '',
   registrationPdfName: '',
-  members: Array(4).fill(null).map(() => ({ name: '', nationality: '' })), // 队员信息，与院校赛道结构一致
-});
+  members: Array(4)
+    .fill(null)
+    .map(() => ({ name: '', nationality: '' })), // 队员信息，与院校赛道结构一致
+})
 
 const selectedCountryDialCode = computed(() => {
   const selected = countryOptions.value.find((c) => c.value === form.country)
@@ -330,44 +362,93 @@ const removeFile = (type) => {
 }
 
 const rules = reactive({
-  companyName: [{ required: true, message: t('formSocial.required_company_name'), trigger: 'blur' }],
-  projectName: [{ required: true, message: t('formSocial.required_project_name'), trigger: 'blur' }],
+  companyName: [
+    { required: true, message: t('formSocial.required_company_name'), trigger: 'blur' },
+  ],
+  projectName: [
+    { required: true, message: t('formSocial.required_project_name'), trigger: 'blur' },
+  ],
   country: [{ required: true, message: '请选择国家/地区', trigger: 'change' }],
-  leaderName: [{ required: true, message: t('formSocial.required_project_manager'), trigger: 'blur' }],
+  leaderName: [
+    { required: true, message: t('formSocial.required_project_manager'), trigger: 'blur' },
+  ],
   contact: [{ required: true, message: t('formSocial.required_contact'), trigger: 'blur' }],
   email: [
     { required: true, message: t('formSocial.required_email'), trigger: 'blur' },
-    { type: 'email', message: t('formInstitution.required_right_email'), trigger: ['blur', 'change'] },
+    {
+      type: 'email',
+      message: t('formInstitution.required_right_email'),
+      trigger: ['blur', 'change'],
+    },
   ],
   // 队员1姓名为必填（动态校验）
-  memberName: [{ validator: (rule, value, callback) => {
-      const index = parseInt(rule.field.split('.')[1]);
-      if (index === 0 && !value) {
-        callback(new Error(t('formSocial.required_member_name_index')));
-      } else {
-        callback();
-      }
-    }, trigger: 'blur' }],
-  // 队员1国籍为必填（动态校验）
-  memberNationality: [{ validator: (rule, value, callback) => {
-      const index = parseInt(rule.field.split('.')[1]);
-      if (index === 0 && !value) {
-        callback(new Error(t('formSocial.required_member_country')));
-      } else {
-        callback();
-      }
-    }, trigger: 'change' }],
-  registrationPdf: [
-    { required: true, validator: (rule, value, callback) =>
-        form.registrationPdfPath ? callback() : callback(new Error(t('formInstitution.required_registration_pdf'))),
-      trigger: 'change' },
+  memberName: [
+    {
+      validator: (rule, value, callback) => {
+        const index = parseInt(rule.field.split('.')[1])
+        if (index === 0 && !value) {
+          callback(new Error(t('formSocial.required_member_name_index')))
+        } else {
+          callback()
+        }
+      },
+      trigger: 'blur',
+    },
   ],
-});
+  // 队员1国籍为必填（动态校验）
+  memberNationality: [
+    {
+      validator: (rule, value, callback) => {
+        const index = parseInt(rule.field.split('.')[1])
+        if (index === 0 && !value) {
+          callback(new Error(t('formSocial.required_member_country')))
+        } else {
+          callback()
+        }
+      },
+      trigger: 'change',
+    },
+  ],
+  registrationPdf: [
+    {
+      required: true,
+      validator: (rule, value, callback) =>
+        form.registrationPdfPath
+          ? callback()
+          : callback(new Error(t('formInstitution.required_registration_pdf'))),
+      trigger: 'change',
+    },
+  ],
+})
 
 const onFormSubmit = () => {
   formRef.value.validate((valid) => {
     if (valid) {
-      confirmDialogVisible.value = true
+      try {
+        // 方法1: 使用 scrollIntoView 滚动到 html 元素
+        const htmlElement = document.documentElement
+        htmlElement.scrollIntoView({ behavior: 'smooth', block: 'start' })
+
+        // 方法2: 备用方案 - 直接设置 scrollTop
+        setTimeout(() => {
+          document.documentElement.scrollTop = 0
+          document.body.scrollTop = 0
+        }, 100)
+
+        // 方法3: 如果上面都不行，使用 window.scrollTo
+        setTimeout(() => {
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }, 200)
+      } catch (error) {
+        console.error('Scroll error:', error)
+        // 最后的备用方案
+        window.scrollTo(0, 0)
+      }
+
+      setTimeout(() => {
+        // 显示确认弹窗
+        confirmDialogVisible.value = true
+      }, 500)
     } else {
       ElMessage.error(t('register.required_form_notice'))
     }
@@ -375,7 +456,7 @@ const onFormSubmit = () => {
 }
 
 const confirmSubmit = async () => {
-  submitting.value = true;
+  submitting.value = true
   try {
     const data = {
       companyName: form.companyName,
@@ -385,24 +466,24 @@ const confirmSubmit = async () => {
       email: form.email,
       country: form.country,
       certificateUrl: form.registrationPdfPath,
-      teamMembers: form.members
-        .filter(m => m.name && m.nationality)
-        .map(m => ({ name: m.name, nationality: m.nationality })),
-    };
-    await createSocialTeam(data);
-    resetForm();
-    confirmDialogVisible.value = false;
-    ElMessage.success(t('register.submit_success'));
+      members: form.members
+        .filter((m) => m.name && m.nationality)
+        .map((m) => ({ name: m.name, country: m.nationality })),
+    }
+    await createSocialTeam(data)
+    resetForm()
+    confirmDialogVisible.value = false
+    ElMessage.success(t('register.submit_success'))
   } catch (error) {
-    console.error('Submit error:', error);
-    ElMessage.error(t('register.submit_fail'));
+    console.error('Submit error:', error)
+    ElMessage.error(t('register.submit_fail'))
   } finally {
-    submitting.value = false;
+    submitting.value = false
   }
-};
+}
 
 const resetForm = () => {
-  formRef.value.resetFields();
+  formRef.value.resetFields()
   Object.assign(form, {
     companyName: '',
     projectName: '',
@@ -412,10 +493,12 @@ const resetForm = () => {
     email: '',
     registrationPdfPath: '',
     registrationPdfName: '',
-    members: Array(4).fill(null).map(() => ({ name: '', nationality: '' })),
-  });
-  if (pdfFileInput.value) pdfFileInput.value.value = '';
-};
+    members: Array(4)
+      .fill(null)
+      .map(() => ({ name: '', nationality: '' })),
+  })
+  if (pdfFileInput.value) pdfFileInput.value.value = ''
+}
 </script>
 
 <style scoped lang="scss">
