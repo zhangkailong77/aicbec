@@ -28,7 +28,9 @@
         <img width="32" height="32" src="@/assets/imgs/contestant/ss_icon.png" />
         <div class="pl-10px">{{ schedules.name }}</div>
         <el-button type="primary" link @click="downloadPracticeMaterial">
-          <el-icon class="mr-5px"><Download /></el-icon>
+          <el-icon class="mr-5px">
+            <Download />
+          </el-icon>
           下载正式竞赛资料包
         </el-button>
       </div>
@@ -142,6 +144,7 @@ import {
   create as createWorks,
 } from "@/api/race/works/index";
 import { uploadImgs } from "@/api/B2B/attestation/index";
+import { uploadSchoolAttachment } from "@/api/system/apply/index";
 import {
   page as pagePlatformScore,
   PageFace as PlatformScorePageFace,
@@ -150,6 +153,7 @@ import {
   create as createPlatformScore,
   updateStatus,
 } from "@/api/race/platformScore/index";
+import { getUserProfile } from "@/api/system/user/profile";
 
 import b2bImg from "@/assets/imgs/contestant/competition_img4.png";
 import expressImg from "@/assets/imgs/contestant/competition_img3.png";
@@ -171,6 +175,7 @@ import ai_video_1 from '@/assets/imgs/contestant/ai_video_1.png'
 import { ref } from "vue";
 import { ElMessage, UploadProps, ElLoading } from "element-plus";
 import { sellerInfoGet } from "@/api/B2B/attestation/index";
+
 const submitted = ref(false);
 const scheduleOver = ref(true);
 
@@ -185,7 +190,7 @@ const isButtonDisabled = ref(false);
 
 // 下载竞赛练习资料包
 const downloadPracticeMaterial = () => {
-  const downloadUrl = 'https://cbec2025.oss-cn-beijing.aliyuncs.com/AI+跨境电商”创新应用大赛资料包.rar'; 
+  const downloadUrl = 'https://cbec2025.oss-cn-beijing.aliyuncs.com/AI+跨境电商”创新应用大赛资料包.rar';
   if (downloadUrl) {
     window.open(downloadUrl, '_blank');
   } else {
@@ -255,7 +260,7 @@ const competitionList_type2 = ref([
     id: 6,
     name: "请上传产品demo演示视频(可选)",
     img: ai_video_1,
-    tag: "not",
+    tag: "",
     type: 1,
     fileType: ".mp4",
     btnText: "",
@@ -304,6 +309,28 @@ const competitionList_type3 = ref([
     progress: 0,
     loading: false,
   },
+  {
+    id: 7,
+    name: "团队形象照(可选)",
+    img: '',
+    tag: "",
+    type: 2,
+    fileType: ".png",
+    btnText: "上传图片",
+    progress: 0,
+    loading: false,
+  },
+  {
+    id: 8,
+    name: "团队承诺书",
+    img: '',
+    tag: "not",
+    type: 2,
+    fileType: ".pdf",
+    btnText: "上传材料",
+    progress: 0,
+    loading: false,
+  },
 ]);
 
 
@@ -341,7 +368,7 @@ const countDown = () => {
 const submit = () => {
   let flag = true;
   competitionListShow.value.forEach((item) => {
-    if (item.tag === "not" && item.id !== 6) {
+    if (item.tag === "not") {
       flag = false;
     }
   });
@@ -495,7 +522,7 @@ const handleChangeUpdate: UploadProps["onChange"] = async (uploadFile, item: any
     ElMessage.error("文件大小不能超过50M");
     return;
   }
-  // 限制文件格式为PDF
+  // 限制文件格式
   const fileType = uploadFile.raw?.type;
   if (fileType !== item.fileType) {
     ElMessage.error("仅支持" + item.fileType + "格式的文件");
@@ -525,19 +552,30 @@ const handleChangeUpdate: UploadProps["onChange"] = async (uploadFile, item: any
         // 实际上传进度回调，这里用模拟进度条处理
       }
     );
-    // const res = {
-    //   data: "https://www.baidu.com"
-    // }
     clearInterval(interval); // 上传完成后清除定时器
     item.progress = 100;
-    await uploadWorks({
-      id: item.worksId,
-      type: item.type,
-      name: fName,
-      teamId: Number(pageFace.teamId),
-      scheduleId: Number(pageFace.scheduleId),
-      url: res.data,
-    });
+    if (item.type === 2) {
+      if (item.id === 7) {
+        await uploadSchoolAttachment({
+          leadPhone: leadPhone.value,
+          teamPhoto: res.data,
+        });
+      } else if (item.id === 8) {
+        await uploadSchoolAttachment({
+          leadPhone: leadPhone.value,
+          teamCommitment: res.data,
+        });
+      }
+    } else {
+      await uploadWorks({
+        id: item.worksId,
+        type: item.type,
+        name: fName,
+        teamId: Number(pageFace.teamId),
+        scheduleId: Number(pageFace.scheduleId),
+        url: res.data,
+      });
+    }
     getTeamInfo();
     item.progress = 100;
     setTimeout(() => {
@@ -654,7 +692,7 @@ const navToUpdate = async (item) => {
 
   let data = await sellerInfoGet();
   if (data.list.length > 0 && item?.url == "/shopeeLogin") {
-    return "/shopee" 
+    return "/shopee"
   }
   return item?.url && router.push(item?.url);
 };
@@ -662,10 +700,13 @@ const navToUpdate = async (item) => {
 // function randomNum(min: number, max: number) {
 //   return Math.floor(Math.random() * (max - min + 1) + min)
 // }
-
+const leadPhone = ref('');
 onMounted(() => {
   getTeamInfo();
-
+  getUserProfile().then((res) => {
+    console.log(res);
+    leadPhone.value = res.mobile;
+  });
 });
 </script>
 

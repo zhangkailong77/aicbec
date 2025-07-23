@@ -43,8 +43,8 @@ v-model="loginForm.phone" :placeholder="currentTranslations.phonePlaceholder" si
         <el-form-item>
           <el-input
 v-model="loginForm.password" type="password" show-password
-            :placeholder="currentTranslations.passwordPlaceholder" size="large" :prefix-icon="Lock" @focus="handleInputFocus"
-            @blur="handleInputBlur" />
+            :placeholder="currentTranslations.passwordPlaceholder" size="large" :prefix-icon="Lock"
+            @focus="handleInputFocus" @blur="handleInputBlur" />
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="submitLogin" class="submit-btn" :loading="loginLoading">
@@ -173,7 +173,9 @@ const handleInputBlur = () => {
 
 const goBack = () => {
   // 返回逻辑，可以根据需要调整
-  window.history.back()
+  // window.history.back()
+  const redirectUrl = 'https://aicbec.cn'
+  window.location.href = redirectUrl
 }
 
 // 记住我

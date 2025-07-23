@@ -44,6 +44,8 @@ export interface getSchoolContestVO {
   teacherCollege2: string //指导老师2学院
   teacherOffice2: string //指导老师2职务
   certificateUrl: string //佐证材料链接
+  teamPhoto: string //团队形象照
+  teamCommitment: string //团队承诺书
   updateTime: string //申请时间
   status: number //0未审核，1审核通过，2拒绝
 }
@@ -96,4 +98,9 @@ export const reviewSchoolContest = async (data: any) => {
 // 删除院校赛道队伍报名信息
 export const deleteSchoolContest = async (id: number) => {
   return await request.delete({ url: `/race/tracks/school/delete?id=${id}` })
+}
+
+// 上传院校赛道附件资料
+export const uploadSchoolAttachment = async (data: any) => {
+  return await request.post({ url: '/race/tracks/school/attachment', data })
 }

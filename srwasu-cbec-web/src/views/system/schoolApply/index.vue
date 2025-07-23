@@ -72,6 +72,32 @@ v-model="dateRange" type="datetimerange" range-separator="至" start-placeholder
       <el-table-column align="center" label="队长姓名" prop="leaderName" />
       <el-table-column align="center" label="队长联系方式" prop="leaderPhone" />
       <el-table-column align="center" label="队长邮箱" prop="leaderEmail" />
+      <el-table-column align="center" label="团队形象照">
+        <template #default="{ row }">
+          <el-image
+            v-if="row.teamPhoto"
+            :src="row.teamPhoto"
+            :preview-src-list="[row.teamPhoto]"
+            fit="cover"
+            style="width: 60px; height: 60px; border-radius: 4px; cursor: pointer;"
+            preview-teleported
+          />
+          <span v-else class="text-gray-400">暂无</span>
+        </template>
+      </el-table-column>
+      <el-table-column align="center" label="团队承诺书">
+        <template #default="{ row }">
+          <el-button
+            v-if="row.teamCommitment"
+            type="primary"
+            link
+            @click="downloadFile(row.teamCommitment)"
+          >
+            下载
+          </el-button>
+          <span v-else class="text-gray-400">暂无</span>
+        </template>
+      </el-table-column>
       <el-table-column align="center" label="佐证材料（PDF）">
         <template #default="{ row }">
           <el-button
@@ -280,6 +306,33 @@ v-model:limit="queryParams.pageSize" v-model:page="queryParams.pageNo" :total="t
 
       <!-- 佐证材料 -->
       <el-divider content-position="left">佐证材料</el-divider>
+      <el-row :gutter="20">
+        <el-col :span="12">
+          <el-form-item label="团队形象照">
+            <el-image
+              v-if="detailForm.teamPhoto"
+              :src="detailForm.teamPhoto"
+              :preview-src-list="[detailForm.teamPhoto]"
+              fit="cover"
+              style="width: 120px; height: 120px; border-radius: 8px; cursor: pointer;"
+              preview-teleported
+            />
+            <span v-else class="text-gray-400">暂无</span>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="团队承诺书">
+            <el-button
+              v-if="detailForm.teamCommitment"
+              type="success"
+              @click="downloadFile(detailForm.teamCommitment)"
+            >
+              下载
+            </el-button>
+            <span v-else class="text-gray-400">暂无</span>
+          </el-form-item>
+        </el-col>
+      </el-row>
       <el-form-item label="佐证材料（PDF）">
         <el-button
 v-if="detailForm.certificateUrl" type="success"
@@ -378,6 +431,8 @@ const detailForm = reactive<getSchoolContestVO>({
   teacherCollege2: '', //指导老师2学院
   teacherOffice2: '', //指导老师2职务
   certificateUrl: '', //佐证材料链接
+  teamPhoto: '', //团队形象照
+  teamCommitment: '', //团队承诺书
   updateTime: '', //申请时间
   status: 0 //0未审核，1审核通过，2拒绝
 })
