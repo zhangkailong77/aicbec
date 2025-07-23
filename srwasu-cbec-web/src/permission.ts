@@ -74,7 +74,7 @@ router.beforeEach(async (to, from, next) => {
                 break
               }
               if (roles[i] === 'pingwei') {
-                next('/judges/index')
+                next('/judges/competition')
                 break
               }
               if (roles[i] === 'super_admin' || roles[i] === 'admin') {

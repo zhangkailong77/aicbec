@@ -267,6 +267,17 @@ const competitionList_type2 = ref([
     progress: 0,
     loading: false,
   },
+  {
+    id: 9,
+    name: "团队承诺书",
+    img: '',
+    tag: "not",
+    type: 2,
+    fileType: ".pdf",
+    btnText: "上传材料",
+    progress: 0,
+    loading: false,
+  },
 ]);
 
 const competitionList_type3 = ref([
@@ -288,7 +299,7 @@ const competitionList_type3 = ref([
   },
   {
     id: 5,
-    name: "AI视觉设计",
+    name: "AI跨境视觉设计",
     img: ai_pdf,
     tag: "not",
     type: 0,
@@ -300,7 +311,7 @@ const competitionList_type3 = ref([
   },
   {
     id: 6,
-    name: "AI短视频合成",
+    name: "AI跨境短视频合成",
     img: ai_video,
     tag: "not",
     type: 1,
@@ -522,9 +533,10 @@ const handleChangeUpdate: UploadProps["onChange"] = async (uploadFile, item: any
     ElMessage.error("文件大小不能超过50M");
     return;
   }
-  // 限制文件格式
-  const fileType = uploadFile.raw?.type;
-  if (fileType !== item.fileType) {
+  // 限制文件格式为PDF
+  const fileName = uploadFile.name || "";
+  const fileExtension = fileName.substring(fileName.lastIndexOf('.')).toLowerCase();
+  if (fileExtension !== item.fileType.toLowerCase()) {
     ElMessage.error("仅支持" + item.fileType + "格式的文件");
     return;
   }
@@ -555,12 +567,19 @@ const handleChangeUpdate: UploadProps["onChange"] = async (uploadFile, item: any
     clearInterval(interval); // 上传完成后清除定时器
     item.progress = 100;
     if (item.type === 2) {
+      console.log(item.id);
       if (item.id === 7) {
         await uploadSchoolAttachment({
           leadPhone: leadPhone.value,
           teamPhoto: res.data,
         });
       } else if (item.id === 8) {
+        await uploadSchoolAttachment({
+          leadPhone: leadPhone.value,
+          teamCommitment: res.data,
+        });
+      } else if (item.id === 9) {
+        // 替换接口
         await uploadSchoolAttachment({
           leadPhone: leadPhone.value,
           teamCommitment: res.data,

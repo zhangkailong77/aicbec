@@ -33,7 +33,7 @@
         <el-table-column prop="teamName" label="团队名称" />
         <el-table-column prop="name" label="作品名称" />
         <el-table-column prop="grade" label="分数" />
-        <el-table-column prop="comments" label="评语" />
+        <!-- <el-table-column prop="comments" label="评语" /> -->
         <el-table-column fixed="right" label="操作" width="180">
           <template #default="scope">
             <div v-if="!noSchedules">

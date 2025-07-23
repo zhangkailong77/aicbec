@@ -39,7 +39,7 @@
 
     <div class="body">
       <el-row :gutter="20">
-        <el-col :span="16" v-if="!productList || productList.length === 0">
+        <el-col :span="16">
           <div class="page-item works">
             <div class="video-body">
               <video
@@ -54,89 +54,7 @@
             </div>
           </div>
         </el-col>
-        <el-col :span="8" v-if="productList && productList.length > 0">
-          <div class="page-item works">
-            <div class="video-body">
-              <video
-                class="works-video"
-                :src="worksUrl"
-                width="100%"
-                height="100%"
-                controls
-                @contextmenu.prevent="true"
-                controlsList="nodownload"
-              >
-                <!-- <source :src="worksUrl" type="video/mp4" /> -->
-              </video>
-            </div>
-          </div>
-        </el-col>
-        <el-col :span="8" v-if="productList && productList.length > 0">
-          <div class="page-item works scroll">
-            <!-- 循环productList -->
-            <div class="product-item" v-for="(item, index) in productList" :key="index">
-              <div class="mt-10px">
-                <p class="p-small">产品{{ index + 1 }}</p>
-              </div>
-              <div class="mt-10px flex">
-                <div class="img-carousel">
-                  <el-carousel
-                    width="200px"
-                    height="200px"
-                    indicator-position="none"
-                    v-if="item.productImages && item.productImages.length > 0"
-                  >
-                    <el-carousel-item
-                      v-for="(img, index) in item.productImages"
-                      :key="img"
-                    >
-                      <el-image
-                        style="width: 200px; height: 200px"
-                        preview-teleported
-                        :src="img"
-                        :zoom-rate="1.2"
-                        :max-scale="7"
-                        :min-scale="0.2"
-                        :preview-src-list="item.productImages"
-                        :initial-index="index"
-                        fit="cover"
-                      />
-                    </el-carousel-item>
-                  </el-carousel>
-                </div>
-                <div class="pl-20px">
-                  <p class="p-name">{{ item.productName }}</p>
-                  <p class="p-small">分类: {{ item.productCategory }}</p>
-                  <p class="p-small">品牌: {{ item.brand }}</p>
-                  <p class="p-price" v-if="item.minPrice && item.maxPrice">
-                    ${{ item.minPrice }}-{{ item.maxPrice }}
-                  </p>
-                </div>
-              </div>
-              <div
-                v-if="item.specificationJson && item.specificationJson.length"
-                class="mt-20px"
-              >
-                <el-table :data="item.specificationJson[1]" border style="width: 100%">
-                  <el-table-column
-                    v-for="(domain, index) in item.specificationJson[0]"
-                    :key="index"
-                    :prop="domain.key + 'opt'"
-                    :label="domain.value.variationName"
-                  />
-                  <el-table-column label="Retail price" prop="retailPrice" />
-                  <el-table-column label="Quantity" prop="quantity" />
-                  <el-table-column label="Seller SKU" prop="sellerSKU" />
-                </el-table>
-              </div>
-              <div class="description">
-                <p class="p-small">产品详情</p>
-                <div v-html="item.description"></div>
-              </div>
-            </div>
-          </div>
-        </el-col>
-        <el-col :span="8" v-if="['215', '216', '217'].includes(juryId)">
+        <el-col :span="8" >
           <div class="page-item">
             <div class="form-item" v-for="(item, index) in gradeInput" :key="index">
               <div class="flex items-center">
@@ -157,7 +75,7 @@
                 type="textarea"
               />
             </div>
-            <div>
+            <!-- <div>
               <div class="flex items-center">
                 <img
                   width="18"
@@ -175,7 +93,7 @@
                 maxlength="200"
                 show-word-limit
               />
-            </div>
+            </div> -->
           </div>
         </el-col>
       </el-row>
@@ -221,38 +139,27 @@ const comments = ref();
 const grade = ref(0);
 const gradeInput = ref([
   {
-    name: "脚本撰写与执行（30分）",
+    name: "语音合成质量（9分）",
     text:
-      "内容创意（12分）：直播内容是否展现出独特性和新颖性，是否能够吸引观众的注意。主题明确性（10分）：直播的主题是否清晰，是否与产品或品牌紧密相关。吸引力（8分）：直播是否具有吸引并保持观众兴趣的元素，比如故事性、情感连接等。",
-    num: 30,
+      "翻译准确性（3分）：语音是否准确传达中文原意，避免直译、错译或语法错误。语音流畅度（3分）：合成语音是否自然、有节奏，避免生硬或失真。语言习惯（3分）：是否符合目标东盟市场的语言习惯、发音方式、语调。",
+    num: 9,
     tips: "",
   },
   {
-    name: "产品展示与解说能力（30分）",
+    name: "唇形同步效果（7.5分）",
     text:
-      "产品熟悉程度（20分）：选手对产品的了解程度，是否能够准确、详尽地介绍产品特点和优势。表达能力（10分）：信息是否传达清晰，语言表达是否流畅自然。",
-    num: 30,
+      "口型匹配度（3分）：语音与主播口型动作是否一致，避免明显错位。视觉效果自然度（3分）：视频整体唇动与讲话自然、流畅，不生硬。同步工具使用（1.5分）：是否使用AI工具进行唇形同步，并保证精度与逻辑合理。",
+    num: 7.5,
     tips: "",
   },
   {
-    name: "直播表现力（10分）",
+    name: "视频质量与直播技能（13.5分）",
     text:
-      "视频质量（5分）：直播的视听质量，包括画面、声音清晰度及稳定性。表现力（5分）：选手的镜头感、语言魅力和情感表达能力。",
-    num: 10,
+      "内容传达效果（4.5分）：商品展示清晰，直播风格自然，无过度剪辑或特效干扰。字幕清晰度与对照（3分）：中/东盟语言字幕准确、清晰，能有效辅助观众理解。直播风格（6分）：主播表达自然、有感染力，具有商品推介能力和一定互动表现力。",
+    num: 13.5,
     tips: "",
   },
-  {
-    name: "直播间背景装扮（20分）",
-    text: "直播间背景的美观性、主题相关性、创意性和专业性。",
-    num: 20,
-    tips: "",
-  },
-  {
-    name: "表达能力（10分）",
-    text: "信息是否传达清晰，语言表达是否流畅自然。",
-    num: 10,
-    tips: "",
-  },
+
 ]);
 
 const worksUrl = ref("");
@@ -285,6 +192,7 @@ const getWorksDetail = async () => {
   }
 
   works.value = res;
+  console.log("works:", works);
 };
 
 const submitScore = async () => {
@@ -295,21 +203,21 @@ const submitScore = async () => {
       flag = false;
     }
   });
+  // 暂无评语
+  // if (
+  //   !comments.value ||
+  //   typeof comments.value !== "string" ||
+  //   comments.value.trim() === ""
+  // ) {
+  //   ElMessage.error("请填写评语");
+  //   return;
+  // }
 
-  if (
-    !comments.value ||
-    typeof comments.value !== "string" ||
-    comments.value.trim() === ""
-  ) {
-    ElMessage.error("请填写评语");
-    return;
-  }
-
-  // 检查字数是否大于 50
-  if (comments.value.trim().length < 50) {
-    ElMessage.error("评语内容需至少包含 50 个字");
-    return;
-  }
+  // // 检查字数是否大于 50
+  // if (comments.value.trim().length < 50) {
+  //   ElMessage.error("评语内容需至少包含 50 个字");
+  //   return;
+  // }
   if (flag) {
     let gradePoint = "";
     gradeInput.value.forEach((item, index) => {
