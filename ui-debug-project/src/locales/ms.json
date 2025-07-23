@@ -122,7 +122,7 @@
     "required_contact": "Sila masukkan nombor telefon",
     "required_registration_pdf": "Sila muat naik dokumen sokongan (PDF)",
     "file_type": "Hanya format .pdf disokong, dengan saiz maksimum 10MB",
-    "registration_pdf_tip": "Sila muat turun borang pendaftaran, lengkapkan maklumat, dan dapatkan cop rasmi daripada institusi atau fakulti tempat ketua pasukan belajar. Sertakan juga salinan imbasan kad pelajar atau pengesahan pendaftaran daripada sistem rasmi (CHSI). Gabungkan semua dokumen ahli pasukan ke dalam satu fail PDF dan muat naik."
+    "registration_pdf_tip": "Sila muat turun borang pendaftaran, lengkapkan dan dapatkan cop rasmi daripada sekolah atau fakulti tempat ketua pasukan belajar. Jika tidak dapat menyediakan dokumen bercop atas sebab tertentu, pasukan perlu memuat naik salinan kad pelajar, tangkapan skrin daripada sistem maklumat pelajar (CHSI) atau bahan sokongan lain yang boleh membuktikan status pelajar. Sila gabungkan semua bahan daripada ahli pasukan ke dalam satu fail PDF dan muat naik."
   },
   "common": {
     "lang_zh": "中文",

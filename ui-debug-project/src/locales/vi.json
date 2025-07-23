@@ -122,7 +122,7 @@
     "required_contact": "Vui lòng nhập số điện thoại",
     "required_registration_pdf": "Vui lòng tải lên tài liệu chứng minh (PDF)",
     "file_type": "Chỉ hỗ trợ định dạng .pdf, kích thước tối đa 10MB",
-    "registration_pdf_tip": "Vui lòng tải mẫu đơn đăng ký, điền đầy đủ thông tin và đóng dấu xác nhận từ trường hoặc khoa của đội trưởng. Đính kèm bản scan thẻ sinh viên hoặc giấy xác nhận tình trạng sinh viên (CHSI). Gộp toàn bộ tài liệu của các thành viên trong đội thành một tệp PDF duy nhất và tải lên."
+    "registration_pdf_tip": "Vui lòng tải mẫu đơn đăng ký, điền thông tin và đóng dấu xác nhận từ trường hoặc khoa nơi đội trưởng đang theo học. Nếu vì lý do đặc biệt không thể cung cấp tài liệu có dấu xác nhận, đội cần nộp thẻ sinh viên, ảnh chụp màn hình từ hệ thống thông tin sinh viên (CHSI) hoặc các tài liệu khác có thể chứng minh rõ ràng tình trạng sinh viên. Hợp nhất tất cả tài liệu của các thành viên trong một tệp PDF và tải lên."
   },
   "common": {
     "lang_zh": "中文",

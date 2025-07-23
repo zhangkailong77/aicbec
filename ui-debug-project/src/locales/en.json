@@ -122,7 +122,7 @@
     "required_contact": "Please enter the phone number",
     "required_registration_pdf": "Please upload supporting documents (PDF)",
     "file_type": "Only .pdf format is supported, with a maximum size of 10MB.",
-    "registration_pdf_tip": "Please download the registration form, fill it out, and have it stamped by the captain's school or department. Also include scanned copies of student ID cards or official enrollment verification (CHSI). Combine all team members’ documents into a single PDF file and upload it."
+    "registration_pdf_tip": "Please download the registration form, fill it out, and have it stamped by the school or faculty where the team leader is enrolled. If a stamped document cannot be provided due to special circumstances, the team must submit student ID cards, screenshots from the CHSI (student information system), or other valid proof of student status. All materials for team members should be combined into a single PDF file and uploaded."
 },
   "common": {
     "lang_zh": "中文",
