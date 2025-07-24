@@ -11,6 +11,10 @@ export interface getSocialContestVO {
   certificateUrl: string //佐证材料链接
   updateTime: string //申请时间
   status: number //0未审核，1审核通过，2拒绝
+  members?: Array<{
+    name: string //成员姓名
+    country: string //成员国家
+  }> //成员列表
 }
 
 

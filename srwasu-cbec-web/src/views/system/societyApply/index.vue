@@ -160,6 +160,18 @@ v-model:limit="queryParams.pageSize" v-model:page="queryParams.pageNo" :total="t
           </el-form-item>
         </el-col>
       </el-row>
+      <!-- 成员列表 -->
+      <el-form-item v-if="detailForm.members && detailForm.members.length > 0" label="成员列表">
+        <el-table :data="detailForm.members" border style="width: 100%">
+          <el-table-column label="序号" type="index" width="60" align="center" />
+          <el-table-column label="姓名" prop="name" align="center" />
+          <el-table-column label="国家" prop="country" align="center">
+            <template #default="{ row }">
+              {{ row.country ? countryCodeToNameZh(row.country) : '' }}
+            </template>
+          </el-table-column>
+        </el-table>
+      </el-form-item>
     </el-form>
     <template #footer>
       <el-button @click="detailVisible = false">关闭</el-button>
@@ -224,7 +236,8 @@ const detailForm = reactive<getSocialContestVO>({
   email: '',
   certificateUrl: '',
   status: 0,
-  updateTime: ''
+  updateTime: '',
+  members: []
 })
 
 // 获取报名列表

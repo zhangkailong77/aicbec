@@ -132,6 +132,10 @@ const works = ref({
 
 const getWorksDetail = async () => {
   const id = router.currentRoute.value.query.id
+  const type = router.currentRoute.value.query.type
+  if (String(type) === '2') {
+    gradeInput.value = gradeInput_1.value
+  }
   console.log(router.currentRoute);
   const res = await getWorks({ id: Number(id) })
   console.log(res);

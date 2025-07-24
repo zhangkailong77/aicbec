@@ -94,11 +94,11 @@ const worksList = ref<FormFace[]>([])
 
 const sName = ref('')
 const total = ref(0)
-
+const type = ref(0)
 async function getTeamInfo() {
   const res = await getJuryInfoApi()
-  console.log("getJuryInfoApi", res)
   if (res.schedulesDO) {
+    type.value = res.schedulesDO.type
     sName.value = res.schedulesDO.name
     noSchedules.value = false
 
@@ -152,7 +152,7 @@ onMounted(() => {
 })
 
 const toDetails = (id: number) => {
-  router.push({ name: 'judgesWorksScore', query: { id: id } })
+  router.push({ name: 'judgesWorksScore', query: { id: id, type: type.value } })
 }
 
 </script>

@@ -54,6 +54,7 @@
 <script lang="ts" setup>
 import { ArrowRight } from '@element-plus/icons-vue'
 import { useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import { getJuryInfo as getJuryInfoApi } from '@/api/race/jury/index'
 import { page as pageWorks, PageFace, FormFace } from '@/api/race/worksGrade/index'
 
@@ -99,6 +100,13 @@ async function getTeamInfo() {
   const res = await getJuryInfoApi()
   console.log(res)
   if (res.schedulesDO) {
+    if (res.schedulesDO.type === 2) {
+      ElMessageBox.confirm('社会赛道无视频作品需要评分', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'info'
+      })
+    }
     sName.value = res.schedulesDO.name
     noSchedules.value = false
 
