@@ -192,9 +192,7 @@
                 @change="handleFileSelect($event, 'pdf')"
               />
             </el-form-item>
-            <div class="el-upload__tip">
-              {{ t('formInstitution.registration_pdf_tip') }}
-            </div>
+            <div class="el-upload__tip" v-html="t('formInstitution.registration_pdf_tip')"></div>
           </div>
         </div>
       </div>
@@ -648,6 +646,11 @@ const resetForm = () => {
 </script>
 
 <style scoped lang="scss">
+
+.el-upload__tip :deep(.highlight-tip) {
+  font-weight: bold;
+  color: red;
+}
 // --- 您的所有原始样式都保留在此 ---
 
 // 主容器
@@ -875,6 +878,8 @@ const resetForm = () => {
 
 // 附件提示
 .el-upload__tip {
+  white-space: pre-line;
+  line-height: 1.6;
   font-size: 12px;
   color: #5f6368;
   margin-top: 8px;

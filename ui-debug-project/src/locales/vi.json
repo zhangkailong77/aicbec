@@ -14,7 +14,7 @@
     "race_rules": "Quy tắc cuộc thi",
     "news_notice": "Tin tức & Thông báo",
     "news_tips": "Theo dõi thông tin mới nhất về cuộc thi",
-    "downloda_race_rules": "Tải xuống tài liệu liên quan đến cuộc thi",
+    "downloda_race_rules": "Tải xuống 'Sổ tay Cuộc thi'",
     "lianxifangshi": "Thông tin liên hệ",
     "ing": "Đang tiến hành",
     "Financial_Institution": "Tổ chức hợp tác tài chính",
@@ -81,7 +81,7 @@
     "required_contact": "Vui lòng nhập số điện thoại",
     "required_email": "Vui lòng nhập địa chỉ email",
     "required_registration_pdf": "Vui lòng tải lên tài liệu hỗ trợ (PDF)",
-    "registration_pdf_tip": "Vui lòng tải mẫu đơn đăng ký, điền thông tin và đóng dấu xác nhận của đơn vị. Đối với đội thi từ nhiều đơn vị, chỉ cần đơn vị của đội trưởng xác nhận và đóng dấu. Sau đó tải lên bản scan dưới định dạng PDF.",
+    "registration_pdf_tip": "Vui lòng nhấp vào nút 'Tải mẫu đơn đăng ký' ở phía trên, điền đầy đủ thông tin đội và tải lên bản PDF đã quét (dung lượng tối đa 10MB) với yêu cầu như sau:<br>1. Đối với đội được đơn vị đề cử, cần đóng dấu mộc chính thức của đơn vị, không cần chữ ký của tất cả các thành viên.<br>2. Đối với đội thi cá nhân, tất cả các thành viên cần ký tên trên đơn.<br><br>Nếu cần thay đổi thành viên sau khi đăng ký, vui lòng gửi email đến contact@aicebc.cn",
     "file_type": "Chỉ hỗ trợ định dạng .pdf, dung lượng không vượt quá 10MB"
   },
   "formInstitution": {
@@ -122,7 +122,7 @@
     "required_contact": "Vui lòng nhập số điện thoại",
     "required_registration_pdf": "Vui lòng tải lên tài liệu chứng minh (PDF)",
     "file_type": "Chỉ hỗ trợ định dạng .pdf, kích thước tối đa 10MB",
-    "registration_pdf_tip": "Vui lòng tải mẫu đơn đăng ký, điền thông tin và đóng dấu xác nhận từ trường hoặc khoa nơi đội trưởng đang theo học. Nếu vì lý do đặc biệt không thể cung cấp tài liệu có dấu xác nhận, đội cần nộp thẻ sinh viên, ảnh chụp màn hình từ hệ thống thông tin sinh viên (CHSI) hoặc các tài liệu khác có thể chứng minh rõ ràng tình trạng sinh viên. Hợp nhất tất cả tài liệu của các thành viên trong một tệp PDF và tải lên."
+    "registration_pdf_tip": "Vui lòng tải lên <span class='highlight-tip'>một trong các tệp</span> sau đây:<br>1. Nhấp vào nút “Tải mẫu đơn đăng ký” ở phía trên, điền thông tin, đóng dấu của trường đại học hoặc khoa của đội trưởng, sau đó quét thành tệp PDF không vượt quá 10MB.<br>2. Tệp PDF gộp không vượt quá 10MB bao gồm thẻ sinh viên, ảnh chụp màn hình từ CHSI hoặc các tài liệu hợp lệ khác chứng minh thân phận sinh viên.<br><br>Nếu cần thay đổi thành viên sau khi đăng ký, vui lòng gửi email đến contact@aicebc.cn"
   },
   "common": {
     "lang_zh": "中文",

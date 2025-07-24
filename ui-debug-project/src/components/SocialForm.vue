@@ -176,7 +176,7 @@
               @change="handleFileSelect($event, 'pdf')"
             />
           </el-form-item>
-          <div class="el-upload__tip">{{ t('formSocial.registration_pdf_tip') }}</div>
+          <div class="el-upload__tip" v-html="t('formSocial.registration_pdf_tip')"></div>
         </div>
       </div>
 
@@ -698,6 +698,8 @@ const resetForm = () => {
 
 // 附件提示
 .el-upload__tip {
+  white-space: pre-line; /*  这个属性是关键！ */
+  line-height: 1.6;
   font-size: 12px;
   color: #5f6368;
   margin-top: 8px;

@@ -14,7 +14,7 @@
     "race_rules": "Competition Rules",
     "news_notice": "News Notice",
     "news_tips": "Follow the Latest Competition Updates",
-    "downloda_race_rules": "Download Competition Documents",
+    "downloda_race_rules": "Download the 'Competition Handbook'",
     "lianxifangshi": "Contact Information",
     "ing": "In Progress",
     "Financial_Institution": "Financial Cooperation Institutions",
@@ -81,7 +81,7 @@
     "required_contact": "Please enter the contact number",
     "required_email": "Please enter your email address",
     "required_registration_pdf": "Please upload the supporting materials (PDF)",
-    "registration_pdf_tip": "Please download the registration form, fill it out, and have it stamped by your organization. For cross-organization teams, only the captain’s organization needs to review and stamp the form. Upload a scanned copy in PDF format.",
+    "registration_pdf_tip": "Please click the 'Download Registration Form Template' button above, complete the team information, and upload a scanned PDF file (max size: 10MB), with the following requirements:<br>1. For institution-recommended teams, please affix the official seal of the institution on the form; signatures of all team members are not required.<br>2. For individual teams, all team members must sign the form.<br><br>If you need to change team members after registration, please email contact@aicebc.cn",
     "file_type": "Only .pdf format is supported, and the file must not exceed 10MB"
   },
   "formInstitution": {
@@ -122,7 +122,7 @@
     "required_contact": "Please enter the phone number",
     "required_registration_pdf": "Please upload supporting documents (PDF)",
     "file_type": "Only .pdf format is supported, with a maximum size of 10MB.",
-    "registration_pdf_tip": "Please download the registration form, fill it out, and have it stamped by the school or faculty where the team leader is enrolled. If a stamped document cannot be provided due to special circumstances, the team must submit student ID cards, screenshots from the CHSI (student information system), or other valid proof of student status. All materials for team members should be combined into a single PDF file and uploaded."
+    "registration_pdf_tip": "Please upload <span class='highlight-tip'>any one</span> of the following files:<br>1. Click the “Download Registration Form Template” button above, fill it out, stamp it with the official seal of the team leader’s university or department, and scan it into a PDF file no larger than 10MB.<br>2. A combined PDF file no larger than 10MB that includes student ID cards, CHSI screenshots, or other valid documents proving student identity.<br><br>If you need to change team members after registration, please email contact@aicebc.cn"
 },
   "common": {
     "lang_zh": "中文",

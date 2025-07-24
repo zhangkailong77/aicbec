@@ -22,19 +22,28 @@
       </a>
     </div> -->
     <!-- 直接点击下载 -->
+    <!-- START: 将原有的按钮容器替换为这个新版本 -->
     <div class="top-buttons-container">
-      <!-- 您原有的下载按钮 -->
-      <!-- <a
-        href="https://cbec2025.oss-cn-beijing.aliyuncs.com/2025面向东盟AI+跨境电商创新应用大赛参赛手册.pdf"
-        download="AI+跨境电商创新应用大赛规则附件.rar"
-        class="outline-btn"
+      <el-dropdown 
+        @command="handleDownloadManual" 
+        trigger="click"
+        popper-class="custom-dropdown-width"
       >
-        <span>{{ t('home.downloda_race_rules') }}</span>
-      </a> -->
+        <el-button class="outline-btn with-icon"> <!-- 给带图标的按钮也加个类，方便管理 -->
+          {{ t('home.downloda_race_rules') }}
+          <el-icon class="el-icon--right"><arrow-down /></el-icon>
+        </el-button>
 
-      <!-- 新增的“联系我们”按钮，点击后调用我们刚创建的方法 -->
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item command="zh">中文版</el-dropdown-item>
+            <el-dropdown-item command="en">English Version</el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
+
       <button class="outline-btn" @click="showContactInfo">
-        <span>{{ t('home.lianxifangshi') }}</span>
+        {{ t('home.lianxifangshi') }}
       </button>
     </div>
 
@@ -423,7 +432,10 @@
                   <p class="zh-text">钧山私募股权基金</p>
                 </div>
                 <div class="info-item">
-                  <p class="zh-text">共青城元生投资管理有限公司等</p>
+                  <p class="zh-text">共青城元生投资管理有限公司</p>
+                </div>
+                <div class="info-item">
+                  <p class="zh-text">广西青蓝投资有限公司</p>
                 </div>
               </div>
             </div>
@@ -438,7 +450,7 @@
                 <div class="footer-info">
                   <!-- <p class="copyright">版权所有：xxxxxxxxxxxxxxxxxxx</p> -->
                   <div class="legals">
-                    <span>闽ICP备2023022185号</span>
+                    <span>闽ICP备2025107495号-1</span>
                     <!-- <a href="#" class="police-badge">
                       <img :src="policeIcon" alt="京公网安备" />
                       <span>京公网安备xxxxxxxxxx号</span>
@@ -601,6 +613,31 @@ import axios from 'axios'
 
 const { t } = useI18n()
 const isRegistrationActive = ref(true) // 或者根据您的竞赛日期逻辑来计算
+
+const manualDownloads = {
+  zh: {
+    url: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/2025面向东盟AI跨境电商创新应用大赛参赛手册_中文.pdf',
+    filename: '2025面向东盟AI+跨境电商创新应用大赛参赛手册_中文.pdf'
+  },
+  en: {
+    url: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/2025_ASEAN_AI_CBEC_Innovation_Competition_Manual_English.pdf',
+    filename: '2025_ASEAN_AI_CBEC_Innovation_Competition_Manual_English.pdf' // 给英文版一个合适的英文文件名
+  }
+};
+
+// 下拉菜单命令的处理器
+const handleDownloadManual = (command: 'zh' | 'en') => {
+  const downloadInfo = manualDownloads[command];
+  if (!downloadInfo) return;
+
+  // 使用程序化方式触发下载，这是最可靠的方法
+  const link = document.createElement('a');
+  link.href = downloadInfo.url;
+  link.setAttribute('download', downloadInfo.filename);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+};
 
 // 创建包含所有金融机构信息的数组
 const investorPartners = ref([
@@ -1547,6 +1584,11 @@ const handleCountrySelect = (country) => {
 </script>
 
 <style lang="scss" scoped>
+
+:root {
+  --button-width: 220px; /* 你可以根据需要调整这个宽度值 */
+}
+
 /* --- START: 为新闻弹窗内文章样式新增的代码 --- */
 
 /* 我们从您弹窗的主体 .news-modal-body 开始，确保 :deep() 生效 */
@@ -1651,13 +1693,19 @@ const handleCountrySelect = (country) => {
 }
 
 .outline-btn {
+  height: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1.5; /* 一个标准的行高 */
+  
   /* 基础布局和尺寸 - 请确保这些值和你的 .solid-btn 一致！ */
   display: inline-block;
   padding: 12px 28px; /* 根据你的 solid-btn 调整 */
   border-radius: 50px; /* 根据你的 solid-btn 调整，使其形状一致 */
   font-size: 16px; /* 根据你的 solid-btn 调整 */
   font-weight: 500;
-  text-align: center;
+  text-align: center !important;
   text-decoration: none; /* 去除链接下划线 */
   cursor: pointer;
   transition: all 0.3s ease; /* 平滑的过渡效果 */
@@ -1666,6 +1714,17 @@ const handleCountrySelect = (country) => {
   background-color: #ffffff; /* 或者 transparent，如果背景不是纯白 */
   border: 2px solid #5a4fcf; /* 一个漂亮的紫色边框 */
   color: #5a4fcf; /* 紫色文字 */
+
+  :deep(span) {
+    line-height: 1.5; /* <-- 赋予一个标准的行高，防止继承错误的行高 */
+  }
+}
+
+.outline-btn.with-icon {
+  /* 假设图标宽度和间距大约是24px，为了让文字居中，
+     我们将左边padding增加，右边padding减少同样的值 */
+  padding-left: 24px; 
+  padding-right: 0;
 }
 
 /* 
