@@ -74,12 +74,13 @@ v-if="item.tag === 'not' && item.id < 5" type="success" :disabled="isButtonDisab
             </el-button>
             <el-upload
 :show-file-list="false" :on-change="(file) => {
-              handleChange(file, item);
+              handleChangeUpdate(file, item);
             }
               " :disabled="item.btnText === '修改操作' && item.disabled === '上传作品'" :auto-upload="false" multiple
               :accept="item.fileType" v-else-if="item.tag === 'not' && item.id >= 5">
               <div class="por">
                 <el-button type="success">{{ item.btnText }}</el-button>
+                <p class="poa">{{ item.fileName }}</p>
                 <div class="progess" v-if="item.loading">
                   <el-progress :percentage="item.progress" :width="50" :color="colors" />
                 </div>
@@ -144,7 +145,7 @@ import {
   create as createWorks,
 } from "@/api/race/works/index";
 import { uploadImgs } from "@/api/B2B/attestation/index";
-import { uploadSchoolAttachment } from "@/api/system/apply/index";
+import { uploadSchoolAttachment, uploadSocialAttachment, uploadSocialVideo } from "@/api/system/apply/index";
 import {
   page as pagePlatformScore,
   PageFace as PlatformScorePageFace,
@@ -261,7 +262,7 @@ const competitionList_type2 = ref([
     name: "请上传产品demo演示视频(可选)",
     img: ai_video_1,
     tag: "",
-    type: 1,
+    type: 3,
     fileType: ".mp4",
     btnText: "",
     progress: 0,
@@ -571,29 +572,50 @@ const handleChangeUpdate: UploadProps["onChange"] = async (uploadFile, item: any
       if (item.id === 7) {
         await uploadSchoolAttachment({
           leadPhone: leadPhone.value,
-          teamPhoto: res.data,
+          teamPhotoUrl: res.data,
         });
+        item.tag = 'uploaded'
       } else if (item.id === 8) {
         await uploadSchoolAttachment({
           leadPhone: leadPhone.value,
-          teamCommitment: res.data,
+          teamCommitmentUrl: res.data,
         });
+        item.tag = 'uploaded'
       } else if (item.id === 9) {
         // 替换接口
-        await uploadSchoolAttachment({
+        await uploadSocialAttachment({
           leadPhone: leadPhone.value,
-          teamCommitment: res.data,
+          teamCommitmentUrl: res.data,
+        });
+        item.tag = 'uploaded'
+      }
+    } else if (item.type === 3) {
+      await uploadSocialVideo({
+        leadPhone: leadPhone.value,
+        teamVideoUrl: res.data,
+      });
+      item.tag = 'uploaded'
+    } else {
+      // 如果是上传作品
+      if (item.btnText === "上传作品") {
+        await createWorks({
+          type: item.type,
+          name: fName,
+          teamId: Number(pageFace.teamId),
+          scheduleId: Number(pageFace.scheduleId),
+          url: res.data,
+        });
+      } else {
+        // 如果是修改
+        await uploadWorks({
+          id: item.worksId,
+          type: item.type,
+          name: fName,
+          teamId: Number(pageFace.teamId),
+          scheduleId: Number(pageFace.scheduleId),
+          url: res.data,
         });
       }
-    } else {
-      await uploadWorks({
-        id: item.worksId,
-        type: item.type,
-        name: fName,
-        teamId: Number(pageFace.teamId),
-        scheduleId: Number(pageFace.scheduleId),
-        url: res.data,
-      });
     }
     getTeamInfo();
     item.progress = 100;

@@ -25,8 +25,10 @@ v-model="courseTypes" @change="courseTypeChange" class="m-2 input" placeholder="
           <template #default="scope">
             <!-- 赛程类型，0是全国预选赛，1是总决赛 -->
             <div class="operate">
-              <div class="div" v-if="scope.row.type">总决赛</div>
-              <div class="div" v-else>全国预选赛（省赛）</div>
+              <div class="div" v-if="scope.row.type == 1">总决赛</div>
+              <div class="div" v-if="scope.row.type == 0">全国预选赛（省赛）</div>
+              <div class="div" v-if="scope.row.type == 2">社会赛道</div>
+              <div class="div" v-if="scope.row.type == 3">院校赛道</div>
             </div>
           </template>
         </el-table-column>

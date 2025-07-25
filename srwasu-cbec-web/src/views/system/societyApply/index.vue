@@ -64,6 +64,14 @@ v-model="dateRange" type="datetimerange" range-separator="至" start-placeholder
       <el-table-column align="center" label="项目负责人" prop="projectLeader" />
       <el-table-column align="center" label="联系方式" prop="phone" />
       <el-table-column align="center" label="邮箱" prop="email" />
+      <el-table-column align="center" label="团队承诺书（PDF）">
+        <template #default="{ row }">
+          <el-button
+v-if="row.teamCommitmentUrl" type="primary" link
+            @click="downloadFile(row.teamCommitmentUrl)">下载</el-button>
+          <span v-else>暂无材料</span>
+        </template>
+      </el-table-column>
       <el-table-column align="center" label="佐证材料（PDF）">
         <template #default="{ row }">
           <el-button
@@ -153,6 +161,10 @@ v-model:limit="queryParams.pageSize" v-model:page="queryParams.pageNo" :total="t
         <el-button v-if="detailForm.certificateUrl" type="success" @click="downloadFile(detailForm.certificateUrl)">下载</el-button>
         <span v-else>暂无材料</span>
       </el-form-item>
+      <el-form-item label="团队承诺书（PDF）">
+        <el-button v-if="detailForm.teamCommitmentUrl" type="success" @click="downloadFile(detailForm.teamCommitmentUrl)">下载</el-button>
+        <span v-else>暂无材料</span>
+      </el-form-item>
       <el-row :gutter="20">
         <el-col :span="12">
           <el-form-item label="审核状态">
@@ -235,6 +247,7 @@ const detailForm = reactive<getSocialContestVO>({
   phone: '',
   email: '',
   certificateUrl: '',
+  teamCommitmentUrl: '',
   status: 0,
   updateTime: '',
   members: []

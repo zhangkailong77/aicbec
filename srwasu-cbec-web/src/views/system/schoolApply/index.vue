@@ -75,9 +75,9 @@ v-model="dateRange" type="datetimerange" range-separator="至" start-placeholder
       <el-table-column align="center" label="团队形象照">
         <template #default="{ row }">
           <el-image
-            v-if="row.teamPhoto"
-            :src="row.teamPhoto"
-            :preview-src-list="[row.teamPhoto]"
+            v-if="row.teamPhotoUrl"
+            :src="row.teamPhotoUrl"
+            :preview-src-list="[row.teamPhotoUrl]"
             fit="cover"
             style="width: 60px; height: 60px; border-radius: 4px; cursor: pointer;"
             preview-teleported
@@ -88,10 +88,10 @@ v-model="dateRange" type="datetimerange" range-separator="至" start-placeholder
       <el-table-column align="center" label="团队承诺书">
         <template #default="{ row }">
           <el-button
-            v-if="row.teamCommitment"
+            v-if="row.teamCommitmentUrl	"
             type="primary"
             link
-            @click="downloadFile(row.teamCommitment)"
+            @click="downloadFile(row.teamCommitmentUrl	)"
           >
             下载
           </el-button>
@@ -431,8 +431,8 @@ const detailForm = reactive<getSchoolContestVO>({
   teacherCollege2: '', //指导老师2学院
   teacherOffice2: '', //指导老师2职务
   certificateUrl: '', //佐证材料链接
-  teamPhoto: '', //团队形象照
-  teamCommitment: '', //团队承诺书
+  teamPhotoUrl: '', //团队形象照
+  teamCommitmentUrl: '', //团队承诺书
   updateTime: '', //申请时间
   status: 0 //0未审核，1审核通过，2拒绝
 })
