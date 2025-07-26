@@ -81,7 +81,7 @@
     "required_contact": "请输入联系方式",
     "required_email": "请输入电子邮件地址",
     "required_registration_pdf": "请上传佐证材料（PDF）",
-    "registration_pdf_tip": "请点击上方“下载报名表模板”，完整填写团队信息后，上传PDF扫描件，文件大小不超过10MB，其中：<br>1. 单位推荐参赛队请在报名表中加盖单位公章，无需全体队员签字；<br>2. 个人参赛队请全体队员在报名表中签字。<br><br>报名后调整团队成员，请发送邮件至contact{'@'}aicebc.cn",
+    "registration_pdf_tip": "请点击上方“下载报名表模板”，完整填写团队信息后，上传PDF扫描件，文件大小不超过10MB，其中：<br>1. 单位推荐参赛队请在报名表中加盖单位公章，无需全体队员签字；<br>2. 个人参赛队请全体队员在报名表中签字。<br><br>报名后调整团队成员，请发送邮件至contact{'@'}aicbec.cn",
     "file_type": "仅支持 .pdf 格式，大小不超过 10MB"
   },
   "formInstitution": {
@@ -122,7 +122,7 @@
     "required_contact": "请输入手机号",
     "required_registration_pdf": "请上传佐证材料（PDF）",
     "file_type": "仅支持 .pdf 格式，大小不超过 10MB",
-    "registration_pdf_tip": "此处选择下述<span class='highlight-tip'>任意一个文件</span>上传即可：<br>1、点击上方“下载报名表模板”按钮，填写后加盖队长所在学校或二级学院的公章，扫描成PDF文件，大小不超过10MB。<br>2、参赛成员的学生证、学信网截图或其他能够有效证明学生身份的相关材料，合并为PDF文件，大小不超过10MB。<br><br>报名后调整团队成员，请发送邮件至contact{'@'}aicebc.cn"
+    "registration_pdf_tip": "此处选择下述<span class='highlight-tip'>任意一个文件</span>上传即可：<br>1、点击上方“下载报名表模板”按钮，填写后加盖队长所在学校或二级学院的公章，扫描成PDF文件，大小不超过10MB。<br>2、参赛成员的学生证、学信网截图或其他能够有效证明学生身份的相关材料，合并为PDF文件，大小不超过10MB。<br><br>报名后调整团队成员，请发送邮件至contact{'@'}aicbec.cn"
   },
   "common": {
     "lang_zh": "中文",

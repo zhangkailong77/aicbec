@@ -81,7 +81,7 @@
     "required_contact": "Sila masukkan nombor telefon",
     "required_email": "Sila masukkan alamat e-mel",
     "required_registration_pdf": "Sila muat naik bahan sokongan (PDF)",
-    "registration_pdf_tip": "Sila klik butang 'Muat Turun Templat Borang Pendaftaran' di atas, lengkapkan maklumat pasukan, dan muat naik fail PDF yang telah diimbas (saiz maksimum: 10MB) dengan ketetapan berikut:<br>1. Pasukan yang dicalonkan oleh organisasi perlu mengecop borang dengan cop rasmi organisasi; tandatangan semua ahli tidak diperlukan.<br>2. Pasukan individu perlu mendapatkan tandatangan semua ahli pasukan pada borang.<br><br>Jika ingin menukar ahli pasukan selepas pendaftaran, sila hantarkan emel ke contact{'@'}aicebc.cn",
+    "registration_pdf_tip": "Sila klik butang 'Muat Turun Templat Borang Pendaftaran' di atas, lengkapkan maklumat pasukan, dan muat naik fail PDF yang telah diimbas (saiz maksimum: 10MB) dengan ketetapan berikut:<br>1. Pasukan yang dicalonkan oleh organisasi perlu mengecop borang dengan cop rasmi organisasi; tandatangan semua ahli tidak diperlukan.<br>2. Pasukan individu perlu mendapatkan tandatangan semua ahli pasukan pada borang.<br><br>Jika ingin menukar ahli pasukan selepas pendaftaran, sila hantarkan emel ke contact{'@'}aicbec.cn",
     "file_type": "Hanya format .pdf disokong, dan saiz tidak melebihi 10MB"
   },
   "formInstitution": {
@@ -122,7 +122,7 @@
     "required_contact": "Sila masukkan nombor telefon",
     "required_registration_pdf": "Sila muat naik dokumen sokongan (PDF)",
     "file_type": "Hanya format .pdf disokong, dengan saiz maksimum 10MB",
-    "registration_pdf_tip": "Sila muat naik <span class='highlight-tip'>salah satu</span> daripada fail berikut:<br>1. Klik butang “Muat Turun Templat Borang Pendaftaran” di atas, lengkapkan borang, cop dengan cap rasmi universiti atau fakulti ketua pasukan, dan imbas menjadi fail PDF tidak melebihi 10MB.<br>2. Fail PDF gabungan tidak melebihi 10MB yang mengandungi kad pelajar, tangkapan skrin CHSI, atau dokumen sah lain yang membuktikan status pelajar.<br><br>Jika ingin menukar ahli pasukan selepas pendaftaran, sila hantarkan emel ke contact{'@'}aicebc.cn"
+    "registration_pdf_tip": "Sila muat naik <span class='highlight-tip'>salah satu</span> daripada fail berikut:<br>1. Klik butang “Muat Turun Templat Borang Pendaftaran” di atas, lengkapkan borang, cop dengan cap rasmi universiti atau fakulti ketua pasukan, dan imbas menjadi fail PDF tidak melebihi 10MB.<br>2. Fail PDF gabungan tidak melebihi 10MB yang mengandungi kad pelajar, tangkapan skrin CHSI, atau dokumen sah lain yang membuktikan status pelajar.<br><br>Jika ingin menukar ahli pasukan selepas pendaftaran, sila hantarkan emel ke contact{'@'}aicbec.cn"
   },
   "common": {
     "lang_zh": "中文",

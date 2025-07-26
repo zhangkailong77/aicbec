@@ -81,7 +81,7 @@
     "required_contact": "Please enter the contact number",
     "required_email": "Please enter your email address",
     "required_registration_pdf": "Please upload the supporting materials (PDF)",
-    "registration_pdf_tip": "Please click the 'Download Registration Form Template' button above, complete the team information, and upload a scanned PDF file (max size: 10MB), with the following requirements:<br>1. For institution-recommended teams, please affix the official seal of the institution on the form; signatures of all team members are not required.<br>2. For individual teams, all team members must sign the form.<br><br>If you need to change team members after registration, please email contact{'@'}aicebc.cn",
+    "registration_pdf_tip": "Please click the 'Download Registration Form Template' button above, complete the team information, and upload a scanned PDF file (max size: 10MB), with the following requirements:<br>1. For institution-recommended teams, please affix the official seal of the institution on the form; signatures of all team members are not required.<br>2. For individual teams, all team members must sign the form.<br><br>If you need to change team members after registration, please email contact{'@'}aicbec.cn",
     "file_type": "Only .pdf format is supported, and the file must not exceed 10MB"
   },
   "formInstitution": {
@@ -122,7 +122,7 @@
     "required_contact": "Please enter the phone number",
     "required_registration_pdf": "Please upload supporting documents (PDF)",
     "file_type": "Only .pdf format is supported, with a maximum size of 10MB.",
-    "registration_pdf_tip": "Please upload <span class='highlight-tip'>any one</span> of the following files:<br>1. Click the “Download Registration Form Template” button above, fill it out, stamp it with the official seal of the team leader’s university or department, and scan it into a PDF file no larger than 10MB.<br>2. A combined PDF file no larger than 10MB that includes student ID cards, CHSI screenshots, or other valid documents proving student identity.<br><br>If you need to change team members after registration, please email contact{'@'}aicebc.cn"
+    "registration_pdf_tip": "Please upload <span class='highlight-tip'>any one</span> of the following files:<br>1. Click the “Download Registration Form Template” button above, fill it out, stamp it with the official seal of the team leader’s university or department, and scan it into a PDF file no larger than 10MB.<br>2. A combined PDF file no larger than 10MB that includes student ID cards, CHSI screenshots, or other valid documents proving student identity.<br><br>If you need to change team members after registration, please email contact{'@'}aicbec.cn"
 },
   "common": {
     "lang_zh": "中文",
