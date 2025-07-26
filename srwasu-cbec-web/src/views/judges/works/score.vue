@@ -37,10 +37,25 @@
 
     <div class="body">
       <el-row :gutter="20">
-        <el-col :span="16">
+        <el-col :span="8">
           <div class="page-item works">
             <div class="pdf-body">
               <PDF :url="worksUrl" v-if="worksUrl" />
+            </div>
+          </div>
+        </el-col>
+        <el-col :span="8">
+          <div class="page-item works">
+            <div class="video-body">
+              <video
+                class="works-video"
+                :src="workVideosUrl"
+                width="100%"
+                height="100%"
+                controls
+                @contextmenu.prevent="true"
+                controlsList="nodownload"
+              ></video>
             </div>
           </div>
         </el-col>
@@ -120,6 +135,7 @@ const gradeInput_1 = ref([
 ])
 
 const worksUrl = ref('')
+const workVideosUrl = ref('')
 const works = ref({
   teamId: '',
   teamName: '',
@@ -141,7 +157,7 @@ const getWorksDetail = async () => {
   console.log(res);
   if(!res) return;
   worksUrl.value = res.url
-
+  workVideosUrl.value = res.attachmentUrl
   grade.value = res.grade
   if (res && res.gradePoint) {
     gradeInput.value.forEach((item, index) => {

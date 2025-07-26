@@ -145,7 +145,7 @@ import {
   create as createWorks,
 } from "@/api/race/works/index";
 import { uploadImgs } from "@/api/B2B/attestation/index";
-import { uploadSchoolAttachment, uploadSocialAttachment, uploadSocialVideo } from "@/api/system/apply/index";
+import { uploadSchoolAttachment, uploadSocialAttachment, uploadSocialVideo, getSocialAttachmentStatus, getSchoolAttachmentStatus } from "@/api/system/apply/index";
 import {
   page as pagePlatformScore,
   PageFace as PlatformScorePageFace,
@@ -275,7 +275,7 @@ const competitionList_type2 = ref([
     tag: "not",
     type: 2,
     fileType: ".pdf",
-    btnText: "上传材料",
+    btnText: "",
     progress: 0,
     loading: false,
   },
@@ -328,7 +328,7 @@ const competitionList_type3 = ref([
     tag: "",
     type: 2,
     fileType: ".png",
-    btnText: "上传图片",
+    btnText: "",
     progress: 0,
     loading: false,
   },
@@ -339,7 +339,7 @@ const competitionList_type3 = ref([
     tag: "not",
     type: 2,
     fileType: ".pdf",
-    btnText: "上传材料",
+    btnText: "",
     progress: 0,
     loading: false,
   },
@@ -446,9 +446,44 @@ async function getTeamInfo() {
       competitionListShow.value = competitionList.value;
     } else if (schedules.value.type === 2) {
       competitionListShow.value = competitionList_type2.value;
+      const res = await getSocialAttachmentStatus({
+        phone: leadPhone.value,
+      });
+      console.log(res);
+      if (res.teamCommitmentUrl) {
+        competitionListShow.value.forEach((item) => {
+          if (item.id === 9) {
+            item.tag = "uploaded";
+            item.btnText = "修改作品";
+          }
+        });
+      }
+
     } else if (schedules.value.type === 3) {
       competitionListShow.value = competitionList_type3.value;
+      console.log(leadPhone.value);
+      const res = await getSchoolAttachmentStatus({
+        leaderPhone: leadPhone.value,
+      });
+      console.log(res);
+      if (res.teamCommitmentUrl) {
+        competitionListShow.value.forEach((item) => {
+          if (item.id === 8) {
+            item.tag = "uploaded";
+            item.btnText = "修改作品";
+          }
+        });
+      }
+      if (res.teamPhotoUrl) {
+        competitionListShow.value.forEach((item) => {
+          if (item.id === 7) {
+            item.tag = "uploaded";
+            item.btnText = "修改作品";
+          }
+        });
+      }
     }
+
     pageFace.teamId = res.teamsDO.id;
     pageFace.scheduleId = res.schedules.id;
     endData.value = res.schedules.endTime;
@@ -522,7 +557,11 @@ const handleChange: UploadProps["onChange"] = async (uploadFile, item: any) => {
     }, 800);
   } catch (error) {
     // 清除定时器
-    item.btnText = "上传作品";
+    if (item.type === 2) {
+      item.btnText = "修改作品";
+    } else {
+      item.btnText = "上传作品";
+    }
     item.loading = false;
   }
 };
@@ -565,36 +604,45 @@ const handleChangeUpdate: UploadProps["onChange"] = async (uploadFile, item: any
         // 实际上传进度回调，这里用模拟进度条处理
       }
     );
+    // 模拟上传
+    // const res = {
+    //   data: "https://www.baidu.com"
+    // }
     clearInterval(interval); // 上传完成后清除定时器
     item.progress = 100;
     if (item.type === 2) {
       console.log(item.id);
       if (item.id === 7) {
         await uploadSchoolAttachment({
-          leadPhone: leadPhone.value,
+          leaderPhone: leadPhone.value,
           teamPhotoUrl: res.data,
         });
         item.tag = 'uploaded'
+        item.btnText = "修改作品";
       } else if (item.id === 8) {
         await uploadSchoolAttachment({
-          leadPhone: leadPhone.value,
+          leaderPhone: leadPhone.value,
           teamCommitmentUrl: res.data,
         });
         item.tag = 'uploaded'
+        item.btnText = "修改作品";
       } else if (item.id === 9) {
         // 替换接口
         await uploadSocialAttachment({
-          leadPhone: leadPhone.value,
+          phone: leadPhone.value,
           teamCommitmentUrl: res.data,
         });
         item.tag = 'uploaded'
+        item.btnText = "修改作品";
       }
     } else if (item.type === 3) {
       await uploadSocialVideo({
-        leadPhone: leadPhone.value,
-        teamVideoUrl: res.data,
+        teamId: Number(pageFace.teamId),
+        scheduleId: Number(pageFace.scheduleId),
+        attachmentUrl: res.data,
       });
       item.tag = 'uploaded'
+      item.btnText = "修改作品";
     } else {
       // 如果是上传作品
       if (item.btnText === "上传作品") {
@@ -643,6 +691,7 @@ const platformScoreList = ref<PlatformScoreFageFace[]>([]);
 async function getPlatformScore() {
   const res = await pagePlatformScore(pageFace);
   platformScoreList.value = res.list;
+
   console.log(platformScoreList.value);
   platformScoreList.value.forEach((ps) => {
     competitionListShow.value.forEach((cl) => {
@@ -661,24 +710,42 @@ async function getPlatformScore() {
 async function getWorks() {
   const res = await pageWorks(pageFace);
   console.log(res);
+  let flag = false;
   if (res.list.length > 0) {
     competitionListShow.value.forEach((cl) => {
-      cl.btnText = "上传作品";
+      // 对于 type=2 的项目，如果已经设置为"修改作品"，则保持状态不变
+      if (cl.type === 2 && cl.btnText === "修改作品") {
+        // 保持现有状态，不重置
+      } else {
+        cl.btnText = "上传作品";
+      }
       res.list.forEach((it) => {
         if (it.type === cl.type) {
           cl.tag = "uploaded";
           cl.worksId = it.id;
           cl.fileName = it.name;
           cl.btnText = "修改作品";
+          if (it.attachmentUrl) {
+            flag = true;
+          }
         }
       });
+      if (cl.type === 3) {
+        if (flag) {
+          cl.tag = "uploaded";
+          cl.btnText = "修改作品";
+        }
+      }
     });
     if (res.list[0]?.status === 1) {
       submitted.value = true;
     }
   } else {
     competitionListShow.value.forEach((cl) => {
-      if (!cl.btnText) {
+      // 对于 type=2 的项目，如果已经设置为"修改作品"，则保持状态不变
+      if (cl.type === 2 && cl.btnText === "修改作品") {
+        // 保持现有状态，不重置
+      } else if (!cl.btnText) {
         cl.btnText = "上传作品";
       }
     });
@@ -742,12 +809,12 @@ const navToUpdate = async (item) => {
 //   return Math.floor(Math.random() * (max - min + 1) + min)
 // }
 const leadPhone = ref('');
-onMounted(() => {
+onMounted(async () => {
+  const res = await getUserProfile();
+
+  leadPhone.value = res.mobile;
   getTeamInfo();
-  getUserProfile().then((res) => {
-    console.log(res);
-    leadPhone.value = res.mobile;
-  });
+ 
 });
 </script>
 

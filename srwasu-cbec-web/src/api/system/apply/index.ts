@@ -117,3 +117,14 @@ export const uploadSocialAttachment = async (data: any) => {
 export const uploadSocialVideo = async (data: any) => {
   return await request.post({ url: '/race/works/attachment', data })
 }
+
+// 获取社会赛道附件状态
+export const getSocialAttachmentStatus = async (data: any) => {
+  return await request.get({ url: '/race/tracks/social/attchmentStatus', params: data })
+}
+
+// 获取院校赛道附件状态
+export const getSchoolAttachmentStatus = async (data: any) => {
+  return await request.get({ url: '/race/tracks/school/attchmentStatus', params: data })
+}
+
