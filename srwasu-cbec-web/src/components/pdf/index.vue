@@ -28,14 +28,21 @@ onMounted(() => {
 
 const removeButtons = () => {
   const iframe = document.querySelector('iframe');
-  const iframeDocument = iframe.contentDocument || iframe.contentWindow.document;
+  if (!iframe) return;
+  
+  try {
+    const iframeDocument = iframe.contentDocument || iframe.contentWindow?.document;
+    if (!iframeDocument) return;
 
-  // 隐藏下载和打印按钮
-  const downloadButton = iframeDocument.getElementById('download');
-  const printButton = iframeDocument.getElementById('print');
+    // 隐藏下载和打印按钮
+    const downloadButton = iframeDocument.getElementById('download');
+    const printButton = iframeDocument.getElementById('print');
 
-  if (downloadButton) downloadButton.style.display = 'none';
-  if (printButton) printButton.style.display = 'none';
+    if (downloadButton) downloadButton.style.display = 'none';
+    if (printButton) printButton.style.display = 'none';
+  } catch (error) {
+    console.warn('无法访问iframe内容，可能是跨域限制:', error);
+  }
 };
 </script>
 

@@ -37,14 +37,14 @@
 
     <div class="body">
       <el-row :gutter="20">
-        <el-col :span="8">
+        <el-col :span="workVideosUrl ? 8 : 16">
           <div class="page-item works">
             <div class="pdf-body">
               <PDF :url="worksUrl" v-if="worksUrl" />
             </div>
           </div>
         </el-col>
-        <el-col :span="8">
+        <el-col :span="8" v-if="workVideosUrl">
           <div class="page-item works">
             <div class="video-body">
               <video
@@ -361,6 +361,41 @@ onMounted(() => {
 .pdf-body {
   height: 790px;
 }
+
+.video-body {
+  height: 790px;
+  overflow: auto;
+  border: 1px solid #e4e7ed;
+  border-radius: 4px;
+  padding: 10px;
+}
+
+.works-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* 自定义滚动条样式 */
+.video-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.video-body::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.video-body::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.video-body::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
 .embed-container embed {
   width: 100%;
   height: 100%;
