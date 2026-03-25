@@ -56,3 +56,13 @@ rebel.xml
 application-my.yaml
 /boot-ui-app/unpackage/
 srwasu-cbec-web/public/pdfjs-4.0.379-dist/
+
+######################################################################
+# Local Data Dumps (Do not commit large DB backups)
+
+script/docker/cbec_data.sql
+script/docker/cbec_data_*.sql
+script/docker/*.sql.gz
+script/docker/*.sql.zip
+*.dump
+*.bak
