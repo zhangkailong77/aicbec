@@ -173,7 +173,7 @@
           <!-- END: 修改后的代码 -->
 
           <!-- 新闻轮播 -->
-          <div class="marquee-container">
+          <!-- <div class="marquee-container">
             <button class="carousel-btn carousel-btn-left" @click="handleSlide('left')">
               <el-icon>
                 <ArrowLeftBold />
@@ -182,7 +182,6 @@
 
             <div class="marquee-wrapper" ref="marqueeWrapper">
               <div class="marquee-content">
-                <!-- 现有的新闻项 -->
                 <div
                   class="news-item"
                   v-for="(item, index) in newsItems"
@@ -198,7 +197,6 @@
                   </div>
                 </div>
               </div>
-              <!-- 复制一份完全相同的内容，用于无缝循环 -->
               <div class="marquee-content" aria-hidden="true">
                 <div
                   class="news-item"
@@ -222,10 +220,9 @@
                 <ArrowRightBold />
               </el-icon>
             </button>
-          </div>
+          </div> -->
 
-          <div class="news-list-section">
-            <!-- 模块左侧标题 -->
+          <!-- <div class="news-list-section">
             <div class="news-list-header">
               <div class="header-content">
                 <div class="header-title">
@@ -235,34 +232,27 @@
                 <p class="header-subtitle">
                   {{ t('home.news_tips') }}
                 </p>
-                <!-- <a href="#" class="header-more-link">查看全部 ></a> -->
               </div>
             </div>
 
-            <!-- 模块右侧列表 -->
             <div class="news-list-content">
               <ul>
                 <li v-for="item in newsList" :key="item.id">
-                  <!-- START: 修改下面的 <a> 标签 -->
                   <a href="#" @click.prevent="openNewsDetail(item)">
-                    <!-- END: 修改结束 -->
                     <span class="news-title-text">{{ item.region }}{{ item.title }}</span>
                     <span class="news-date">{{ item.date }}</span>
                   </a>
                 </li>
               </ul>
             </div>
-          </div>
+          </div> -->
 
           <!-- 金融合作投资机构 -->
-          <div class="partners-section">
+          <!-- <div class="partners-section">
             <div class="partners-title-container">
-              <!-- 将标题更新为金融合作投资机构 -->
               <h2 class="partners-title">
                 {{ $t('home.Financial_Cooperation_Investment_Institution') }}
               </h2>
-              <!-- 您可以保留或修改这里的副标题 -->
-              <!-- <p class="partners-subtitle">一些描述文字...</p> -->
             </div>
             <div class="partners-grid">
               <a
@@ -276,9 +266,9 @@
                 <img :src="partner.logo" :alt="partner.name" class="partner-logo" />
               </a>
             </div>
-          </div>
+          </div> -->
 
-          <div class="info-container--single-column">
+          <!-- <div class="info-container--single-column">
             <div class="info-group--centered">
               <h2 class="info-title--centered">{{ $t('info.host_title') }}</h2>
               <div class="info-item-list--centered">
@@ -365,33 +355,6 @@
               </div>
             </div>
 
-            <!-- <div class="info-group--centered">
-              <h2 class="info-title--centered">{{ $t('info.support_unit_title') }}</h2>
-              <div class="info-item-list--centered">
-                <div class="info-item">
-                  <p class="zh-text">阿里巴巴国际站</p>
-                </div>
-                <div class="info-item">
-                  <p class="zh-text">京东云</p>
-                </div>
-                <div class="info-item">
-                  <p class="zh-text">Shopee</p>
-                </div>
-              </div>
-            </div> -->
-
-            <!-- <div class="info-group--centered">
-              <h2 class="info-title--centered">{{ $t('info.support_media_title') }}</h2>
-              <div class="info-item-list--centered">
-                <div class="info-item">
-                  <p class="zh-text">中央及广西壮族自治区主流媒体</p>
-                </div>
-                <div class="info-item">
-                  <p class="zh-text">网络媒体、商业媒体及其海外渠道等</p>
-                </div>
-              </div>
-            </div> -->
-
             <div class="info-group--centered">
               <h2 class="info-title--centered">{{ t('home.Financial_Institution') }}</h2>
               <div class="info-item-list--centered">
@@ -439,22 +402,15 @@
                 </div>
               </div>
             </div>
-          </div>
+          </div> -->
 
           <!-- START: 在这里添加新的页脚模块 -->
-          <footer class="app-footer">
+          <!-- <footer class="app-footer">
             <div class="footer-content">
-              <!-- 页脚左侧：Logo 和信息 -->
               <div class="footer-left">
-                <!-- <img :src="footerLogo" alt="Logo" class="footer-logo" /> -->
                 <div class="footer-info">
-                  <!-- <p class="copyright">版权所有：xxxxxxxxxxxxxxxxxxx</p> -->
                   <div class="legals">
                     <span>闽ICP备2025107495号-1</span>
-                    <!-- <a href="#" class="police-badge">
-                      <img :src="policeIcon" alt="京公网安备" />
-                      <span>京公网安备xxxxxxxxxx号</span>
-                    </a> -->
                     <span>院校赛道官方QQ群：1036717366</span>
                     <span>社会赛道官方QQ群：946010645</span>
                   </div>
@@ -462,7 +418,6 @@
                 </div>
               </div>
 
-              <!-- 页脚右侧：二维码 -->
               <div class="footer-right">
                 <div class="qr-code-item">
                   <img :src="qrCodeDachuang" alt="大创网官方微信平台" />
@@ -474,8 +429,7 @@
                 </div>
               </div>
             </div>
-          </footer>
-          <!-- END: 页脚模块结束 -->
+          </footer> -->
         </div>
       </Transition>
 
@@ -723,8 +677,8 @@ const logoLinkCards = computed(() => [
   {
     id: 'tool-library',
     name: t('home.AI_Toolkit'),
-    logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/AI竞赛工具库.png',
-    websiteUrl: 'https://aicbec.cn:2027/',
+    logo: new URL('../assets/aitool.png', import.meta.url).href,
+    websiteUrl: 'http://localhost:8080/',
   },
   // 卡片 2: 点击跳转链接
   {

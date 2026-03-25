@@ -1,15 +1,18 @@
-<<<<<<< HEAD
+######################################################################
+# OS
+
+.DS_Store
+
 ######################################################################
 # Build Tools
 
-.gradle
+.gradle/
 /build/
-!gradle/wrapper/gradle-wrapper.jar
-
 target/
-!.mvn/wrapper/maven-wrapper.jar
-
 .flattened-pom.xml
+
+!gradle/wrapper/gradle-wrapper.jar
+!.mvn/wrapper/maven-wrapper.jar
 
 ######################################################################
 # IDE
@@ -19,11 +22,11 @@ target/
 .classpath
 .factorypath
 .project
-.settings
+.settings/
 .springBeans
 
 ### IntelliJ IDEA ###
-.idea
+.idea/
 *.iws
 *.iml
 *.ipr
@@ -38,10 +41,10 @@ nbdist/
 
 ######################################################################
 # Others
+
 *.log
 *.xml.versionsBackup
 *.swp
-*.md
 
 !*/build/*.java
 !*/build/*.html
@@ -51,12 +54,5 @@ nbdist/
 rebel.xml
 
 application-my.yaml
-
 /boot-ui-app/unpackage/
-
-.idea/
-
-
-=======
 srwasu-cbec-web/public/pdfjs-4.0.379-dist/
->>>>>>> 0aac843 (初始化代码)

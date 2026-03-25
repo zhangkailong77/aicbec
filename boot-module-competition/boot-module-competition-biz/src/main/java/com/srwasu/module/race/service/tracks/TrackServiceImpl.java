@@ -6,6 +6,7 @@ import com.srwasu.module.race.dal.dataobject.tracks.SchoolTracksDO;
 import com.srwasu.module.race.dal.dataobject.tracks.SocialTracksDO;
 import com.srwasu.module.race.dal.mysql.tracks.TracksMapper;
 import com.srwasu.module.race.service.mail.MailService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,6 +27,7 @@ import static com.srwasu.module.race.enums.ErrorCodeConstants.*;
  */
 @Service
 @Validated
+@Slf4j
 public class TrackServiceImpl implements TrackService {
 
     @Resource
@@ -143,7 +145,11 @@ public class TrackServiceImpl implements TrackService {
                     "\n" +
                     "\n" +
                     "2025面向东盟“AI+跨境电商”创新应用大赛组委会";
-            mailService.sendTextMailMessage(leaderEmail, "社会赛道审核结果", content);
+            try {
+                mailService.sendTextMailMessage(leaderEmail, "社会赛道审核结果", content);
+            } catch (Exception e) {
+                log.warn("[reviewSocialTrack] 邮件发送失败，不影响审核通过。to={}, id={}", leaderEmail, reviewRespVO.getId(), e);
+            }
         }
         // else {
         //     mailService.sendTextMailMessage(socialTracksDO.getEmail(), "社会赛道审核结果", "很抱歉！您的报名审核未通过！");
@@ -297,7 +303,11 @@ public class TrackServiceImpl implements TrackService {
                     "\n" +
                     "\n" +
                     "2025面向东盟“AI+跨境电商”创新应用大赛组委会";
-            mailService.sendTextMailMessage(leaderEmail, "校园赛道审核结果", content);
+            try {
+                mailService.sendTextMailMessage(leaderEmail, "校园赛道审核结果", content);
+            } catch (Exception e) {
+                log.warn("[reviewSchoolTrack] 邮件发送失败，不影响审核通过。to={}, id={}", leaderEmail, reviewReqVO.getId(), e);
+            }
         }
         // else {
         //     mailService.sendTextMailMessage(schoolTracksDO.getLeaderEmail(), "校园赛道审核结果", "很抱歉！您的报名审核未通过！");
