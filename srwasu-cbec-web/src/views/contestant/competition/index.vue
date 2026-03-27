@@ -377,6 +377,17 @@ const countDown = () => {
   }
 };
 
+const getFileNameFromUrl = (url?: string) => {
+  if (!url) return "";
+  try {
+    const cleanUrl = url.split("?")[0];
+    const rawName = cleanUrl.substring(cleanUrl.lastIndexOf("/") + 1);
+    return decodeURIComponent(rawName || "");
+  } catch (e) {
+    return url;
+  }
+};
+
 const submit = () => {
   let flag = true;
   competitionListShow.value.forEach((item) => {
@@ -455,6 +466,7 @@ async function getTeamInfo() {
           if (item.id === 9) {
             item.tag = "uploaded";
             item.btnText = "修改作品";
+            item.fileName = getFileNameFromUrl(res.teamCommitmentUrl);
           }
         });
       }
@@ -471,6 +483,7 @@ async function getTeamInfo() {
           if (item.id === 8) {
             item.tag = "uploaded";
             item.btnText = "修改作品";
+            item.fileName = getFileNameFromUrl(res.teamCommitmentUrl);
           }
         });
       }
@@ -479,6 +492,7 @@ async function getTeamInfo() {
           if (item.id === 7) {
             item.tag = "uploaded";
             item.btnText = "修改作品";
+            item.fileName = getFileNameFromUrl(res.teamPhotoUrl);
           }
         });
       }
@@ -765,7 +779,7 @@ const navTo = async (item) => {
 
   let data = await sellerInfoGet();
   if (data.list.length > 0 && item?.url == "/shopeeLogin") {
-    return "/shopee"
+    return router.push("/shopee");
   }
   return item?.url && router.push(item?.url);
   // return null;
@@ -800,7 +814,7 @@ const navToUpdate = async (item) => {
 
   let data = await sellerInfoGet();
   if (data.list.length > 0 && item?.url == "/shopeeLogin") {
-    return "/shopee"
+    return router.push("/shopee");
   }
   return item?.url && router.push(item?.url);
 };

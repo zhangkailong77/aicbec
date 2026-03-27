@@ -172,10 +172,8 @@ const handleInputBlur = () => {
 }
 
 const goBack = () => {
-  // 返回逻辑，可以根据需要调整
-  // window.history.back()
-  const redirectUrl = 'https://aicbec.cn'
-  window.location.href = redirectUrl
+  // 本地联调固定返回报名入口首页
+  window.location.href = 'http://localhost:5173'
 }
 
 // 记住我

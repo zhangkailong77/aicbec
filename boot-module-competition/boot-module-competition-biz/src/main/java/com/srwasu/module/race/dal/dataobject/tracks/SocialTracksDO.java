@@ -19,6 +19,7 @@ public class SocialTracksDO {
     private String phone;
     private String email;
     private String certificateUrl;
+    private String teamCommitmentUrl;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
     private Integer status;

@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 import org.springframework.validation.annotation.Validated;
 
 import javax.annotation.Resource;
@@ -155,6 +156,30 @@ public class TrackServiceImpl implements TrackService {
         //     mailService.sendTextMailMessage(socialTracksDO.getEmail(), "社会赛道审核结果", "很抱歉！您的报名审核未通过！");
         // }
         return true;
+    }
+
+    @Override
+    public Boolean updateSocialAttachment(SocialTrackAttachmentReqVO reqVO) {
+        SocialTracksDO socialTracksDO = tracksMapper.selectSocialByPhone(reqVO.getPhone());
+        if (socialTracksDO == null) {
+            throw exception(TEAMS_NOT_EXISTS);
+        }
+        if (!StringUtils.hasText(reqVO.getTeamCommitmentUrl())) {
+            return true;
+        }
+        tracksMapper.updateSocialAttachmentByPhone(reqVO.getPhone(), reqVO.getTeamCommitmentUrl());
+        return true;
+    }
+
+    @Override
+    public SocialTrackAttachmentStatusRespVO getSocialAttachmentStatus(String phone) {
+        SocialTracksDO socialTracksDO = tracksMapper.selectSocialByPhone(phone);
+        SocialTrackAttachmentStatusRespVO respVO = new SocialTrackAttachmentStatusRespVO();
+        if (socialTracksDO == null) {
+            return respVO;
+        }
+        respVO.setTeamCommitmentUrl(socialTracksDO.getTeamCommitmentUrl());
+        return respVO;
     }
 
     // 校园赛道实现
@@ -313,6 +338,31 @@ public class TrackServiceImpl implements TrackService {
         //     mailService.sendTextMailMessage(schoolTracksDO.getLeaderEmail(), "校园赛道审核结果", "很抱歉！您的报名审核未通过！");
         // }
         return true;
+    }
+
+    @Override
+    public Boolean updateSchoolAttachment(SchoolTrackAttachmentReqVO reqVO) {
+        SchoolTracksDO schoolTracksDO = tracksMapper.selectSchoolByPhone(reqVO.getLeaderPhone());
+        if (schoolTracksDO == null) {
+            throw exception(TEAMS_NOT_EXISTS);
+        }
+        if (!StringUtils.hasText(reqVO.getTeamPhotoUrl()) && !StringUtils.hasText(reqVO.getTeamCommitmentUrl())) {
+            return true;
+        }
+        tracksMapper.updateSchoolAttachmentByPhone(reqVO.getLeaderPhone(), reqVO.getTeamPhotoUrl(), reqVO.getTeamCommitmentUrl());
+        return true;
+    }
+
+    @Override
+    public SchoolTrackAttachmentStatusRespVO getSchoolAttachmentStatus(String leaderPhone) {
+        SchoolTracksDO schoolTracksDO = tracksMapper.selectSchoolByPhone(leaderPhone);
+        SchoolTrackAttachmentStatusRespVO respVO = new SchoolTrackAttachmentStatusRespVO();
+        if (schoolTracksDO == null) {
+            return respVO;
+        }
+        respVO.setTeamPhotoUrl(schoolTracksDO.getTeamPhotoUrl());
+        respVO.setTeamCommitmentUrl(schoolTracksDO.getTeamCommitmentUrl());
+        return respVO;
     }
 
     // 辅助方法

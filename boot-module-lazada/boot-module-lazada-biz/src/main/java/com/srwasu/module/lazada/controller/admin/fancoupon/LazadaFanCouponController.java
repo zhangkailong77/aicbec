@@ -1,4 +1,4 @@
-package com.srwasu.module.lazada.controller.admin.fan;
+package com.srwasu.module.lazada.controller.admin.fancoupon;
 
 import com.srwasu.module.lazada.service.fancoupon.LazadaFanCouponService;
 import com.srwasu.module.lazada.utils.LazadaUserUtil;

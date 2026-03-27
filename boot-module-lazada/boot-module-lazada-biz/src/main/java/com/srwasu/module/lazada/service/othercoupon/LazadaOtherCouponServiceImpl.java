@@ -1,4 +1,4 @@
-package com.srwasu.module.lazada.service.coupon;
+package com.srwasu.module.lazada.service.othercoupon;
 
 import com.srwasu.framework.common.pojo.PageParam;
 import com.srwasu.framework.mybatis.core.query.LambdaQueryWrapperX;

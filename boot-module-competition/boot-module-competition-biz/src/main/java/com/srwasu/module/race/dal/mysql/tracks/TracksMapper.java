@@ -7,6 +7,7 @@ import com.srwasu.module.race.dal.dataobject.tracks.SocialTracksDO;
 import com.srwasu.module.race.controller.admin.tracks.vo.SocialTrackPageReqVO;
 import com.srwasu.module.race.controller.admin.tracks.vo.SchoolTrackPageReqVO;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 import java.util.List;
 
 /**
@@ -26,6 +27,7 @@ public interface TracksMapper extends BaseMapperX<SocialTracksDO> {
     List<SocialTracksDO> selectSocialTracks(SocialTrackPageReqVO pageReqVO);
     List<SocialTracksDO> selectAllSocialTracks();
     SocialTracksDO selectSocialByPhone(String phone);
+    void updateSocialAttachmentByPhone(@Param("phone") String phone, @Param("teamCommitmentUrl") String teamCommitmentUrl);
 
     // 院校通道
     int insertSchoolTrack(SchoolTracksDO schoolTracksDO);
@@ -36,4 +38,7 @@ public interface TracksMapper extends BaseMapperX<SocialTracksDO> {
     List<SchoolTracksDO> selectSchoolTracks(SchoolTrackPageReqVO pageReqVO);
     List<SchoolTracksDO> selectAllSchoolTracks();
     SchoolTracksDO selectSchoolByPhone(String phone);
+    void updateSchoolAttachmentByPhone(@Param("leaderPhone") String leaderPhone,
+                                       @Param("teamPhotoUrl") String teamPhotoUrl,
+                                       @Param("teamCommitmentUrl") String teamCommitmentUrl);
 }

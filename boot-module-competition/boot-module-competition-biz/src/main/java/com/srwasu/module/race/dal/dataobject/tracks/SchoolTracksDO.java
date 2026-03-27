@@ -40,6 +40,8 @@ public class SchoolTracksDO {
     private String teacherCollege2;
     private String teacherOffice2;
     private String certificateUrl;
+    private String teamPhotoUrl;
+    private String teamCommitmentUrl;
     private Integer status;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;

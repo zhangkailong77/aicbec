@@ -103,6 +103,17 @@
         LIMIT 1
     </select>
 
+    <update id="updateSocialAttachmentByPhone">
+        UPDATE race_tracks_social
+        <set>
+            <if test="teamCommitmentUrl != null and teamCommitmentUrl != ''">
+                team_commitment_url = #{teamCommitmentUrl},
+            </if>
+            update_time = NOW()
+        </set>
+        WHERE phone = #{phone}
+    </update>
+
     <!--院校通道-->
     <insert id="insertSchoolTrack">
         INSERT INTO race_tracks_school (
@@ -250,6 +261,20 @@
         WHERE leader_phone = #{leaderPhone}
             LIMIT 1
     </select>
+
+    <update id="updateSchoolAttachmentByPhone">
+        UPDATE race_tracks_school
+        <set>
+            <if test="teamPhotoUrl != null and teamPhotoUrl != ''">
+                team_photo_url = #{teamPhotoUrl},
+            </if>
+            <if test="teamCommitmentUrl != null and teamCommitmentUrl != ''">
+                team_commitment_url = #{teamCommitmentUrl},
+            </if>
+            update_time = NOW()
+        </set>
+        WHERE leader_phone = #{leaderPhone}
+    </update>
 
     <select id="selectSchoolTracks" resultType="com.srwasu.module.race.dal.dataobject.tracks.SchoolTracksDO">
         <bind name="offset" value="(pageNo - 1) * pageSize"/>

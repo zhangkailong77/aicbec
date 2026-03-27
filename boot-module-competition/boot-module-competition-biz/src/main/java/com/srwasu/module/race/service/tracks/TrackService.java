@@ -58,6 +58,22 @@ public interface TrackService {
     Boolean reviewSocialTrack(SocialTrackReviewReqVO socialTrackReviewRespVO);
 
     /**
+     * 上传社会赛道附件
+     *
+     * @param reqVO 请求参数
+     * @return 是否成功
+     */
+    Boolean updateSocialAttachment(SocialTrackAttachmentReqVO reqVO);
+
+    /**
+     * 查询社会赛道附件状态
+     *
+     * @param phone 报名手机号
+     * @return 附件状态
+     */
+    SocialTrackAttachmentStatusRespVO getSocialAttachmentStatus(String phone);
+
+    /**
      * * 导出社会赛道团队
      * @param response
      * @throws IOException
@@ -108,5 +124,21 @@ public interface TrackService {
      * @return
      */
     Boolean reviewSchoolTrack(SchoolTrackReviewReqVO reviewReqVO);
+
+    /**
+     * 上传院校赛道附件
+     *
+     * @param reqVO 请求参数
+     * @return 是否成功
+     */
+    Boolean updateSchoolAttachment(SchoolTrackAttachmentReqVO reqVO);
+
+    /**
+     * 查询院校赛道附件状态
+     *
+     * @param leaderPhone 队长手机号
+     * @return 附件状态
+     */
+    SchoolTrackAttachmentStatusRespVO getSchoolAttachmentStatus(String leaderPhone);
 
 }

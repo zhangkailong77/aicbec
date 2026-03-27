@@ -81,6 +81,27 @@ public class TrackController {
         return CommonResult.success(true);
     }
 
+    @PostMapping("/social/attachment")
+    @Operation(summary = "上传社会赛道附件")
+    @PermitAll
+    public CommonResult<Boolean> updateSocialAttachment(@Valid @RequestBody SocialTrackAttachmentReqVO reqVO) {
+        return CommonResult.success(trackService.updateSocialAttachment(reqVO));
+    }
+
+    @GetMapping("/social/attchmentStatus")
+    @Operation(summary = "查询社会赛道附件状态(兼容历史拼写)")
+    @PermitAll
+    public CommonResult<SocialTrackAttachmentStatusRespVO> getSocialAttchmentStatus(@RequestParam("phone") String phone) {
+        return CommonResult.success(trackService.getSocialAttachmentStatus(phone));
+    }
+
+    @GetMapping("/social/attachmentStatus")
+    @Operation(summary = "查询社会赛道附件状态")
+    @PermitAll
+    public CommonResult<SocialTrackAttachmentStatusRespVO> getSocialAttachmentStatus(@RequestParam("phone") String phone) {
+        return CommonResult.success(trackService.getSocialAttachmentStatus(phone));
+    }
+
     // 院校赛道
     @PostMapping("/school/create")
     @Operation(summary = "创建院校赛道队伍")
@@ -135,5 +156,26 @@ public class TrackController {
     public CommonResult<Boolean> reviewSchoolTrack(@Valid @RequestBody SchoolTrackReviewReqVO reviewReqVO) {
         trackService.reviewSchoolTrack(reviewReqVO);
         return CommonResult.success(true);
+    }
+
+    @PostMapping("/school/attachment")
+    @Operation(summary = "上传院校赛道附件")
+    @PermitAll
+    public CommonResult<Boolean> updateSchoolAttachment(@Valid @RequestBody SchoolTrackAttachmentReqVO reqVO) {
+        return CommonResult.success(trackService.updateSchoolAttachment(reqVO));
+    }
+
+    @GetMapping("/school/attchmentStatus")
+    @Operation(summary = "查询院校赛道附件状态(兼容历史拼写)")
+    @PermitAll
+    public CommonResult<SchoolTrackAttachmentStatusRespVO> getSchoolAttchmentStatus(@RequestParam("leaderPhone") String leaderPhone) {
+        return CommonResult.success(trackService.getSchoolAttachmentStatus(leaderPhone));
+    }
+
+    @GetMapping("/school/attachmentStatus")
+    @Operation(summary = "查询院校赛道附件状态")
+    @PermitAll
+    public CommonResult<SchoolTrackAttachmentStatusRespVO> getSchoolAttachmentStatus(@RequestParam("leaderPhone") String leaderPhone) {
+        return CommonResult.success(trackService.getSchoolAttachmentStatus(leaderPhone));
     }
 }

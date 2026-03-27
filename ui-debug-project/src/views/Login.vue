@@ -685,7 +685,7 @@ const logoLinkCards = computed(() => [
     id: 'expert-list',
     name: t('home.DONGMENG_PRODUCT'),
     logo: 'https://cbec2025.oss-cn-beijing.aliyuncs.com/东盟选品库.png',
-    websiteUrl: 'https://aicbec.cn:2028/',
+    websiteUrl: 'http://localhost:8081/',
   },
   // 卡片 3: 点击打开弹窗
   {
@@ -1133,8 +1133,8 @@ watch(
   { immediate: true }
 )
 
-const startTime = new Date('2025-08-15T09:00:00')
-const endTime = new Date('2025-08-15T17:00:00')
+const startTime = new Date('2026-03-15T09:00:00')
+const endTime = new Date('2026-04-15T17:00:00')
 const now = ref(new Date())
 
 const isInRacePeriod = computed(() => now.value >= startTime && now.value <= endTime)
@@ -1169,7 +1169,7 @@ const handleRegister = () => {
 }
 
 // 跳转地址
-const redirectUrl = 'https://aicbec.cn:2025/login?redirect=/index&locale='
+const redirectUrl = 'http://localhost:6002/login?redirect=/index&locale='
 
 const handlePractice = () => {
   // loginType.value = 'practice'
@@ -1191,6 +1191,7 @@ const handleJudgeLogin = () => {
   // loginType.value = 'judge'
   // showLoginForm.value = true
   window.location.href = redirectUrl + locale.value
+  console.log('judge redirect =>', redirectUrl + locale.value)
 }
 
 const goBack = () => {
